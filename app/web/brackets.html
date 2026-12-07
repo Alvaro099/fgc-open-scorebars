@@ -1,0 +1,2909 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brackets &amp; Pools — FGC Open Scorebars (1920x1080)</title>
+  <link rel="icon" type="image/svg+xml" href="assets/brand/fgc-open-scorebars-icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:ital,wght@0,700;0,800;0,900;1,800;1,900&family=Bebas+Neue&family=Black+Ops+One&family=Chakra+Petch:ital,wght@0,700;1,700&family=Exo+2:ital,wght@0,700;0,800;1,800&family=Montserrat:ital,wght@0,700;0,800;1,800&family=Orbitron:wght@700;900&family=Oswald:wght@600;700&family=Russo+One&family=Teko:wght@600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bks-bg: radial-gradient(circle at 22% 18%, #1d3fd1 0%, #091338 48%, #040714 100%);
+      --bks-bg1: #1d3fd1;
+      --bks-bg2: #040714;
+      --bks-frame: #facc15;
+      --bks-accent: #facc15;
+      --bks-accent2: #38bdf8;
+      --bks-text: #ffffff;
+      --bks-muted: #cbd5e1;
+      --bks-head-bg: #090b12;
+      --bks-head-text: #facc15;
+      --bks-cell-bg: #f1f5f9;
+      --bks-cell-text: #0b0f19;
+      --bks-cell-border: rgba(15, 23, 42, 0.25);
+      --bks-iso-bg: #facc15;
+      --bks-iso-text: #090b10;
+      --bks-score-bg: #090b10;
+      --bks-score-text: #ffffff;
+      --bks-win-bg: #dcfce7;
+      --bks-win-accent: #16a34a;
+      --bks-wire: rgba(255, 255, 255, 0.72);
+      --bks-wire-w: 2.5px;
+      --bks-radius: 6px;
+      --bks-ticker-bg: #070912;
+      --bks-ticker-text: #facc15;
+      --bks-font-display: 'Russo One', 'Barlow Condensed', sans-serif;
+      --bks-font-body: 'Barlow Condensed', 'Segoe UI', sans-serif;
+      --bks-font-scale: 1;
+      --pat-op: 0.14;
+      --pat-dur: 28s;
+      --pat-scale: 1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background: transparent;
+      font-family: var(--bks-font-body);
+      color: var(--bks-text);
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+    }
+
+    body.preview-mode,
+    body.fitted-letterbox {
+      background: #070910;
+    }
+
+    #bks-scaler {
+      width: 1920px;
+      height: 1080px;
+      position: absolute;
+      left: 0;
+      top: 0;
+      transform-origin: top left;
+      overflow: hidden;
+    }
+
+    #bks-stage {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      padding: 26px 36px 22px;
+      gap: 14px;
+      opacity: 1;
+      transition: opacity 0.28s ease;
+    }
+
+    #bks-stage.is-hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #bks-stage.is-booting,
+    #bks-stage.is-booting * {
+      opacity: 0 !important;
+      visibility: hidden !important;
+      transition: none !important;
+      animation: none !important;
+    }
+
+    /* BACKDROP & SEAMLESS SCROLLING PATTERNS */
+    .bks-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: var(--bks-bg);
+      transition: background 0.28s ease;
+    }
+
+    #bks-stage[data-bg-mode="custom"] .bks-bg {
+      background: radial-gradient(circle at 24% 25%, var(--bks-bg1) 0%, var(--bks-bg2) 82%) !important;
+    }
+
+    #bks-stage[data-bg-mode="transparent"] .bks-bg,
+    #bks-stage[data-bg-mode="transparent"] .bks-pat-wrap {
+      display: none !important;
+    }
+
+    .bks-pat-wrap {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .bks-pattern {
+      position: absolute;
+      inset: -320px;
+      opacity: var(--pat-op, 0.14);
+      background-repeat: repeat;
+      --pat-tx: 120px;
+      --pat-ty: 120px;
+      background-size: calc(var(--pat-tx) * var(--pat-scale, 1)) calc(var(--pat-ty) * var(--pat-scale, 1));
+      will-change: transform;
+    }
+
+    .bks-pattern[data-pat="none"] {
+      display: none;
+    }
+
+    .bks-pattern[data-light="0"] {
+      filter: invert(1);
+    }
+
+    .bks-pattern[data-pat="diagonal"] {
+      --pat-tx: 64px;
+      --pat-ty: 64px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cpath d='M-16,80 L80,-16 M-16,16 L16,-16 M48,80 L80,48' stroke='%23000' stroke-width='16' stroke-opacity='0.28'/%3E%3C/svg%3E");
+    }
+
+    .bks-pattern[data-pat="grid"] {
+      --pat-tx: 70px;
+      --pat-ty: 70px;
+      background-image: linear-gradient(rgba(0, 0, 0, 0.34) 1.5px, transparent 1.5px), linear-gradient(90deg, rgba(0, 0, 0, 0.34) 1.5px, transparent 1.5px);
+    }
+
+    .bks-pattern[data-pat="halftone"] {
+      --pat-tx: 26px;
+      --pat-ty: 26px;
+      background-image: radial-gradient(rgba(0, 0, 0, 0.42) 22%, transparent 26%);
+    }
+
+    .bks-pattern[data-pat="hex"] {
+      --pat-tx: 90px;
+      --pat-ty: 78px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='78' viewBox='0 0 90 78'%3E%3Cpolygon points='22,2 68,2 88,39 68,76 22,76 2,39' fill='none' stroke='%23000' stroke-width='2.5' stroke-opacity='0.34'/%3E%3C/svg%3E");
+    }
+
+    .bks-pattern[data-pat="chevrons"] {
+      --pat-tx: 80px;
+      --pat-ty: 80px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cpath d='M8,52 L40,22 L72,52' fill='none' stroke='%23000' stroke-width='5' stroke-opacity='0.32'/%3E%3C/svg%3E");
+    }
+
+    .bks-pattern[data-pat="symbols"] {
+      --pat-tx: 140px;
+      --pat-ty: 140px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg fill='none' stroke='%23000' stroke-width='4' stroke-opacity='0.4'%3E%3Cpolygon points='35,18 51,46 19,46'/%3E%3Ccircle cx='105' cy='32' r='14'/%3E%3Crect x='21' y='90' width='26' height='26'/%3E%3Cpath d='M92,90 L118,116 M118,90 L92,116'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .bks-pattern[data-pat="rings"] {
+      --pat-tx: 120px;
+      --pat-ty: 120px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Ccircle cx='60' cy='60' r='40' fill='none' stroke='%23000' stroke-width='3' stroke-opacity='0.3'/%3E%3C/svg%3E");
+    }
+
+    .bks-pattern[data-pat="stars"] {
+      --pat-tx: 120px;
+      --pat-ty: 120px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cpath d='M30,10 L34,26 L50,30 L34,34 L30,50 L26,34 L10,30 L26,26 Z' fill='%23000' fill-opacity='0.35'/%3E%3C/svg%3E");
+    }
+
+    .bks-pattern[data-pat-dir="diag-dr"] {
+      animation: bkPatDR var(--pat-dur) linear infinite;
+    }
+
+    .bks-pattern[data-pat-dir="diag-ul"] {
+      animation: bkPatUL var(--pat-dur) linear infinite;
+    }
+
+    .bks-pattern[data-pat-dir="up"] {
+      animation: bkPatUp var(--pat-dur) linear infinite;
+    }
+
+    .bks-pattern[data-pat-dir="down"] {
+      animation: bkPatDn var(--pat-dur) linear infinite;
+    }
+
+    .bks-pattern[data-pat-dir="left"] {
+      animation: bkPatLt var(--pat-dur) linear infinite;
+    }
+
+    .bks-pattern[data-pat-dir="right"] {
+      animation: bkPatRt var(--pat-dur) linear infinite;
+    }
+
+    .bks-pattern.paused {
+      animation-play-state: paused !important;
+    }
+
+    @keyframes bkPatDR {
+      from {
+        transform: translate3d(0, 0, 0);
+      }
+
+      to {
+        transform: translate3d(calc(var(--pat-tx) * var(--pat-scale)), calc(var(--pat-ty) * var(--pat-scale)), 0);
+      }
+    }
+
+    @keyframes bkPatUL {
+      from {
+        transform: translate3d(0, 0, 0);
+      }
+
+      to {
+        transform: translate3d(calc(var(--pat-tx) * var(--pat-scale) * -1), calc(var(--pat-ty) * var(--pat-scale) * -1), 0);
+      }
+    }
+
+    @keyframes bkPatUp {
+      from {
+        transform: translate3d(0, 0, 0);
+      }
+
+      to {
+        transform: translate3d(0, calc(var(--pat-ty) * var(--pat-scale) * -1), 0);
+      }
+    }
+
+    @keyframes bkPatDn {
+      from {
+        transform: translate3d(0, 0, 0);
+      }
+
+      to {
+        transform: translate3d(0, calc(var(--pat-ty) * var(--pat-scale)), 0);
+      }
+    }
+
+    @keyframes bkPatLt {
+      from {
+        transform: translate3d(0, 0, 0);
+      }
+
+      to {
+        transform: translate3d(calc(var(--pat-tx) * var(--pat-scale) * -1), 0, 0);
+      }
+    }
+
+    @keyframes bkPatRt {
+      from {
+        transform: translate3d(0, 0, 0);
+      }
+
+      to {
+        transform: translate3d(calc(var(--pat-tx) * var(--pat-scale)), 0, 0);
+      }
+    }
+
+    /* MAIN PERIMETER FRAME SHELL */
+    .bks-shell {
+      position: relative;
+      z-index: 10;
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      padding: 20px 28px 18px;
+      border-radius: calc(var(--bks-radius) + 6px);
+      border: 3px solid var(--bks-frame);
+      background: rgba(5, 8, 16, 0.18);
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.38);
+      gap: 14px;
+      overflow: hidden;
+    }
+
+    #bks-stage[data-light="1"] .bks-shell {
+      background: rgba(255, 255, 255, 0.35);
+    }
+
+    #bks-stage[data-cell-style="glass"] .bks-shell {
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    /* HEADER ARCHITECTURES */
+    .bks-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid color-mix(in srgb, var(--bks-frame) 45%, transparent);
+      flex-shrink: 0;
+    }
+
+    #bks-stage[data-header-style="cpt-banner"] .bks-header {
+      background: var(--bks-head-bg);
+      padding: 12px 24px;
+      border-radius: var(--bks-radius);
+      border-bottom: 4px solid var(--bks-accent);
+    }
+
+    #bks-stage[data-header-style="evo-underline"] .bks-header {
+      background: var(--bks-head-bg);
+      padding: 10px 24px;
+      border-bottom: 4px solid var(--bks-accent);
+      border-radius: 2px;
+    }
+
+    .bks-header-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .bks-logo-slot {
+      position: relative;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .bks-logo-slot.has-logo {
+      display: flex;
+    }
+
+    body.preview-mode .bks-logo-slot {
+      display: flex;
+      cursor: pointer;
+    }
+
+    .bks-logo {
+      width: calc(66px * var(--bks-logo-scale, 1));
+      height: calc(66px * var(--bks-logo-scale, 1));
+      max-width: 140px;
+      max-height: 92px;
+      object-fit: contain;
+      border-radius: 10px;
+      background: rgba(0, 0, 0, 0.3);
+      padding: 4px;
+      border: 1.5px solid var(--bks-frame);
+      display: none;
+      flex-shrink: 0;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+
+    .bks-logo.active {
+      display: block;
+    }
+
+    .bks-logo-empty-hit {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      height: 54px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1.5px dashed rgba(148, 163, 184, 0.45);
+      background: rgba(15, 23, 42, 0.45);
+      color: rgba(226, 232, 240, 0.78);
+      font-family: var(--bks-font-body);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
+    }
+
+    body.preview-mode .bks-logo-slot:not(.has-logo) .bks-logo-empty-hit {
+      display: inline-flex;
+    }
+
+    body.preview-mode .bks-logo-slot:hover .bks-logo {
+      border-color: #38bdf8;
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.35);
+      transform: scale(1.04);
+    }
+
+    body.preview-mode .bks-logo-slot:hover .bks-logo-empty-hit {
+      border-color: #38bdf8;
+      background: rgba(30, 58, 138, 0.42);
+      color: #fff;
+    }
+
+    body.preview-mode .bks-logo-slot::after {
+      content: '🏷️ LOGO';
+      position: absolute;
+      left: 50%;
+      bottom: -22px;
+      transform: translateX(-50%);
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: rgba(2, 6, 23, 0.92);
+      border: 1px solid rgba(56, 189, 248, 0.6);
+      color: #7dd3fc;
+      font-family: var(--bks-font-body);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.15s ease;
+      z-index: 30;
+    }
+
+    body.preview-mode .bks-logo-slot:hover::after {
+      opacity: 1;
+    }
+
+    .bks-title {
+      font-family: var(--bks-font-display);
+      font-size: calc(44px * var(--bks-font-scale));
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--bks-text);
+      line-height: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    #bks-stage[data-header-style="cpt-banner"] .bks-title {
+      color: var(--bks-head-text);
+    }
+
+    .bks-sub {
+      font-size: calc(17px * var(--bks-font-scale));
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--bks-accent);
+      margin-top: 4px;
+    }
+
+    .bks-mode-pill {
+      padding: 8px 18px;
+      border-radius: var(--bks-radius);
+      background: var(--bks-accent);
+      color: #090b10;
+      font-family: var(--bks-font-display);
+      font-size: calc(18px * var(--bks-font-scale));
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+
+    #bks-stage[data-light="1"] .bks-mode-pill {
+      color: #ffffff;
+    }
+
+    /* MAIN DYNAMIC CONTENT HOST */
+    .bks-content {
+      position: relative;
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* TREE / BRACKET ENGINE */
+    .bks-tree-wrap {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .bks-svg-lines {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .bks-svg-lines path {
+      fill: none;
+      stroke: var(--bks-wire);
+      stroke-width: var(--bks-wire-w);
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    #bks-stage[data-connector="step-glow"] .bks-svg-lines path {
+      filter: drop-shadow(0 0 6px var(--bks-wire));
+    }
+
+    .bks-zone {
+      position: relative;
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .bks-zone.winners {
+      flex: 1.05;
+    }
+
+    .bks-zone.losers {
+      flex: 1;
+      padding-top: 12px;
+      border-top: 2px solid color-mix(in srgb, var(--bks-frame) 36%, transparent);
+    }
+
+    .bks-zone-tag {
+      font-size: calc(13px * var(--bks-font-scale));
+      font-weight: 900;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--bks-accent);
+    }
+
+    .bks-zone.losers .bks-zone-tag {
+      color: var(--bks-accent2);
+    }
+
+    .bks-grid {
+      flex: 1;
+      display: grid;
+      gap: 12px 44px;
+      align-items: center;
+    }
+
+    .bks-grid.winners-cols {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .bks-grid.winners-cols.no-reset {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .bks-grid.losers-cols {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .bks-grid.losers-cols.no-reset {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .bks-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-around;
+      gap: 14px;
+      height: 100%;
+      min-width: 0;
+    }
+
+    .bks-col-cards {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-around;
+      gap: 10px;
+    }
+
+    .bks-col.compact-4 {
+      gap: 6px;
+    }
+
+    .bks-col.compact-4 .bks-col-cards {
+      gap: 6px;
+    }
+
+    .bks-col.compact-4 .bks-row {
+      min-height: 31px;
+    }
+
+    .bks-col.compact-4 .bks-name-wrap {
+      font-size: calc(16px * var(--bks-font-scale));
+    }
+
+    .bks-col.compact-4 .bks-score {
+      font-size: calc(19px * var(--bks-font-scale));
+      min-width: 38px;
+    }
+
+    /* SCROLLABLE MULTI-ROUND VIEWPORT (Top 16 / Top 32 / Top 64 / Large Pools / Round Robin) */
+    .bks-scroll-viewport {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .bks-scroll-viewport.is-scrollable {
+      overflow: auto;
+      padding-right: 6px;
+      padding-bottom: 6px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--bks-accent) rgba(0, 0, 0, 0.28);
+    }
+
+    .bks-scroll-viewport.is-scrollable::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+
+    .bks-scroll-viewport.is-scrollable::-webkit-scrollbar-track {
+      background: rgba(0, 0, 0, 0.22);
+      border-radius: 99px;
+    }
+
+    .bks-scroll-viewport.is-scrollable::-webkit-scrollbar-thumb {
+      background: var(--bks-accent);
+      border-radius: 99px;
+    }
+
+    .bks-tree-wrap.is-wide-tree {
+      flex: 0 0 auto;
+      min-width: max-content;
+      width: max-content;
+      min-height: 100%;
+      padding: 4px 12px 14px 4px;
+    }
+
+    /* Stacked Qualification Cut Fit (e.g. Top 16 -> Top 8: WINNERS clearly on TOP, LOSERS clearly on BOTTOM, 0 scroll in 1080p!) */
+    .bks-tree-wrap.is-stacked-qual-fit {
+      gap: 10px;
+    }
+
+    .bks-tree-wrap.is-stacked-qual-fit .bks-zone-tag {
+      font-size: calc(12px * var(--bks-font-scale));
+      margin-bottom: 2px;
+    }
+
+    .bks-tree-wrap.is-stacked-qual-fit .bks-col-head {
+      padding: 3px 10px;
+      font-size: calc(12px * var(--bks-font-scale));
+      margin-bottom: 4px;
+    }
+
+    .bks-tree-wrap.is-stacked-qual-fit .bks-col-cards {
+      gap: 5px;
+    }
+
+    .bks-tree-wrap.is-stacked-qual-fit .bks-match-head {
+      padding: 2px 8px;
+      font-size: calc(9.5px * var(--bks-font-scale));
+    }
+
+    .bks-tree-wrap.is-stacked-qual-fit .bks-row {
+      min-height: 28px;
+    }
+
+    .bks-tree-wrap.is-stacked-qual-fit .bks-name {
+      font-size: calc(14.5px * var(--bks-font-scale));
+    }
+
+    .bks-tree-wrap.is-stacked-qual-fit .bks-score {
+      min-width: 34px;
+      font-size: calc(15.5px * var(--bks-font-scale));
+    }
+
+    .bks-tree-wrap.is-stacked-qual-fit .bks-iso {
+      min-width: 52px;
+      padding: 0 6px;
+    }
+
+    /* Progression Destination Column (e.g. -> TOP8 TEKKEN) */
+    .bks-dest-col .bks-col-cards {
+      justify-content: space-around;
+    }
+
+    .bks-dest-pill {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 2px;
+      padding: 8px 12px;
+      border-radius: var(--bks-radius, 6px);
+      background: var(--bks-head-bg);
+      border: 1.5px solid var(--bks-accent);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+      min-height: 58px;
+    }
+
+    .bks-tree-wrap.is-stacked-qual-fit .bks-dest-pill {
+      min-height: 54px;
+      padding: 5px 10px;
+    }
+
+    .bks-dest-pill.is-winners {
+      border-left: 4px solid var(--bks-win-accent);
+    }
+
+    .bks-dest-pill.is-losers {
+      border-left: 4px solid var(--bks-accent);
+    }
+
+    .bks-dest-pill.is-pending {
+      opacity: 0.78;
+      border-style: dashed;
+    }
+
+    .bks-dp-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: calc(9.5px * var(--bks-font-scale));
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .bks-dp-tag {
+      color: var(--bks-muted);
+    }
+
+    .bks-dp-target {
+      color: var(--bks-accent);
+    }
+
+    .bks-dp-player {
+      font-family: var(--bks-font-display);
+      font-size: calc(15px * var(--bks-font-scale));
+      color: var(--bks-text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .bks-dp-seed {
+      color: var(--bks-accent2);
+      font-size: 0.85em;
+      margin-right: 5px;
+    }
+
+    .bks-dp-tbd {
+      font-family: var(--bks-font-body);
+      font-size: calc(13px * var(--bks-font-scale));
+      color: var(--bks-muted);
+      font-weight: 700;
+    }
+
+    /* Compact verified Origin Pool provenance chip inside Bracket cards (e.g. P6·#1) */
+    .bks-origin-chip {
+      align-self: center;
+      margin: 0 6px 0 2px;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-family: var(--bks-font-body);
+      font-size: calc(10.5px * var(--bks-font-scale));
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      color: var(--bks-accent2, #38bdf8);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    #bks-stage[data-light-cell="1"] .bks-origin-chip {
+      background: rgba(15, 23, 42, 0.08);
+      border-color: rgba(15, 23, 42, 0.22);
+      color: #0f172a;
+    }
+
+    /* Unified Round Robin Pool Detail View (Left: Standings Table · Right: Round-by-Round Matches) */
+    .bks-rr-detail-grid {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: minmax(480px, 42%) minmax(0, 1fr);
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .bks-rr-standings-panel {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      background: var(--bks-cell-bg);
+      color: var(--bks-cell-text);
+      border: 1.5px solid var(--bks-cell-border);
+      border-radius: var(--bks-radius, 8px);
+      overflow: hidden;
+    }
+
+    .bks-rr-st-ribbon {
+      padding: 5px 12px;
+      font-size: calc(11px * var(--bks-font-scale));
+      font-weight: 900;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--bks-accent2);
+      border-bottom: 1px solid var(--bks-cell-border);
+    }
+
+    .bks-rr-st-ribbon.is-complete {
+      background: rgba(34, 197, 94, 0.16);
+      color: var(--bks-win-accent);
+    }
+
+    .bks-rr-matches-panel {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      gap: 8px;
+    }
+
+    .bks-rr-rounds-scroll {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+      gap: 12px;
+      overflow-y: auto;
+      padding-right: 4px;
+      align-content: start;
+    }
+
+    .bks-rr-round-block {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .bks-rr-round-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .bks-rr-round-cards .bks-row {
+      min-height: 30px;
+    }
+
+    .bks-rr-round-cards .bks-name {
+      font-size: calc(14px * var(--bks-font-scale));
+    }
+
+    .bks-zone.is-scroll-zone {
+      flex: 0 0 auto;
+    }
+
+    .bks-dyn-grid {
+      gap: 10px 42px;
+      align-items: stretch;
+    }
+
+    .bks-scroll-viewport.density-md .bks-row {
+      min-height: 32px;
+    }
+
+    .bks-scroll-viewport.density-md .bks-name-wrap {
+      font-size: calc(16px * var(--bks-font-scale));
+      padding: 0 8px;
+    }
+
+    .bks-scroll-viewport.density-md .bks-score {
+      min-width: 38px;
+      font-size: calc(19px * var(--bks-font-scale));
+    }
+
+    .bks-scroll-viewport.density-md .bks-iso {
+      min-width: 36px;
+      padding: 0 5px;
+      font-size: calc(11px * var(--bks-font-scale));
+    }
+
+    .bks-scroll-viewport.density-xl .bks-row {
+      min-height: 28px;
+    }
+
+    .bks-scroll-viewport.density-xl .bks-match-head {
+      padding: 2px 7px;
+      font-size: calc(10px * var(--bks-font-scale));
+    }
+
+    .bks-scroll-viewport.density-xl .bks-name-wrap {
+      font-size: calc(14.5px * var(--bks-font-scale));
+      padding: 0 7px;
+    }
+
+    .bks-scroll-viewport.density-xl .bks-score {
+      min-width: 34px;
+      font-size: calc(16px * var(--bks-font-scale));
+    }
+
+    .bks-scroll-viewport.density-xl .bks-iso {
+      min-width: 32px;
+      padding: 0 4px;
+      font-size: calc(10px * var(--bks-font-scale));
+    }
+
+    .bks-scroll-viewport.density-xl .bks-flag-svg {
+      width: 18px;
+      height: 12px;
+    }
+
+    .bks-scroll-viewport.density-xl .bks-seed {
+      min-width: 24px;
+      font-size: calc(10.5px * var(--bks-font-scale));
+    }
+
+    .bks-mh-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .bks-id-tag {
+      padding: 0 5px;
+      border-radius: 3px;
+      background: rgba(255, 255, 255, 0.16);
+      color: #f8fafc;
+      font-size: 0.9em;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .bks-score.is-dq {
+      font-size: calc(14px * var(--bks-font-scale));
+      color: #fca5a5;
+    }
+
+    .bks-score.is-dq-win {
+      color: #4ade80;
+      font-weight: 900;
+    }
+
+    .bks-empty-msg {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 36px;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--bks-muted);
+      background: rgba(0, 0, 0, 0.22);
+      border: 2px dashed color-mix(in srgb, var(--bks-frame) 45%, transparent);
+      border-radius: var(--bks-radius);
+    }
+
+    /* ROUND ROBIN SCHEDULE GRID */
+    .bks-rr-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: max-content;
+      width: 100%;
+    }
+
+    .bks-rr-grid {
+      display: grid;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .bks-rr-col {
+      height: auto;
+      justify-content: flex-start;
+      gap: 10px;
+    }
+
+    .bks-rr-matches {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .bks-col-head {
+      padding: 6px 12px;
+      background: var(--bks-head-bg);
+      color: var(--bks-head-text);
+      border-bottom: 3px solid var(--bks-accent);
+      border-radius: var(--bks-radius) var(--bks-radius) 0 0;
+      font-family: var(--bks-font-display);
+      font-size: calc(14px * var(--bks-font-scale));
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-align: center;
+    }
+
+    #bks-stage[data-header-style="minimal"] .bks-col-head {
+      background: transparent;
+      color: var(--bks-muted);
+      border-bottom: 1.5px solid color-mix(in srgb, var(--bks-frame) 35%, transparent);
+      padding: 2px 6px 5px;
+    }
+
+    /* MATCH BOXES & CELL GEOMETRIES */
+    .bks-match {
+      position: relative;
+      background: var(--bks-cell-bg);
+      border: 2px solid var(--bks-cell-border);
+      border-radius: var(--bks-radius);
+      overflow: hidden;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.3);
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    #bks-stage[data-cell-style="chamfer"] .bks-match {
+      clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+      border-radius: 0;
+    }
+
+    #bks-stage[data-cell-style="angled"] .bks-match {
+      transform: skewX(-4deg);
+      border-radius: 3px;
+    }
+
+    #bks-stage[data-cell-style="angled"] .bks-match>* {
+      transform: skewX(4deg);
+    }
+
+    #bks-stage[data-cell-style="glass"] .bks-match {
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .bks-match.is-active {
+      border-color: var(--bks-accent);
+      box-shadow: 0 0 0 2px var(--bks-accent), 0 0 24px color-mix(in srgb, var(--bks-accent) 42%, transparent);
+    }
+
+    .bks-match.is-selected {
+      outline: 3px solid #38bdf8;
+      outline-offset: 2px;
+    }
+
+    .bks-match-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 3px 10px;
+      background: rgba(0, 0, 0, 0.24);
+      font-size: calc(11px * var(--bks-font-scale));
+      font-weight: 900;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--bks-muted);
+    }
+
+    #bks-stage[data-light-cell="1"] .bks-match-head {
+      background: #1e293b;
+      color: #e2e8f0;
+    }
+
+    .bks-live-dot {
+      color: #4ade80;
+      font-weight: 900;
+    }
+
+    .bks-qual-tag {
+      color: var(--bks-accent);
+      font-weight: 900;
+    }
+
+    .bks-qual-tag.is-pending {
+      opacity: 0.78;
+      font-weight: 800;
+    }
+
+    .bks-row {
+      display: flex;
+      align-items: stretch;
+      min-height: 44px;
+      border-top: 1px solid var(--bks-cell-border);
+      color: var(--bks-cell-text);
+    }
+
+    .bks-row.is-winner {
+      background: var(--bks-win-bg);
+    }
+
+    .bks-row.is-loser {
+      opacity: 0.54;
+    }
+
+    .bks-iso {
+      min-width: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 0 7px;
+      background: var(--bks-iso-bg);
+      color: var(--bks-iso-text);
+      font-size: calc(13px * var(--bks-font-scale));
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      flex-shrink: 0;
+    }
+
+    .bks-flag-svg {
+      width: 22px;
+      height: 15px;
+      border-radius: 2px;
+      overflow: hidden;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .bks-flag-svg svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .bks-seed {
+      min-width: 30px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 5px;
+      font-size: calc(12px * var(--bks-font-scale));
+      font-weight: 900;
+      color: var(--bks-accent);
+      background: rgba(0, 0, 0, 0.16);
+      flex-shrink: 0;
+    }
+
+    #bks-stage[data-light-cell="1"] .bks-seed {
+      color: #b45309;
+      background: rgba(15, 23, 42, 0.07);
+    }
+
+    .bks-name-wrap {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 0 12px;
+      font-family: var(--bks-font-display);
+      font-size: calc(20px * var(--bks-font-scale));
+      font-weight: 800;
+      text-transform: uppercase;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .bks-name {
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .bks-sp {
+      font-family: var(--bks-font-body);
+      font-size: calc(15px * var(--bks-font-scale));
+      font-weight: 800;
+      opacity: 0.72;
+      flex-shrink: 0;
+    }
+
+    .bks-score {
+      min-width: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bks-score-bg);
+      color: var(--bks-score-text);
+      font-family: var(--bks-font-display);
+      font-size: calc(24px * var(--bks-font-scale));
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .bks-row.is-winner .bks-score {
+      background: var(--bks-win-accent);
+      color: #051b0e;
+    }
+
+    /* MODE 2: POOLS / GROUPS PROGRESS GRID (DYNAMIC 4, 5, 6, 8, 12, 16+ PLAYERS!) */
+    .bks-pools-wrap,
+    .bks-standings-wrap {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .bks-pools-grid {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      gap: 16px;
+      grid-template-columns: repeat(2, 1fr);
+      grid-auto-rows: minmax(0, 1fr);
+    }
+
+    .bks-pools-grid.cols-1 {
+      grid-template-columns: 1fr;
+    }
+
+    .bks-pools-grid.cols-3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .bks-pool-card {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      background: var(--bks-cell-bg);
+      color: var(--bks-cell-text);
+      border: 2px solid var(--bks-cell-border);
+      border-radius: var(--bks-radius);
+      overflow: hidden;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.32);
+      cursor: pointer;
+    }
+
+    .bks-pool-card.is-selected {
+      outline: 3px solid #38bdf8;
+      outline-offset: 2px;
+    }
+
+    .bks-pool-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 14px;
+      background: var(--bks-head-bg);
+      color: var(--bks-head-text);
+      border-bottom: 3px solid var(--bks-accent);
+      flex-shrink: 0;
+    }
+
+    .bks-pool-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .bks-pool-code {
+      font-family: var(--bks-font-display);
+      font-size: calc(22px * var(--bks-font-scale));
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+
+    .bks-pool-cnt {
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.14);
+      color: var(--bks-accent);
+      font-size: calc(11px * var(--bks-font-scale));
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      flex-shrink: 0;
+    }
+
+    .bks-pool-sub {
+      font-size: calc(13px * var(--bks-font-scale));
+      font-weight: 700;
+      opacity: 0.82;
+      text-transform: uppercase;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .bks-pool-status {
+      padding: 3px 10px;
+      border-radius: 99px;
+      font-size: calc(11.5px * var(--bks-font-scale));
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .bks-pool-status.is-live {
+      background: rgba(34, 197, 94, 0.22);
+      color: #4ade80;
+      border: 1px solid rgba(34, 197, 94, 0.55);
+    }
+
+    .bks-pool-status.is-complete {
+      background: rgba(250, 204, 21, 0.22);
+      color: #fde047;
+      border: 1px solid rgba(250, 204, 21, 0.55);
+    }
+
+    .bks-pool-cols-hdr {
+      display: grid;
+      grid-template-columns: 38px 1fr 68px 98px;
+      align-items: center;
+      padding: 4px 12px;
+      background: rgba(0, 0, 0, 0.18);
+      font-size: calc(11px * var(--bks-font-scale));
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      color: var(--bks-muted);
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+
+    .bks-pool-cols-hdr.has-diff,
+    .bks-pool-row.has-diff {
+      grid-template-columns: 34px 1fr 56px 46px 96px;
+    }
+
+    .bks-rr-standings-panel .bks-pool-cols-hdr.has-diff,
+    .bks-rr-standings-panel .bks-pool-row.has-diff {
+      grid-template-columns: 34px 1fr 56px 46px 136px;
+    }
+
+    .bks-rr-standings-panel .bks-pr-pill {
+      white-space: nowrap;
+      font-size: calc(11px * var(--bks-font-scale));
+    }
+
+    .bks-pr-diff {
+      font-family: var(--bks-font-display);
+      font-size: calc(14px * var(--bks-font-scale));
+      font-weight: 800;
+      text-align: center;
+      opacity: 0.85;
+    }
+
+    .bks-pr-diff.is-pos {
+      color: var(--bks-win-accent);
+    }
+
+    .bks-pr-diff.is-neg {
+      color: #f87171;
+    }
+
+    #bks-stage[data-light-cell="1"] .bks-pool-cols-hdr {
+      background: rgba(15, 23, 42, 0.08);
+      color: #475569;
+    }
+
+    .bks-pool-rows {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      scrollbar-width: thin;
+    }
+
+    .bks-pool-row {
+      flex: 1 0 auto;
+      display: grid;
+      grid-template-columns: 38px 1fr 68px 98px;
+      align-items: center;
+      padding: 3px 12px;
+      border-top: 1px solid var(--bks-cell-border);
+      border-left: 5px solid transparent;
+    }
+
+    /* Auto-density scaling for 5-6, 7-8, and 9+ players per pool so NOTHING ever clips! */
+    .bks-pool-card.pool-sz-6 .bks-pool-row {
+      padding: 2px 12px;
+    }
+
+    .bks-pool-card.pool-sz-6 .bks-pr-rank,
+    .bks-pool-card.pool-sz-6 .bks-pr-name {
+      font-size: calc(17px * var(--bks-font-scale));
+    }
+
+    .bks-pool-card.pool-sz-6 .bks-pr-wl {
+      font-size: calc(16px * var(--bks-font-scale));
+    }
+
+    .bks-pool-card.pool-sz-6 .bks-pr-pill {
+      padding: 2px 7px;
+      font-size: calc(10.5px * var(--bks-font-scale));
+    }
+
+    .bks-pool-card.pool-sz-8 .bks-pool-head {
+      padding: 6px 12px;
+    }
+
+    .bks-pool-card.pool-sz-8 .bks-pool-code {
+      font-size: calc(19px * var(--bks-font-scale));
+    }
+
+    .bks-pool-card.pool-sz-8 .bks-pool-row {
+      padding: 1px 10px;
+      min-height: 28px;
+    }
+
+    .bks-pool-card.pool-sz-8 .bks-pr-rank,
+    .bks-pool-card.pool-sz-8 .bks-pr-name {
+      font-size: calc(15px * var(--bks-font-scale));
+    }
+
+    .bks-pool-card.pool-sz-8 .bks-pr-wl {
+      font-size: calc(14.5px * var(--bks-font-scale));
+    }
+
+    .bks-pool-card.pool-sz-8 .bks-pr-pill {
+      padding: 1px 6px;
+      font-size: calc(10px * var(--bks-font-scale));
+    }
+
+    .bks-pool-card.pool-sz-8 .bks-flag-svg {
+      width: 18px;
+      height: 12px;
+    }
+
+    .bks-pool-card.pool-sz-many .bks-pool-row {
+      flex: 0 0 auto;
+      min-height: 30px;
+      padding: 2px 10px;
+    }
+
+    .bks-pool-card.pool-sz-many .bks-pr-rank,
+    .bks-pool-card.pool-sz-many .bks-pr-name {
+      font-size: calc(15px * var(--bks-font-scale));
+    }
+
+    .bks-pool-card.pool-sz-many .bks-pr-wl {
+      font-size: calc(14px * var(--bks-font-scale));
+    }
+
+    .bks-pool-card.pool-sz-many .bks-pr-pill {
+      padding: 1px 6px;
+      font-size: calc(10px * var(--bks-font-scale));
+    }
+
+    .bks-pool-empty {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      font-size: 15px;
+      opacity: 0.7;
+      font-weight: 700;
+    }
+
+    .bks-page-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 5px 14px;
+      border-radius: var(--bks-radius);
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid color-mix(in srgb, var(--bks-frame) 35%, transparent);
+      font-family: var(--bks-font-display);
+      font-size: calc(13px * var(--bks-font-scale));
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      color: var(--bks-accent);
+      flex-shrink: 0;
+    }
+
+    .bks-page-dots {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .bks-page-dots i {
+      width: 10px;
+      height: 10px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.24);
+      display: block;
+    }
+
+    .bks-page-dots i.active {
+      width: 24px;
+      background: var(--bks-accent);
+    }
+
+    .bks-pool-row.is-winners {
+      background: var(--bks-win-bg);
+      border-left-color: var(--bks-win-accent);
+    }
+
+    .bks-pool-row.is-losers {
+      border-left-color: var(--bks-accent);
+    }
+
+    .bks-pool-row.is-out {
+      opacity: 0.56;
+    }
+
+    .bks-pr-rank {
+      font-family: var(--bks-font-display);
+      font-size: calc(20px * var(--bks-font-scale));
+      font-weight: 900;
+      opacity: 0.85;
+    }
+
+    .bks-pr-player {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .bks-pr-player .bks-iso {
+      min-width: auto;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    .bks-pr-name {
+      font-family: var(--bks-font-display);
+      font-size: calc(20px * var(--bks-font-scale));
+      font-weight: 800;
+      text-transform: uppercase;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .bks-pr-wl {
+      font-family: var(--bks-font-display);
+      font-size: calc(19px * var(--bks-font-scale));
+      font-weight: 900;
+      text-align: center;
+    }
+
+    .bks-pr-pill {
+      justify-self: end;
+      padding: 3px 9px;
+      border-radius: 5px;
+      font-size: calc(12px * var(--bks-font-scale));
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(100, 116, 139, 0.25);
+      color: var(--bks-cell-text);
+    }
+
+    .bks-pr-pill.is-winners {
+      background: var(--bks-win-accent);
+      color: #051b0e;
+    }
+
+    .bks-pr-pill.is-losers {
+      background: var(--bks-accent);
+      color: #090b10;
+    }
+
+    .bks-pr-pill.is-alive {
+      background: var(--bks-accent2);
+      color: #090b10;
+    }
+
+    .bks-pr-pill.is-qualified {
+      background: var(--bks-win-accent);
+      color: #051b0e;
+    }
+
+    .bks-pr-pill.is-provisional-qual {
+      background: rgba(56, 189, 248, 0.25);
+      border: 1px solid rgba(56, 189, 248, 0.55);
+      color: var(--bks-accent2);
+    }
+
+    /* MODE 4: STANDINGS LEADERBOARD (TOP 8 / 16 / 32 / 64 · PAGINATED & SCROLLABLE) */
+    .bks-standings-scroll-wrap {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      padding-right: 6px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--bks-accent) rgba(0, 0, 0, 0.28);
+    }
+
+    .bks-standings-scroll-wrap::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    .bks-standings-scroll-wrap::-webkit-scrollbar-thumb {
+      background: var(--bks-accent);
+      border-radius: 99px;
+    }
+
+    .bks-t16-grid {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+    }
+
+    .bks-t16-grid.is-scroll-grid {
+      flex: 0 0 auto;
+      min-height: auto;
+    }
+
+    .bks-t16-grid.is-scroll-grid .bks-t16-row {
+      flex: 0 0 62px;
+    }
+
+    .bks-t16-grid.is-top8-cut .bks-t16-name {
+      font-size: calc(28px * var(--bks-font-scale));
+    }
+
+    .bks-t16-grid.is-top8-cut .bks-t16-rank {
+      width: 72px;
+      font-size: calc(24px * var(--bks-font-scale));
+    }
+
+    .bks-standings-col {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      min-height: 0;
+    }
+
+    .bks-t16-row {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 14px 0 0;
+      background: var(--bks-cell-bg);
+      color: var(--bks-cell-text);
+      border: 1.5px solid var(--bks-cell-border);
+      border-left: 6px solid transparent;
+      border-radius: var(--bks-radius);
+      overflow: hidden;
+    }
+
+    .bks-t16-row.is-champ {
+      box-shadow: inset 0 0 0 2px var(--bks-accent);
+    }
+
+    .bks-t16-row.is-winners {
+      background: var(--bks-win-bg);
+      border-left-color: var(--bks-win-accent);
+    }
+
+    .bks-t16-row.is-losers {
+      border-left-color: var(--bks-accent);
+    }
+
+    .bks-t16-row.is-out {
+      opacity: 0.64;
+    }
+
+    .bks-t16-rank {
+      min-width: 58px;
+      padding: 0 6px;
+      align-self: stretch;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bks-score-bg);
+      color: var(--bks-score-text);
+      font-family: var(--bks-font-display);
+      font-size: calc(19px * var(--bks-font-scale));
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .bks-t16-row .bks-iso {
+      align-self: stretch;
+    }
+
+    .bks-t16-info {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .bks-t16-name {
+      font-family: var(--bks-font-display);
+      font-size: calc(22px * var(--bks-font-scale));
+      font-weight: 900;
+      text-transform: uppercase;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.05;
+    }
+
+    .bks-t16-char {
+      font-size: calc(13px * var(--bks-font-scale));
+      font-weight: 800;
+      opacity: 0.72;
+      text-transform: uppercase;
+    }
+
+    /* LIVE LIFECYCLE / PROVISIONAL STATUS RIBBON */
+    .bks-status-ribbon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 5px 16px;
+      border-radius: var(--bks-radius);
+      font-family: var(--bks-font-display);
+      font-size: calc(13px * var(--bks-font-scale));
+      font-weight: 800;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1.5px solid color-mix(in srgb, var(--bks-accent) 55%, transparent);
+      color: var(--bks-accent);
+      flex-shrink: 0;
+      margin-bottom: 6px;
+    }
+
+    .bks-status-ribbon.is-provisional,
+    .bks-status-ribbon.is-pools_live {
+      background: rgba(245, 158, 11, 0.16);
+      border-color: rgba(251, 191, 36, 0.65);
+      color: #fde047;
+    }
+
+    .bks-status-ribbon.is-upcoming {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: rgba(56, 189, 248, 0.58);
+      color: #7dd3fc;
+    }
+
+    .bks-status-ribbon.is-live,
+    .bks-status-ribbon.is-finals_live {
+      background: rgba(34, 197, 94, 0.16);
+      border-color: rgba(74, 222, 128, 0.58);
+      color: #86efac;
+    }
+
+    .bks-status-ribbon.is-final {
+      background: rgba(250, 204, 21, 0.16);
+      border-color: rgba(250, 204, 21, 0.65);
+      color: #fef08a;
+    }
+
+    #bks-stage[data-light="1"] .bks-status-ribbon {
+      background: rgba(15, 23, 42, 0.86);
+      color: #fef08a;
+    }
+
+    /* MODE 5: ENTRANTS / TOURNAMENT ROSTER (UNLIMITED · MULTI-COLUMN · SMOOTH AUTO-SCROLL) */
+    .bks-roster-wrap {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      overflow: hidden;
+    }
+
+    .bks-roster-meta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 6px 14px;
+      border-radius: var(--bks-radius);
+      background: var(--bks-head-bg);
+      border: 1.5px solid color-mix(in srgb, var(--bks-frame) 45%, transparent);
+      flex-shrink: 0;
+    }
+
+    .bks-roster-meta-left,
+    .bks-roster-meta-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+
+    .bks-roster-count-pill {
+      font-family: var(--bks-font-display);
+      font-size: calc(15px * var(--bks-font-scale));
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      color: var(--bks-head-text);
+      text-transform: uppercase;
+    }
+
+    .bks-roster-chip {
+      padding: 2px 9px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.12);
+      color: #e2e8f0;
+      font-size: calc(11.5px * var(--bks-font-scale));
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .bks-roster-chip.is-upcoming {
+      background: rgba(56, 189, 248, 0.24);
+      color: #7dd3fc;
+    }
+
+    .bks-roster-chip.is-provisional {
+      background: rgba(245, 158, 11, 0.24);
+      color: #fde047;
+    }
+
+    .bks-roster-chip.is-live {
+      background: rgba(34, 197, 94, 0.24);
+      color: #86efac;
+    }
+
+    .bks-roster-chip.is-final {
+      background: rgba(250, 204, 21, 0.25);
+      color: #fef08a;
+    }
+
+    .bks-roster-progress {
+      padding: 3px 10px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid color-mix(in srgb, var(--bks-accent) 45%, transparent);
+      color: var(--bks-accent);
+      font-family: var(--bks-font-display);
+      font-size: calc(11.5px * var(--bks-font-scale));
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .bks-roster-viewport {
+      position: relative;
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .bks-roster-viewport.is-scrolling {
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 22px, #000 calc(100% - 22px), transparent 100%);
+      mask-image: linear-gradient(to bottom, transparent 0%, #000 22px, #000 calc(100% - 22px), transparent 100%);
+    }
+
+    .bks-roster-viewport.is-static-overflow {
+      overflow-y: auto;
+      padding-right: 6px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--bks-accent) rgba(0, 0, 0, 0.28);
+    }
+
+    .bks-roster-track {
+      width: 100%;
+      padding: 4px 2px 24px;
+      will-change: transform, opacity;
+      transform: translate3d(0, 0, 0);
+      transition: opacity 0.24s ease;
+    }
+
+    .bks-roster-track.is-fading {
+      opacity: 0.06;
+    }
+
+    .bks-roster-grid {
+      display: grid;
+      gap: 9px 12px;
+      align-items: stretch;
+    }
+
+    .bks-roster-grid.cols-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .bks-roster-grid.cols-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .bks-roster-grid.cols-4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .bks-roster-grid.cols-5 {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+
+    .bks-roster-grid.cols-6 {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+
+    .bks-roster-card {
+      contain: layout style;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 0 10px 0 0;
+      background: var(--bks-cell-bg);
+      color: var(--bks-cell-text);
+      border: 1.5px solid var(--bks-cell-border);
+      border-left: 5px solid color-mix(in srgb, var(--bks-accent) 55%, transparent);
+      border-radius: var(--bks-radius);
+      overflow: hidden;
+    }
+
+    .bks-roster-card.is-winners {
+      background: var(--bks-win-bg);
+      border-left-color: var(--bks-win-accent);
+    }
+
+    .bks-roster-card.is-losers {
+      border-left-color: var(--bks-accent);
+    }
+
+    .bks-roster-card.is-alive {
+      border-left-color: var(--bks-accent2);
+    }
+
+    .bks-roster-card.is-out,
+    .bks-roster-card.is-dq {
+      opacity: 0.62;
+      border-left-color: rgba(148, 163, 184, 0.5);
+    }
+
+    .bks-rc-seed {
+      min-width: 44px;
+      padding: 0 6px;
+      align-self: stretch;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bks-score-bg);
+      color: var(--bks-score-text);
+      font-family: var(--bks-font-display);
+      font-size: calc(15px * var(--bks-font-scale));
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .bks-rc-seed.is-idx {
+      opacity: 0.78;
+    }
+
+    .bks-roster-card .bks-iso {
+      align-self: stretch;
+      min-width: 34px;
+      padding: 0 5px;
+    }
+
+    .bks-rc-name-wrap {
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    .bks-rc-name {
+      font-family: var(--bks-font-display);
+      font-size: calc(18px * var(--bks-font-scale));
+      font-weight: 900;
+      text-transform: uppercase;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .bks-rc-meta {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .bks-rc-pool {
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: rgba(15, 23, 42, 0.14);
+      color: var(--bks-cell-text);
+      font-size: calc(10.5px * var(--bks-font-scale));
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    #bks-stage[data-light-cell="0"] .bks-rc-pool {
+      background: rgba(255, 255, 255, 0.14);
+      color: #e2e8f0;
+    }
+
+    .bks-rc-place {
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: var(--bks-accent);
+      color: #090b10;
+      font-size: calc(10.5px * var(--bks-font-scale));
+      font-weight: 900;
+    }
+
+    .bks-rc-status {
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: calc(10px * var(--bks-font-scale));
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: rgba(100, 116, 139, 0.24);
+      color: var(--bks-cell-text);
+    }
+
+    .bks-rc-status.is-winners {
+      background: var(--bks-win-accent);
+      color: #051b0e;
+    }
+
+    .bks-rc-status.is-losers {
+      background: var(--bks-accent);
+      color: #090b10;
+    }
+
+    .bks-rc-status.is-alive {
+      background: var(--bks-accent2);
+      color: #090b10;
+    }
+
+    .bks-rc-status.is-dq {
+      background: #ef4444;
+      color: #ffffff;
+    }
+
+    .bks-rc-status.is-pending {
+      background: rgba(56, 189, 248, 0.22);
+      color: var(--bks-cell-text);
+    }
+
+    #bks-stage[data-light-cell="0"] .bks-rc-status.is-pending,
+    #bks-stage[data-light-cell="0"] .bks-rc-status.is-out {
+      color: #e2e8f0;
+    }
+
+    /* Adaptive Density Tiers for 16 / 32 / 64 / 128 / 256+ Entrants */
+    .bks-roster-wrap.roster-tier-lg .bks-roster-grid {
+      gap: 14px 18px;
+    }
+
+    .bks-roster-wrap.roster-tier-lg .bks-roster-card {
+      min-height: 76px;
+    }
+
+    .bks-roster-wrap.roster-tier-lg .bks-rc-seed {
+      min-width: 60px;
+      font-size: calc(21px * var(--bks-font-scale));
+    }
+
+    .bks-roster-wrap.roster-tier-lg .bks-rc-name {
+      font-size: calc(25px * var(--bks-font-scale));
+    }
+
+    .bks-roster-wrap.roster-tier-lg .bks-rc-pool,
+    .bks-roster-wrap.roster-tier-lg .bks-rc-status {
+      font-size: calc(12px * var(--bks-font-scale));
+      padding: 3px 8px;
+    }
+
+    .bks-roster-wrap.roster-tier-md .bks-roster-grid {
+      gap: 10px 14px;
+    }
+
+    .bks-roster-wrap.roster-tier-md .bks-roster-card {
+      min-height: 54px;
+    }
+
+    .bks-roster-wrap.roster-tier-md .bks-rc-seed {
+      min-width: 48px;
+      font-size: calc(17px * var(--bks-font-scale));
+    }
+
+    .bks-roster-wrap.roster-tier-md .bks-rc-name {
+      font-size: calc(20px * var(--bks-font-scale));
+    }
+
+    .bks-roster-wrap.roster-tier-sm .bks-roster-grid {
+      gap: 7px 10px;
+    }
+
+    .bks-roster-wrap.roster-tier-sm .bks-roster-card {
+      min-height: 41px;
+      gap: 6px;
+      padding-right: 8px;
+    }
+
+    .bks-roster-wrap.roster-tier-sm .bks-rc-seed {
+      min-width: 40px;
+      font-size: calc(13.5px * var(--bks-font-scale));
+    }
+
+    .bks-roster-wrap.roster-tier-sm .bks-rc-name {
+      font-size: calc(16px * var(--bks-font-scale));
+    }
+
+    .bks-roster-wrap.roster-tier-xs .bks-roster-grid {
+      gap: 6px 9px;
+    }
+
+    .bks-roster-wrap.roster-tier-xs .bks-roster-card {
+      min-height: 36px;
+      gap: 5px;
+      padding-right: 7px;
+    }
+
+    .bks-roster-wrap.roster-tier-xs .bks-rc-seed {
+      min-width: 38px;
+      font-size: calc(12.5px * var(--bks-font-scale));
+    }
+
+    .bks-roster-wrap.roster-tier-xs .bks-rc-name {
+      font-size: calc(14.5px * var(--bks-font-scale));
+    }
+
+    .bks-roster-wrap.roster-tier-xs .bks-flag-svg {
+      width: 17px;
+      height: 11px;
+    }
+
+    .bks-roster-wrap.roster-tier-xs .bks-roster-card .bks-iso {
+      min-width: 28px;
+      padding: 0 4px;
+      font-size: calc(10px * var(--bks-font-scale));
+    }
+
+    .bks-roster-wrap.roster-tier-xs .bks-rc-pool,
+    .bks-roster-wrap.roster-tier-xs .bks-rc-status {
+      font-size: calc(9.5px * var(--bks-font-scale));
+      padding: 1px 5px;
+    }
+
+    /* BROADCAST TICKER FOOTER */
+    .bks-ticker {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 10px 22px;
+      border-radius: var(--bks-radius);
+      background: var(--bks-ticker-bg);
+      border: 2px solid var(--bks-frame);
+      color: var(--bks-ticker-text);
+      font-family: var(--bks-font-display);
+      font-size: calc(16px * var(--bks-font-scale));
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+
+    .bks-ticker.hidden-el {
+      display: none !important;
+    }
+
+    .bks-ticker-pill {
+      padding: 3px 12px;
+      border-radius: 4px;
+      background: var(--bks-accent);
+      color: #090b10;
+      font-size: calc(13px * var(--bks-font-scale));
+      font-weight: 900;
+    }
+
+    #bks-stage[data-design="bk-evo-2026-royal"] .bks-ticker-pill {
+      background: #05070e;
+      color: #ffe600;
+    }
+
+    /* ENTRY CHOREOGRAPHIES */
+    #bks-stage.playing.anim-columns .bks-col,
+    #bks-stage.playing.anim-columns .bks-pool-card,
+    #bks-stage.playing.anim-columns .bks-t16-row {
+      animation: bkColIn 0.55s calc(var(--col-i, 0) * 90ms) cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    @keyframes bkColIn {
+      from {
+        opacity: 0;
+        transform: translateX(-36px);
+      }
+
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    #bks-stage.playing.anim-cascade .bks-anim-item {
+      animation: bkCascIn 0.52s calc(var(--col-i, 0) * 70ms) cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    @keyframes bkCascIn {
+      from {
+        opacity: 0;
+        transform: translateY(34px) scale(0.96);
+      }
+
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    #bks-stage.playing.anim-zoom-pop .bks-anim-item {
+      animation: bkZoomIn 0.48s calc(var(--col-i, 0) * 60ms) cubic-bezier(0.2, 1.35, 0.35, 1) both;
+    }
+
+    @keyframes bkZoomIn {
+      from {
+        opacity: 0;
+        transform: scale(0.84);
+      }
+
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    #bks-stage.playing.anim-wipe-left .bks-shell {
+      animation: bkWipeIn 0.58s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    @keyframes bkWipeIn {
+      from {
+        clip-path: inset(0 100% 0 0);
+        opacity: 0.4;
+      }
+
+      to {
+        clip-path: inset(0 0 0 0);
+        opacity: 1;
+      }
+    }
+
+    #bks-stage.playing.anim-fade .bks-shell {
+      animation: bkFadeIn 0.5s ease both;
+    }
+
+    @keyframes bkFadeIn {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="bks-scaler">
+    <div id="bks-stage" class="is-booting" data-design="bk-cpt-combo-breaker" data-bg-mode="theme"
+      data-header-style="cpt-banner" data-cell-style="sharp" data-connector="orthogonal" data-light="0"
+      data-light-cell="1">
+      <div class="bks-bg"></div>
+      <div class="bks-pat-wrap">
+        <div class="bks-pattern" id="bks-pattern" data-pat="diagonal" data-pat-dir="diag-dr" data-light="0"></div>
+      </div>
+
+      <div class="bks-shell">
+        <header class="bks-header">
+          <div class="bks-header-left">
+            <div class="bks-logo-slot" id="bks-logo-slot" title="Click to choose, auto-sync, or upload Event Logo">
+              <img class="bks-logo" id="bks-logo" alt="" crossorigin="anonymous" />
+              <span class="bks-logo-empty-hit" id="bks-logo-empty-hit">+ LOGO</span>
+            </div>
+            <div style="min-width:0;">
+              <div class="bks-title" id="bks-title">TOP 8 BRACKET</div>
+              <div class="bks-sub" id="bks-sub">DOUBLE ELIMINATION FINALS</div>
+            </div>
+          </div>
+          <div class="bks-mode-pill" id="bks-mode-pill">TOP 8 BRACKET</div>
+        </header>
+
+        <main class="bks-content" id="bks-content"></main>
+      </div>
+
+      <footer class="bks-ticker" id="bks-ticker">
+        <span class="bks-ticker-pill" id="bks-ticker-game">FGC</span>
+        <span id="bks-ticker-text">#FGCOPEN · LIVE TOURNAMENT BRACKET</span>
+        <span id="bks-ticker-right">LIVE</span>
+      </footer>
+    </div>
+  </div>
+
+  <script src="js/core/flags.js"></script>
+  <script src="js/core/top8-engine.js"></script>
+  <script src="js/designs/brackets-designs.js"></script>
+  <script src="js/core/brackets-engine.js"></script>
+  <script src="js/core/custom-fonts.js"></script>
+  <script src="js/core/audio-engine.js"></script>
+  <script>
+    (() => {
+      const FLAGS_MAP = window.FGC_FLAGS || {};
+      const DESIGN_MAP = window.FGC_BRACKET_DESIGN_MAP || {};
+      const FALLBACK_DESIGN = (window.FGC_BRACKET_DESIGNS && window.FGC_BRACKET_DESIGNS[0]) || {
+        id: 'bk-cpt-combo-breaker', headerStyle: 'cpt-banner', cellStyle: 'sharp', connectorStyle: 'orthogonal',
+        wireWidth: 2.5, cellRadius: 4, pat: 'diagonal', patOp: 14, entry: 'columns',
+        fontDisplay: 'Russo One', fontBody: 'Barlow Condensed', lightBg: false,
+        bg: 'radial-gradient(circle at 22% 18%, #1d3fd1 0%, #091338 48%, #040714 100%)',
+        frameColor: '#facc15', accent: '#facc15', accent2: '#38bdf8', text: '#ffffff', muted: '#cbd5e1',
+        headBg: '#090b12', headText: '#facc15', cellBg: '#f1f5f9', cellText: '#0b0f19',
+        cellBorder: 'rgba(15,23,42,0.25)', isoBg: '#facc15', isoText: '#090b10',
+        scoreBg: '#090b10', scoreText: '#ffffff', winBg: '#dcfce7', winAccent: '#16a34a',
+        wireColor: 'rgba(255,255,255,0.72)', tickerBg: '#070912', tickerText: '#facc15'
+      };
+      const FONT_STACKS = {
+        'Barlow Condensed': `'Barlow Condensed', 'Bahnschrift', sans-serif`,
+        'Chakra Petch': `'Chakra Petch', 'Bahnschrift', sans-serif`,
+        'Orbitron': `'Orbitron', 'Chakra Petch', sans-serif`,
+        'Teko': `'Teko', 'Barlow Condensed', sans-serif`,
+        'Russo One': `'Russo One', 'Impact', sans-serif`,
+        'Oswald': `'Oswald', 'Barlow Condensed', sans-serif`,
+        'Bebas Neue': `'Bebas Neue', 'Impact', sans-serif`,
+        'Anton': `'Anton', 'Impact', sans-serif`,
+        'Exo 2': `'Exo 2', 'Segoe UI', sans-serif`,
+        'Black Ops One': `'Black Ops One', 'Impact', sans-serif`,
+        'Montserrat': `'Montserrat', 'Segoe UI', sans-serif`
+      };
+      const MODE_BADGES = {
+        'top8-de': 'TOP 8 BRACKET',
+        'pools-groups': 'POOLS / GROUPS',
+        'pool-tree': 'POOL BRACKET',
+        'top16-table': 'TOP 16 STANDINGS',
+        'entrants': 'TOURNAMENT ROSTER'
+      };
+      const ENTRY_CLASSES = ['anim-columns', 'anim-cascade', 'anim-zoom-pop', 'anim-wipe-left', 'anim-fade'];
+
+      const qs = new URLSearchParams(location.search);
+      const isPreview = qs.has('preview');
+      const isExport = qs.has('export');
+      const forcedMode = (qs.get('mode') || '').toLowerCase();
+      const isHttp = location.protocol === 'http:' || location.protocol === 'https:';
+      const $ = (id) => document.getElementById(id);
+
+      let currentState = null;
+      let lastIntroNonce = 0;
+      let selectedSlot = '';
+      let selectedPoolId = '';
+
+      if (isPreview) document.body.classList.add('preview-mode');
+
+      const rescale = () => {
+        const w = window.innerWidth, h = window.innerHeight;
+        if (!w || !h) return;
+        const sc = $('bks-scaler');
+        if (!isPreview && w === 1920 && h === 1080) {
+          sc.style.transform = 'none';
+          document.body.classList.remove('fitted-letterbox');
+          return;
+        }
+        const s = Math.min(w / 1920, h / 1080);
+        const ox = Math.max(0, (w - 1920 * s) / 2);
+        const oy = Math.max(0, (h - 1080 * s) / 2);
+        sc.style.transform = `translate(${ox.toFixed(1)}px, ${oy.toFixed(1)}px) scale(${s})`;
+        const isTrans = currentState?.brackets?.bgMode === 'transparent';
+        document.body.classList.toggle('fitted-letterbox', !window.obsstudio && !isTrans);
+      };
+      window.addEventListener('resize', rescale);
+      rescale();
+
+      function resolveMediaSrc(raw) {
+        const u = String(raw || '').trim();
+        if (!u) return '';
+        if (u.startsWith('/media/') || u.startsWith('data:')) return u;
+        if (/^https?:\/\//i.test(u) && isHttp) return `/api/avatar-proxy?url=${encodeURIComponent(u)}`;
+        return u;
+      }
+
+      function isLightHex(str) {
+        const m = String(str || '').match(/#([0-9a-fA-F]{6})/);
+        if (!m) return false;
+        const n = parseInt(m[1], 16);
+        const r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+        return (0.299 * r + 0.587 * g + 0.114 * b) > 155;
+      }
+
+      function speedToDuration(speed0to100, slowSec, fastSec) {
+        const s = Math.max(0, Math.min(100, Number(speed0to100 ?? 35)));
+        if (s === 0) return { paused: true, dur: `${slowSec}s` };
+        return { paused: false, dur: `${(slowSec * Math.pow(fastSec / slowSec, s / 100)).toFixed(2)}s` };
+      }
+
+      let entryTimer = null;
+      let scrollAnimRaf = 0;
+      let rosterScrollRaf = 0;
+      let rosterFadeTimer = null;
+
+      function stopRosterAutoScroll() {
+        cancelAnimationFrame(rosterScrollRaf);
+        rosterScrollRaf = 0;
+        clearTimeout(rosterFadeTimer);
+        rosterFadeTimer = null;
+      }
+
+      function setupEntrantsAutoScroll(bk) {
+        stopRosterAutoScroll();
+        const vp = document.getElementById('bks-roster-viewport');
+        const track = document.getElementById('bks-roster-track');
+        const progEl = document.getElementById('bks-roster-progress');
+        const wrap = document.querySelector('.bks-roster-wrap');
+        if (!vp || !track) {
+          window.__FGC_ROSTER_SCROLL__ = null;
+          return;
+        }
+
+        const totalRendered = Number(wrap?.dataset?.rosterTotal || 0);
+        const cols = Number(wrap?.dataset?.rosterCols || 4);
+        const scrollMode = String(bk.rosterScrollMode || 'auto').toLowerCase();
+        const isPaused = Boolean(bk.rosterScrollPaused);
+        const speedPx = Math.max(12, Math.min(200, Number(bk.rosterScrollSpeed ?? 42)));
+        const startPauseMs = Math.max(0, Math.min(15000, Number(bk.rosterScrollPauseStart ?? 3.0) * 1000));
+        const endPauseMs = Math.max(0, Math.min(15000, Number(bk.rosterScrollPauseEnd ?? 3.5) * 1000));
+
+        // Reset transform before exact layout measurement so maxY always includes the very last participant!
+        track.classList.remove('is-fading');
+        track.style.transform = 'translate3d(0, 0, 0)';
+        const vpH = vp.clientHeight;
+        const trackH = track.scrollHeight;
+        const maxY = Math.max(0, Math.ceil(trackH - vpH));
+        const wantsScroll = !isExport && maxY > 4 && (scrollMode === 'scroll' || scrollMode === 'auto');
+
+        vp.classList.toggle('is-scrolling', wantsScroll);
+        vp.classList.toggle('is-static-overflow', !wantsScroll && maxY > 4);
+
+        let curY = 0;
+        const telemetry = {
+          active: wantsScroll,
+          mode: wantsScroll ? 'auto-scroll' : 'static',
+          paused: isPaused,
+          maxY,
+          currentY: 0,
+          phase: wantsScroll ? (isPaused ? 'paused' : 'start-pause') : 'static',
+          totalRendered,
+          cols,
+          speedPx,
+          cyclesCompleted: 0,
+          reachedBottom: maxY <= 4,
+          seekTo(targetY) {
+            const clamped = Math.max(0, Math.min(maxY, Number(targetY || 0)));
+            curY = clamped;
+            track.style.transform = `translate3d(0, ${(-curY).toFixed(2)}px, 0)`;
+            telemetry.currentY = curY;
+            if (curY >= maxY - 1) telemetry.reachedBottom = true;
+            if (progEl && maxY > 0) progEl.textContent = `AUTO-SCROLL · ${Math.round((curY / maxY) * 100)}%`;
+          }
+        };
+        window.__FGC_ROSTER_SCROLL__ = telemetry;
+
+        if (!wantsScroll) {
+          if (progEl) progEl.textContent = maxY > 4 ? `STATIC · ${totalRendered} ENTRANTS` : `ALL ${totalRendered} VISIBLE`;
+          return;
+        }
+        if (isPaused) {
+          if (progEl) progEl.textContent = `⏸ PAUSED · 0%`;
+          return;
+        }
+
+        let phase = 'start-pause'; // 'start-pause' | 'scrolling' | 'end-pause' | 'resetting'
+        let phaseStartAt = performance.now();
+        let scrollStartY = 0;
+        if (progEl) progEl.textContent = `AUTO-SCROLL · 0%`;
+
+        const tick = (now) => {
+          if (!document.body.contains(track)) {
+            stopRosterAutoScroll();
+            return;
+          }
+          const elapsedMs = Math.max(0, now - phaseStartAt);
+
+          if (phase === 'start-pause') {
+            if (elapsedMs >= startPauseMs) {
+              phase = 'scrolling';
+              telemetry.phase = phase;
+              phaseStartAt = now;
+              scrollStartY = curY;
+            }
+          } else if (phase === 'scrolling') {
+            // Frame-rate-independent wall-clock progression guarantees exact speed & 100% arrival at maxY!
+            const targetY = scrollStartY + (elapsedMs / 1000) * speedPx;
+            if (targetY >= maxY) {
+              curY = maxY;
+              track.style.transform = `translate3d(0, ${(-curY).toFixed(2)}px, 0)`;
+              telemetry.currentY = curY;
+              telemetry.reachedBottom = true;
+              phase = 'end-pause';
+              telemetry.phase = phase;
+              phaseStartAt = now;
+              if (progEl) progEl.textContent = `AUTO-SCROLL · 100%`;
+            } else {
+              curY = targetY;
+              track.style.transform = `translate3d(0, ${(-curY).toFixed(2)}px, 0)`;
+              telemetry.currentY = curY;
+              if (progEl) progEl.textContent = `AUTO-SCROLL · ${Math.min(99, Math.round((curY / maxY) * 100))}%`;
+            }
+          } else if (phase === 'end-pause') {
+            if (elapsedMs >= endPauseMs) {
+              phase = 'resetting';
+              telemetry.phase = phase;
+              track.classList.add('is-fading');
+              rosterFadeTimer = setTimeout(() => {
+                if (!document.body.contains(track)) return;
+                curY = 0;
+                scrollStartY = 0;
+                telemetry.currentY = 0;
+                telemetry.cyclesCompleted++;
+                track.style.transform = 'translate3d(0, 0, 0)';
+                requestAnimationFrame(() => {
+                  track.classList.remove('is-fading');
+                  phase = 'start-pause';
+                  telemetry.phase = phase;
+                  phaseStartAt = performance.now();
+                  if (progEl) progEl.textContent = `AUTO-SCROLL · 0%`;
+                });
+              }, 240);
+            }
+          }
+
+          rosterScrollRaf = requestAnimationFrame(tick);
+        };
+
+        rosterScrollRaf = requestAnimationFrame(tick);
+      }
+
+      function setupStandingsAutoScroll() {
+        cancelAnimationFrame(scrollAnimRaf);
+        if (isPreview || isExport) return;
+        const scEl = document.getElementById('bks-standings-scroll');
+        if (!scEl || !scEl.classList.contains('is-auto-scroll')) return;
+        const maxY = scEl.scrollHeight - scEl.clientHeight;
+        if (maxY <= 8) return;
+        let dir = 1;
+        let pauseUntil = performance.now() + 2400;
+        let lastTs = performance.now();
+        const tick = (now) => {
+          if (!document.body.contains(scEl)) return;
+          const dt = Math.min(0.06, (now - lastTs) / 1000);
+          lastTs = now;
+          if (now >= pauseUntil) {
+            scEl.scrollTop += dir * 48 * dt;
+            if (scEl.scrollTop >= maxY - 1) {
+              scEl.scrollTop = maxY;
+              dir = -1;
+              pauseUntil = now + 2600;
+            } else if (scEl.scrollTop <= 0) {
+              scEl.scrollTop = 0;
+              dir = 1;
+              pauseUntil = now + 2600;
+            }
+          }
+          scrollAnimRaf = requestAnimationFrame(tick);
+        };
+        scrollAnimRaf = requestAnimationFrame(tick);
+      }
+
+      function triggerEntry(animName) {
+        const stage = $('bks-stage');
+        stage.classList.remove('playing', ...ENTRY_CLASSES);
+        void stage.offsetWidth;
+        const cls = `anim-${animName || 'columns'}`;
+        stage.classList.add('playing', ENTRY_CLASSES.includes(cls) ? cls : 'anim-columns');
+        clearTimeout(entryTimer);
+        entryTimer = setTimeout(() => stage.classList.remove('playing', ...ENTRY_CLASSES), 1800);
+      }
+
+      function render(st) {
+        if (!st) return;
+        currentState = st;
+        window.FGC_AUDIO?.syncState(st);
+        const bk = st.brackets || {};
+        const res = st.results || {};
+        const d = DESIGN_MAP[bk.design] || FALLBACK_DESIGN;
+        const stage = $('bks-stage');
+        const root = document.documentElement;
+
+        const effMode = ['top8-de', 'pools-groups', 'pool-tree', 'top16-table', 'entrants'].includes(forcedMode)
+          ? forcedMode : (bk.mode || 'top8-de');
+        const effHeader = (bk.headerStyle && bk.headerStyle !== 'theme') ? bk.headerStyle : (d.headerStyle || 'cpt-banner');
+        const effCell = (bk.cellStyle && bk.cellStyle !== 'theme') ? bk.cellStyle : (d.cellStyle || 'sharp');
+        const effConn = (bk.connectorStyle && bk.connectorStyle !== 'theme') ? bk.connectorStyle : (d.connectorStyle || 'orthogonal');
+        const effPat = (bk.pattern && bk.pattern !== 'theme') ? bk.pattern : (d.pat || 'diagonal');
+        const effEntry = (bk.entryAnim && bk.entryAnim !== 'theme') ? bk.entryAnim : (d.entry || 'columns');
+        const effFontDisplay = (bk.fontDisplay && bk.fontDisplay !== 'theme') ? bk.fontDisplay : (d.fontDisplay || 'Russo One');
+        const effFontBody = (bk.fontBody && bk.fontBody !== 'theme') ? bk.fontBody : (d.fontBody || 'Barlow Condensed');
+
+        const ccObj = (bk.customColors && typeof bk.customColors === 'object') ? bk.customColors : {};
+        const cc = typeof bk.customColors === 'boolean' ? bk.customColors : Boolean(ccObj.enabled);
+        const getC = (k, fb) => (cc ? (ccObj[k] || bk[k] || fb) : fb);
+
+        const cellBgVal = getC('cellBg', d.cellBg);
+        stage.classList.toggle('is-hidden', bk.visible === false);
+        stage.dataset.design = d.id;
+        stage.dataset.mode = effMode;
+        stage.dataset.bgMode = bk.bgMode || 'theme';
+        stage.dataset.headerStyle = effHeader;
+        stage.dataset.cellStyle = effCell;
+        stage.dataset.connector = effConn;
+        stage.dataset.light = d.lightBg ? '1' : '0';
+        stage.dataset.lightCell = isLightHex(cellBgVal) ? '1' : '0';
+
+        root.style.setProperty('--bks-bg', d.bg);
+        root.style.setProperty('--bks-bg1', bk.bgColor1 || '#1d3fd1');
+        root.style.setProperty('--bks-bg2', bk.bgColor2 || '#040714');
+        root.style.setProperty('--bks-frame', getC('frameColor', d.frameColor));
+        root.style.setProperty('--bks-accent', getC('accentColor', d.accent));
+        root.style.setProperty('--bks-accent2', getC('accentColor2', d.accent2));
+        root.style.setProperty('--bks-text', getC('textColor', d.text));
+        root.style.setProperty('--bks-muted', d.muted);
+        root.style.setProperty('--bks-head-bg', getC('headBg', d.headBg));
+        root.style.setProperty('--bks-head-text', getC('headText', d.headText));
+        root.style.setProperty('--bks-cell-bg', cellBgVal);
+        root.style.setProperty('--bks-cell-text', getC('cellText', d.cellText));
+        root.style.setProperty('--bks-cell-border', d.cellBorder);
+        root.style.setProperty('--bks-iso-bg', getC('isoBg', d.isoBg));
+        root.style.setProperty('--bks-iso-text', getC('isoText', d.isoText));
+        root.style.setProperty('--bks-score-bg', getC('scoreBg', d.scoreBg));
+        root.style.setProperty('--bks-score-text', getC('scoreText', d.scoreText));
+        root.style.setProperty('--bks-win-bg', d.winBg);
+        root.style.setProperty('--bks-win-accent', getC('winAccent', d.winAccent));
+        root.style.setProperty('--bks-wire', getC('wireColor', d.wireColor));
+        root.style.setProperty('--bks-wire-w', `${Number(bk.connectorThickness ?? bk.wireWidth ?? d.wireWidth ?? 2.5)}px`);
+        const effRad = (typeof bk.cellRadius === 'number' && bk.cellRadius >= 0) ? bk.cellRadius : (d.cellRadius ?? 6);
+        root.style.setProperty('--bks-radius', `${effRad}px`);
+        root.style.setProperty('--bks-ticker-bg', d.tickerBg);
+        root.style.setProperty('--bks-ticker-text', d.tickerText);
+        root.style.setProperty('--bks-font-scale', (Number(bk.fontScale ?? 100) / 100).toFixed(2));
+
+        const dispStack = window.FGC_CUSTOM_FONTS?.resolveFontStack(effFontDisplay, FONT_STACKS) || FONT_STACKS[effFontDisplay] || FONT_STACKS['Russo One'];
+        const bodyStack = window.FGC_CUSTOM_FONTS?.resolveFontStack(effFontBody, FONT_STACKS) || FONT_STACKS[effFontBody] || FONT_STACKS['Barlow Condensed'];
+        root.style.setProperty('--bks-font-display', dispStack);
+        root.style.setProperty('--bks-font-body', bodyStack);
+
+        // Pattern
+        const patEl = $('bks-pattern');
+        patEl.dataset.pat = effPat;
+        patEl.dataset.patDir = bk.patternDir || 'diag-dr';
+        patEl.dataset.light = d.lightBg ? '1' : '0';
+        const pt = speedToDuration(bk.patternSpeed ?? 35, 60, 2.4);
+        patEl.classList.toggle('paused', pt.paused);
+        root.style.setProperty('--pat-dur', pt.dur);
+        const patOp = (typeof bk.patternOpacity === 'number' && bk.patternOpacity >= 0) ? bk.patternOpacity : (d.patOp ?? 14);
+        root.style.setProperty('--pat-op', (patOp / 100).toFixed(2));
+        root.style.setProperty('--pat-scale', (Number(bk.patternScale ?? 100) / 100).toFixed(2));
+
+        // Header & Logo (dynamic Top 8 / 16 / 32 / Full Top N up to 64 bracket cut; Standings up to 64; Roster unlimited!)
+        const bkCut = window.FGC_BRACKETS_ENGINE?.resolveDisplayCutNum
+          ? window.FGC_BRACKETS_ENGINE.resolveDisplayCutNum(bk)
+          : (Number(bk.bracketCut || 8) >= 64 ? (Number(bk.bracketFullCount || 0) > 8 && Number(bk.bracketFullCount || 0) < 64 ? Number(bk.bracketFullCount) : 64) : Number(bk.bracketCut || 8) >= 32 ? 32 : Number(bk.bracketCut || 8) >= 16 ? 16 : 8);
+        const stCut = Math.max(8, Math.min(64, Number(bk.standingsCut || 16)));
+        const sideTag = bk.bracketSide === 'winners' ? ' · WINNERS' : bk.bracketSide === 'losers' ? ' · LOSERS' : '';
+        const entrantsLen = Array.isArray(bk.entrants) ? bk.entrants.length : 0;
+        const poolsFmtLbl = (bk.pools?.[0]?.formatLabel) || (String(bk.pools?.[0]?.bracketType || '').toUpperCase() === 'ROUND_ROBIN' ? 'ROUND ROBIN' : '');
+        const autoBadge = effMode === 'top8-de'
+          ? `TOP ${bkCut} BRACKET${sideTag}`
+          : effMode === 'pools-groups'
+            ? (bk.poolView === 'detail'
+              ? `${(bk.poolTreeData?.formatLabel || poolsFmtLbl || 'POOL').toUpperCase()} · DETAIL`
+              : `POOLS${poolsFmtLbl ? ` · ${poolsFmtLbl}` : ''}`)
+            : effMode === 'top16-table'
+              ? `TOP ${stCut} STANDINGS${bk.standingsStatus === 'final' ? '' : ' · PROVISIONAL'}`
+              : effMode === 'entrants'
+                ? `TOURNAMENT ROSTER${entrantsLen ? ` · ${entrantsLen}P` : ''}`
+                : effMode === 'pool-tree'
+                  ? (bk.poolTreeData?.type === 'round-robin' ? 'ROUND ROBIN POOL' : 'POOL BRACKET')
+                  : (MODE_BADGES[effMode] || 'BRACKET');
+
+        $('bks-title').textContent = bk.title || res.title || st.tournament || 'TOURNAMENT BRACKET';
+        $('bks-sub').textContent = bk.subtitle || res.subtitle || 'DOUBLE ELIMINATION FINALS';
+        $('bks-mode-pill').textContent = bk.badgeText || autoBadge;
+
+        const logoScale = Math.max(50, Math.min(180, Number(bk.logoScale ?? 100))) / 100;
+        root.style.setProperty('--bks-logo-scale', logoScale.toFixed(2));
+        const rawLogo = bk.logoSource === 'none'
+          ? ''
+          : (bk.logoUrl || (bk.logoSource === 'manual' ? '' : (res.logoSource === 'none' ? '' : (res.logoUrl || (st.vs?.logoSource === 'none' ? '' : (st.vs?.logoUrl || ''))))));
+        const logoUrl = bk.showLogo !== false && rawLogo ? resolveMediaSrc(rawLogo) : '';
+        const logoEl = $('bks-logo');
+        const logoSlot = $('bks-logo-slot');
+        if (logoUrl) {
+          if (logoEl.getAttribute('src') !== logoUrl) logoEl.src = logoUrl;
+          logoEl.classList.add('active');
+          if (logoSlot) logoSlot.classList.add('has-logo');
+        } else {
+          logoEl.classList.remove('active');
+          if (logoSlot) logoSlot.classList.remove('has-logo');
+        }
+
+        // Dynamic context-aware Ticker footer (never hardcodes "TOP 8 DOUBLE ELIMINATION FINALS" on Top 16 / Pools / Standings / Roster!)
+        const showTick = bk.showTicker !== false;
+        $('bks-ticker').classList.toggle('hidden-el', !showTick);
+        $('bks-ticker-game').textContent = (res.game || st.vs?.game || 'FGC').toUpperCase();
+        const rawTick = String(bk.tickerText || st.top8?.bracketTickerText || '').trim();
+        const isLegacyDefaultTick = !rawTick || rawTick === '#FGCOPEN · TOP 8 DOUBLE ELIMINATION FINALS';
+        const titleStr = $('bks-title').textContent;
+        const autoTick = effMode === 'pools-groups' || effMode === 'pool-tree'
+          ? `${titleStr} · ${poolsFmtLbl || 'GROUP STAGE'}`
+          : effMode === 'top16-table'
+            ? `${titleStr} · ${bk.standingsStatus === 'final' ? 'OFFICIAL FINAL STANDINGS' : 'PROVISIONAL STANDINGS'}`
+            : effMode === 'entrants'
+              ? `${titleStr} · COMPLETE TOURNAMENT ROSTER`
+              : (bk.bracketTree?.advancesToPhaseName
+                ? `${titleStr} → ${bk.bracketTree.advancesToPhaseName.toUpperCase()}`
+                : `${titleStr}${titleStr.includes(`TOP ${bkCut}`) ? ' · DOUBLE ELIMINATION' : ` · TOP ${bkCut} DOUBLE ELIMINATION`}`);
+        $('bks-ticker-text').textContent = isLegacyDefaultTick ? autoTick : rawTick;
+        const effEntrantsCount = Number(bk.entrantsCount || 0) || entrantsLen || Number(res.entrantsCount || 0);
+        $('bks-ticker-right').textContent = effEntrantsCount ? `${effEntrantsCount} ENTRANTS` : (poolsFmtLbl || st.format || 'LIVE');
+
+        // Render active mode
+        stopRosterAutoScroll();
+        window.FGC_BRACKETS_ENGINE?.renderBracketsStage($('bks-content'), st, {
+          forcedMode: effMode,
+          connectorStyle: effConn,
+          FLAGS_MAP,
+          isPreview,
+          isExport,
+          selectedSlot,
+          selectedPoolId
+        });
+        setupStandingsAutoScroll();
+        if (effMode === 'entrants') {
+          requestAnimationFrame(() => setupEntrantsAutoScroll(bk));
+        }
+        rescale();
+
+        const wasBooting = stage.classList.contains('is-booting');
+        if (wasBooting) {
+          void stage.offsetWidth;
+          stage.classList.remove('is-booting');
+          lastIntroNonce = bk.introNonce || 0;
+        } else if (bk.introNonce && bk.introNonce !== lastIntroNonce) {
+          lastIntroNonce = bk.introNonce;
+          triggerEntry(effEntry);
+        }
+      }
+
+      // Click-to-edit event logo, bracket match, or pool card inside panel preview!
+      if (isPreview) {
+        $('bks-logo-slot')?.addEventListener('click', (e) => {
+          e.stopPropagation();
+          window.parent?.postMessage({ type: 'open-logo-picker', scope: 'brackets' }, '*');
+        });
+        $('bks-content').addEventListener('click', (e) => {
+          const m = e.target.closest('[data-bk-slot]');
+          if (m) {
+            selectedSlot = m.dataset.bkSlot;
+            document.querySelectorAll('[data-bk-slot]').forEach(el => el.classList.toggle('is-selected', el.dataset.bkSlot === selectedSlot));
+            window.parent?.postMessage({ type: 'brackets-select-slot', slotId: selectedSlot, mode: currentState?.brackets?.mode || 'top8-de' }, '*');
+            return;
+          }
+          const pool = e.target.closest('[data-pool-id]');
+          if (pool) {
+            selectedPoolId = pool.dataset.poolId;
+            document.querySelectorAll('[data-pool-id]').forEach(el => el.classList.toggle('is-selected', el.dataset.poolId === selectedPoolId));
+            window.parent?.postMessage({ type: 'brackets-select-pool', poolId: selectedPoolId }, '*');
+          }
+        });
+      }
+
+      // Sync engine: postMessage (preview) + SSE + BroadcastChannel
+      let receivedParentState = false;
+      window.addEventListener('message', (ev) => {
+        const d = ev.data;
+        if (!d) return;
+        if (d.type === 'state-update' && d.state) {
+          receivedParentState = true;
+          render(d.state);
+        }
+        else if (d.type === 'fonts-update' && Array.isArray(d.fonts)) {
+          window.FGC_CUSTOM_FONTS?.setFonts(d.fonts);
+          if (currentState) render(currentState);
+        } else if (d.type === 'test-brackets-entry') {
+          const bk = currentState?.brackets || {};
+          const des = DESIGN_MAP[bk.design] || FALLBACK_DESIGN;
+          triggerEntry((bk.entryAnim && bk.entryAnim !== 'theme') ? bk.entryAnim : des.entry);
+        } else if (d.type === 'brackets-highlight-slot') {
+          selectedSlot = String(d.slotId || '');
+          document.querySelectorAll('[data-bk-slot]').forEach(el => el.classList.toggle('is-selected', el.dataset.bkSlot === selectedSlot));
+        }
+      });
+
+      const onShow = () => {
+        if (currentState?.brackets?.visible !== false) {
+          const bk = currentState?.brackets || {};
+          const des = DESIGN_MAP[bk.design] || FALLBACK_DESIGN;
+          triggerEntry((bk.entryAnim && bk.entryAnim !== 'theme') ? bk.entryAnim : des.entry);
+        }
+      };
+      window.addEventListener('obsSourceActiveChanged', (e) => { if (e?.detail?.active) onShow(); });
+      window.addEventListener('obsSourceVisibleChanged', (e) => { if (e?.detail?.visible) onShow(); });
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) onShow(); });
+
+      window.FGC_AUDIO?.init({ role: 'brackets', isPreview: isPreview || isExport });
+
+      let bc = null;
+      try {
+        bc = new BroadcastChannel('fgc_open_scorebar');
+        bc.onmessage = (ev) => {
+          // In Panel Preview mode, parent postMessage is the sole source of truth so Preview Drafts stay isolated from Live OBS!
+          if (ev.data?.type === 'state' && ev.data.payload && !isPreview) render(ev.data.payload);
+          else if (ev.data?.type === 'fonts' && Array.isArray(ev.data.payload)) {
+            window.FGC_CUSTOM_FONTS?.setFonts(ev.data.payload);
+            if (currentState) render(currentState);
+          } else if (ev.data?.type === 'sfx' && Array.isArray(ev.data.payload)) {
+            window.FGC_AUDIO?.setCustomSfx(ev.data.payload);
+          } else if (ev.data?.type === 'audio' && ev.data.payload) {
+            window.FGC_AUDIO?.handleAudioEvent(ev.data.payload);
+          }
+        };
+      } catch { }
+
+      if (isHttp) {
+        window.FGC_CUSTOM_FONTS?.fetchAndSync().then(() => { if (currentState) render(currentState); });
+        fetch('/api/state', { cache: 'no-store' }).then(r => r.json()).then(st => {
+          if (isPreview && receivedParentState) return;
+          render(st);
+          if (!isPreview && !isExport && st?.brackets?.visible !== false) onShow();
+        }).catch(() => $('bks-stage')?.classList.remove('is-booting'));
+
+        if (!isPreview && !isExport) {
+          let activeEs = null, reconnectTimer = null, unloading = false;
+          const closeSSE = () => { unloading = true; clearTimeout(reconnectTimer); if (activeEs) { try { activeEs.close(); } catch { } activeEs = null; } };
+          window.addEventListener('pagehide', closeSSE);
+          window.addEventListener('beforeunload', closeSSE);
+          const connectSSE = () => {
+            if (unloading) return;
+            if (activeEs) { try { activeEs.close(); } catch { } }
+            const es = new EventSource('/api/events?client=brackets' + (window.obsstudio ? '&obs=1' : ''));
+            activeEs = es;
+            es.addEventListener('state', (ev) => { try { const data = JSON.parse(ev.data); render(data); if (bc) bc.postMessage({ type: 'state', payload: data, fromSse: true }); } catch { } });
+            es.addEventListener('fonts', (ev) => { try { const list = JSON.parse(ev.data); window.FGC_CUSTOM_FONTS?.setFonts(list); if (currentState) render(currentState); if (bc) bc.postMessage({ type: 'fonts', payload: list, fromSse: true }); } catch { } });
+            es.addEventListener('sfx', (ev) => { try { const list = JSON.parse(ev.data); window.FGC_AUDIO?.setCustomSfx(list); if (bc) bc.postMessage({ type: 'sfx', payload: list, fromSse: true }); } catch { } });
+            es.addEventListener('audio', (ev) => { try { const payload = JSON.parse(ev.data); window.FGC_AUDIO?.handleAudioEvent(payload); if (bc) bc.postMessage({ type: 'audio', payload, fromSse: true }); } catch { } });
+            es.onerror = () => { if (activeEs === es) activeEs = null; try { es.close(); } catch { } clearTimeout(reconnectTimer); if (!unloading) reconnectTimer = setTimeout(connectSSE, 1500); };
+          };
+          const isObs = Boolean(window.obsstudio);
+          if (!isObs && navigator.locks && typeof navigator.locks.request === 'function' && bc) {
+            navigator.locks.request('fgc_open_scorebar_sse_leader', () => new Promise((resolve) => {
+              if (unloading) return resolve();
+              connectSSE();
+              window.addEventListener('pagehide', resolve, { once: true });
+              window.addEventListener('beforeunload', resolve, { once: true });
+            })).catch(() => connectSSE());
+          } else {
+            connectSSE();
+          }
+        }
+      } else {
+        try {
+          const cached = localStorage.getItem('fgc_open_scorebar_state_v1');
+          if (cached) render(JSON.parse(cached));
+          else $('bks-stage')?.classList.remove('is-booting');
+        } catch { $('bks-stage')?.classList.remove('is-booting'); }
+      }
+    })();
+  </script>
+</body>
+
+</html>
