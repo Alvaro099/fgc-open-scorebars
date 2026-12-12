@@ -528,7 +528,7 @@
         scorePos: 'inner',
         flagStyle: 'blade-twt',
         centerStyle: 'pill',
-        outerBlade: 'on',
+        outerBlade: 'off',
         slant: 14,
         font: 'Cinzel',
         italic: false
@@ -1971,6 +1971,39 @@
     //         hudKind: 't8'
     //       },
     //       desc: 'Major European Tekken 8 tournament broadcast style with crisp crimson/cobalt split wings, inline @Handle & bottom tournament bar.'
+    //     },
+    //     {
+    //       id: 't8-volt-diamond',
+    //       name: '⚡ T8 Volt Diamond',
+    //       cat: 'blade',
+    //       gameProfile: 'tekken8',
+    //       gameTag: 'TK8',
+    //       layout: 'Volt Orbs',
+    //       colors: ['#e8f40c', '#18243c', '#dbe6f8'],
+    //       cfg: {
+    //         gameProfile: 'tekken8',
+    //         layout: 'volt-diamond',
+    //         scorePos: 'inner',
+    //         flagStyle: 'classic',
+    //         centerStyle: 'theme',
+    //         outerBlade: 'off',
+    //         slant: 21,
+    //         font: 'Barlow Condensed'
+    //       },
+    //       pv: {
+    //         lay: 'blade', sh: 'hex', fs: 'classic', cs: 'trap', edge: false,
+    //         bg1: 'linear-gradient(180deg, rgba(28, 40, 64, 0.86), rgba(14, 24, 46, 0.94))',
+    //         bg2: 'linear-gradient(180deg, rgba(28, 40, 64, 0.86), rgba(14, 24, 46, 0.94))',
+    //         p1: '#e8f40c', p2: '#e8f40c',
+    //         sc1: 'linear-gradient(180deg, #f2fc22, #dae600)',
+    //         sc2: 'linear-gradient(180deg, #f2fc22, #dae600)',
+    //         sct: '#0b0f14', sct2: '#0b0f14',
+    //         cbg: 'linear-gradient(180deg, rgba(20, 30, 52, 0.92), rgba(11, 18, 34, 0.96))',
+    //         cborder: '#e8f40c', ct: '#ffffff', tx: '#ffffff',
+    //         sp1: '#e8f40c', sp2: '#e8f40c',
+    //         hudKind: 't8'
+    //       },
+    //       desc: 'European major Tekken 8 broadcast HUD: smoked translucent navy fade wings, acid-volt hexagonal score badges, silver round-orb bridges framing all 3 orbs & yellow-trimmed center trapezoid.'
     //     }
   ];
 

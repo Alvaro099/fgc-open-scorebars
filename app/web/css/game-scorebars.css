@@ -1907,6 +1907,14 @@ body.bg-mk1 #hud-guides-mk1 {
   text-shadow: 0 1px 3px rgba(4, 22, 40, 0.72);
 }
 
+#scorebar-root[data-theme="avatar-fire-vs-water"] .sb-wing.p1 .flags-group.hidden-el ~ .player-info {
+  padding-left: 34px !important;
+}
+
+#scorebar-root[data-theme="avatar-fire-vs-water"] .sb-wing.p2 .flags-group.hidden-el ~ .player-info {
+  padding-right: 32px !important;
+}
+
 #scorebar-root[data-theme="avatar-fire-vs-water"] .sb-center {
   border-radius: 0 0 12px 12px !important;
   clip-path: none !important;
@@ -1958,11 +1966,11 @@ body.bg-mk1 #hud-guides-mk1 {
 }
 
 #scorebar-root[data-theme="avatar-avatar-state"] .sb-wing.p1 .flags-group.hidden-el ~ .player-info {
-  padding-left: 30px !important;
+  padding-left: 34px !important;
 }
 
 #scorebar-root[data-theme="avatar-avatar-state"] .sb-wing.p2 .flags-group.hidden-el ~ .player-info {
-  padding-right: 30px !important;
+  padding-right: 34px !important;
 }
 
 #scorebar-root[data-theme="avatar-avatar-state"] .score-box {
@@ -2133,6 +2141,18 @@ body.bg-mk1 #hud-guides-mk1 {
 #scorebar-root[data-theme="avatar-air-temple-light"]:not(.custom-colors) .player-name,
 #scorebar-root[data-theme="avatar-air-temple-light"]:not(.custom-colors) .sponsor-tag {
   text-shadow: none !important;
+}
+
+#scorebar-root[data-theme="avatar-air-temple-light"]:not(.custom-colors) .bracket-badge.is-w {
+  background: #2c170b !important;
+  border-color: #9a4e1a !important;
+  color: #fef08a !important;
+}
+
+#scorebar-root[data-theme="avatar-air-temple-light"]:not(.custom-colors) .bracket-badge.is-l {
+  background: #991b1b !important;
+  border-color: #5c1010 !important;
+  color: #fffdf7 !important;
 }
 
 #scorebar-root[data-theme="avatar-air-temple-light"]:not(.custom-colors) .seed-chip,
@@ -4916,4 +4936,430 @@ body.sb-resizing * {
 
 #smash-root[data-theme="valq-ssbu-white"] .sm-center-logo {
   border-color: #FF0050;
+}
+/* ============================================================================
+   TEKKEN 8: VOLT DIAMOND BROADCAST LAYOUT (1920x1080 Calibrated — 0px Overlap)
+   Unified y=14..66px architectural baseline: smoked slate-navy fade wings +
+   exact 45-degree Acid-Volt hexagons (< 0 >) + hollow 45-degree metallic orb
+   parallelogram brackets + seamless double-bevel top-center trapezoid!
+   Scoped with #stage #scorebar-root so rules always win cleanly over base CSS.
+   ============================================================================ */
+#stage #scorebar-root[data-layout="volt-diamond"] {
+  --vd-wing-bg-p1: linear-gradient(180deg, rgba(28, 42, 66, 0.84) 0%, rgba(15, 26, 46, 0.90) 100%);
+  --vd-wing-bg-p2: linear-gradient(180deg, rgba(28, 42, 66, 0.84) 0%, rgba(15, 26, 46, 0.90) 100%);
+  --vd-score-p1: linear-gradient(180deg, #f2fc22 0%, #dce604 100%);
+  --vd-score-p2: linear-gradient(180deg, #f2fc22 0%, #dce604 100%);
+  --vd-score-text-p1: #0b0f14;
+  --vd-score-text-p2: #0b0f14;
+  --vd-accent-p1: #e8f40c;
+  --vd-accent-p2: #e8f40c;
+  --vd-center-bg: linear-gradient(180deg, rgba(22, 36, 62, 0.92) 0%, rgba(12, 22, 42, 0.96) 100%);
+  --vd-rim-top: rgba(218, 232, 198, 0.90);
+  --vd-rim-bot: rgba(214, 228, 244, 0.86);
+  --vd-center-rim: linear-gradient(90deg, #dce89c 0%, #cfdce8 11%, #d6e2ee 50%, #cfdce8 89%, #dce89c 100%);
+  --vd-orb-rim: rgba(220, 234, 246, 0.94);
+  --bar-h: 55px;
+}
+
+#stage #scorebar-root[data-layout="volt-diamond"] .sb-wing {
+  top: 13px;
+  width: calc(704px + var(--wing-spread));
+  height: 55px;
+  overflow: visible;
+}
+
+#stage #scorebar-root[data-layout="volt-diamond"] .sb-wing.p1 {
+  left: calc(168px - var(--wing-spread));
+}
+
+#stage #scorebar-root[data-layout="volt-diamond"] .sb-wing.p2 {
+  right: calc(168px - var(--wing-spread));
+}
+
+/* Precision 45-degree hollow metallic round-orb brackets (y=38..68, clears all 3 orbs cleanly!) */
+#stage #scorebar-root[data-layout="volt-diamond"] .sb-art-layer {
+  z-index: 4;
+}
+
+#stage #scorebar-root[data-layout="volt-diamond"] .sb-art-layer svg.vd-orb-svg {
+  position: absolute;
+  top: 25px;
+  width: 204px;
+  height: 30px;
+}
+
+#stage #scorebar-root[data-layout="volt-diamond"] .sb-art-layer svg.vd-orb-p1 {
+  right: 0;
+}
+
+#stage #scorebar-root[data-layout="volt-diamond"] .sb-art-layer svg.vd-orb-p2 {
+  left: 0;
+}
+
+#stage #scorebar-root[data-layout="volt-diamond"] .kazuya-glove-fx {
+  display: none !important;
+}
+
+/* Wing Plate stays transparent (even under Custom Colors!) so outer fade mask lives cleanly on .kazuya-wing-bg */
+#stage #scorebar-root[data-layout="volt-diamond"] .sb-wing .wing-plate,
+#stage #scorebar-root[data-layout="volt-diamond"].custom-colors .sb-wing .wing-plate {
+  position: relative;
+  z-index: 6;
+  width: calc(100% - 172px);
+  height: 55px;
+  background: transparent !important;
+  clip-path: none !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  overflow: visible;
+  align-items: center;
+}
+
+#stage #scorebar-root[data-layout="volt-diamond"] .sb-wing.p2 .wing-plate {
+  margin-left: auto;
+}
+
+#stage #scorebar-root[data-layout="volt-diamond"] .blade-edge,
+#stage #scorebar-root[data-layout="volt-diamond"] .wing-plate::before,
+#stage #scorebar-root[data-layout="volt-diamond"] .wing-plate::after {
+  display: none !important;
+}
+
+/* Full-height smoked translucent navy wing bar (y=14..66) flush with hexagon top & bottom edges */
+#stage #scorebar-root[data-layout="volt-diamond"] .kazuya-wing-bg {
+  display: block !important;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 1;
+  pointer-events: none;
+  border-top: 1.5px solid var(--vd-rim-top);
+  border-bottom: 1.5px solid var(--vd-rim-bot);
+  box-shadow: inset 0 2px 0 rgba(7, 13, 24, 0.78), inset 0 -2px 0 rgba(7, 13, 24, 0.78);
+}
+
+/* Stops at exact hexagon top-left / bottom-left vertex (x=643.5 on P1, x=1276.5 on P2) */
+#stage #scorebar-root[data-layout="volt-diamond"] .sb-wing.p1 .kazuya-wing-bg {
+  left: 0;
+  right: 56.5px;
+  background: var(--vd-wing-bg-p1) !important;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.08) 9%, rgba(0, 0, 0, 0.64) 28%, rgba(0, 0, 0, 0.94) 48%, #000 62%, #000 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.08) 9%, rgba(0, 0, 0, 0.64) 28%, rgba(0, 0, 0, 0.94) 48%, #000 62%, #000 100%);
+}
+
+#stage #scorebar-root[data-layout="volt-diamond"] .sb-wing.p2 .kazuya-wing-bg {
+  left: 56.5px;
+  right: 0;
+  background: var(--vd-wing-bg-p2) !important;
+  -webkit-mask-image: linear-gradient(270deg, transparent 0%, rgba(0, 0, 0, 0.08) 9%, rgba(0, 0, 0, 0.64) 28%, rgba(0, 0, 0, 0.94) 48%, #000 62%, #000 100%);
+  mask-image: linear-gradient(270deg, transparent 0%, rgba(0, 0, 0, 0.08) 9%, rgba(0, 0, 0, 0.64) 28%, rgba(0, 0, 0, 0.94) 48%, #000 62%, #000 100%);
+}
+
+/* Flags sit cleanly inside the smoked fade wing */
+#stage #scorebar-root[data-layout="volt-diamond"] .flags-group {
+  position: relative;
+  z-index: 6;
+  height: 22px;
+  align-items: center;
+  gap: 5px;
+  padding: 0;
+}
+
+#stage #scorebar-root[data-layout="volt-diamond"] .sb-wing.p1 .flags-group {
+  margin-left: 78px;
+}
+
+#stage #scorebar-root[data-layout="volt-diamond"] .sb-wing.p2 .flags-group {
+  margin-right: 78px;
+}
+
+#stage #scorebar-root[data-layout="volt-diamond"] .flag-wrap {
+  height: 20px !important;
+  width: 30px !important;
+  border-radius: 2px !important;
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.72);
+}
+
+#stage #scorebar-root[data-layout="volt-diamond"] .flag-slash {
+  display: none !important;
+}
+
+/* Player Name + Acid-Volt Sponsor Tag symmetrically glued next to BOTH Hexagonal Score Badges */
+#stage #scorebar-root[data-layout="volt-diamond"] .player-info {
+  position: relative;
+  z-index: 6;
+  height: 55px;
+  flex-direction: row !important;
+  align-items: center;
+  gap: 10px;
+}
+
+#stage #scorebar-root[data-layout="volt-diamond"] .sb-wing.p1 .player-info {
+  justify-content: flex-end !important;
+  padding: 0 12px 0 12px;
+}
+
+#stage #scorebar-root[data-layout="volt-diamond"] .sb-wing.p2 .player-info {
+  justify-content: flex-start !important;
+  padding: 0 12px 0 12px;
+}
+
+/* Strict symmetric ordering:
+   P1 (left→right): [flag]  [seed] [@handle] [W]  FCB SERRESIETE  <0>
+   P2 (left→right): <0>  RFC BOXMAN  [L] [@handle] [seed]  [flags] */
+#stage #scorebar-root[data-layout="volt-diamond"] .sb-wing.p1 .seed-chip { order: 1; }
+#stage #scorebar-root[data-layout="volt-diamond"] .sb-wing.p1 .wing-tail-meta { order: 2; }
+#stage #scorebar-root[data-layout="volt-diamond"] .sb-wing.p1 .bracket-badge { order: 3; }
+#stage #scorebar-root[data-layout="volt-diamond"] .sb-wing.p1 .name-block { order: 4; }
+
+#stage #scorebar-root[data-layout="volt-diamond"] .sb-wing.p2 .name-block { order: 1; }
+#stage #scorebar-root[data-layout="volt-diamond"] .sb-wing.p2 .bracket-badge { order: 2; }
+#stage #scorebar-root[data-layout="volt-diamond"] .sb-wing.p2 .wing-tail-meta { order: 3; }
+#stage #scorebar-root[data-layout="volt-diamond"] .sb-wing.p2 .seed-chip { order: 4; }
+
+/* Keep P2 sponsor BEFORE name ("TRJ LOBO") just like the broadcast reference! */
+#stage #scorebar-root[data-layout="volt-diamond"] .name-block,
+#stage #scorebar-root[data-layout="volt-diamond"] .sb-wing.p2 .name-block {
+  flex-direction: row !important;
+  gap: 7px;
+  align-items: baseline;
+}
+
+/* Sleek smoked broadcast @handle / char / variant pills matching the slate wing */
+#stage #scorebar-root[data-layout="volt-diamond"] .handle-pill,
+#stage #scorebar-root[data-layout="volt-diamond"] .char-pill {
+  background: rgba(8, 14, 28, 0.56) !important;
+  border: 1px solid rgba(212, 226, 246, 0.24) !important;
+  color: rgba(226, 236, 250, 0.88) !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  padding: 2px 7px !important;
+  border-radius: 2px !important;
+  letter-spacing: 0.02em;
+  box-shadow: none !important;
+}
+
+#stage #scorebar-root[data-layout="volt-diamond"] .player-name {
+  font-family: var(--font-display, 'Barlow Condensed', 'Oswald', sans-serif);
+  font-size: calc(30px * var(--font-scale));
+  font-weight: 800;
+  font-style: normal;
+  letter-spacing: 0.025em;
+  color: var(--text-main, #ffffff);
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
+  line-height: 1;
+}
+
+#stage #scorebar-root[data-layout="volt-diamond"] .sponsor-tag {
+  font-family: var(--font-display, 'Barlow Condensed', 'Oswald', sans-serif);
+  font-size: calc(29px * var(--font-scale));
+  font-weight: 800;
+  font-style: normal;
+  letter-spacing: 0.02em;
+  color: var(--sponsor-color, #e8f40c);
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
+  line-height: 1;
+}
+
+/* Iconic Exact 45-Degree Acid-Volt Hexagonal Score Badge (< 0 >) — 84x55, 27.5px tips */
+#stage #scorebar-root[data-layout="volt-diamond"] .score-box {
+  position: relative;
+  z-index: 9;
+  width: 84px !important;
+  min-width: 84px !important;
+  height: 55px !important;
+  flex-shrink: 0;
+  padding: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  clip-path: polygon(27.5px 0, calc(100% - 27.5px) 0, 100% 50%, calc(100% - 27.5px) 100%, 27.5px 100%, 0 50%) !important;
+  font-family: var(--font-score, 'Barlow Condensed', 'Chakra Petch', sans-serif);
+  font-size: 35px !important;
+  font-weight: 800 !important;
+  font-style: normal !important;
+  line-height: 1;
+  text-shadow: none !important;
+  filter: drop-shadow(-1.5px 0 0 rgba(6, 10, 20, 0.88)) drop-shadow(1px 0 0 rgba(6, 10, 20, 0.72));
+}
+
+#stage #scorebar-root[data-layout="volt-diamond"] .sb-wing.p1 .score-box {
+  background: var(--vd-score-p1) !important;
+  color: var(--vd-score-text-p1) !important;
+}
+
+#stage #scorebar-root[data-layout="volt-diamond"] .sb-wing.p2 .score-box {
+  background: var(--vd-score-p2) !important;
+  color: var(--vd-score-text-p2) !important;
+  filter: drop-shadow(1.5px 0 0 rgba(6, 10, 20, 0.88)) drop-shadow(-1px 0 0 rgba(6, 10, 20, 0.72));
+}
+
+#stage #scorebar-root[data-layout="volt-diamond"] .score-num {
+  transform: none !important;
+  font-style: normal !important;
+}
+
+/* Match Point tab sits cleanly on top of the wing silver hairline (y=0..14, 0px overlap!) */
+#stage #scorebar-root[data-layout="volt-diamond"] .mp-tag {
+  top: -13px !important;
+  height: 14px !important;
+  padding: 0 13px !important;
+  font-size: 9px !important;
+  letter-spacing: 0.1em !important;
+  z-index: 12 !important;
+}
+
+#stage #scorebar-root[data-layout="volt-diamond"] .sb-wing.p1 .mp-tag {
+  left: auto !important;
+  right: 262px !important;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 7px) 100%, 7px 100%) !important;
+}
+
+#stage #scorebar-root[data-layout="volt-diamond"] .sb-wing.p2 .mp-tag {
+  right: auto !important;
+  left: 262px !important;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 7px) 100%, 7px 100%) !important;
+}
+
+/* Top-Center Inverted Navy Trapezoid (\ POOL A1+A2 /) — Exact 554x29 with seamless
+   zero-drift double-bevel metallic perimeter rim (\___/) parallel to both hexagons! */
+#stage #scorebar-root[data-layout="volt-diamond"] .sb-center {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 554px;
+  max-width: 586px;
+  height: 29px;
+  padding: 0 46px 2px;
+  z-index: 10;
+  overflow: hidden !important;
+  background: var(--vd-center-rim) !important;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 29px) 100%, 29px 100%) !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.42));
+}
+
+/* Layer 1: Dark inner bevel pinstripe (uniform 2px inset along all 3 edges \___/) */
+#stage #scorebar-root[data-layout="volt-diamond"] .sb-center::before {
+  content: '';
+  display: block !important;
+  position: absolute !important;
+  inset: 0 !important;
+  width: auto !important;
+  height: auto !important;
+  transform: none !important;
+  opacity: 1 !important;
+  animation: none !important;
+  filter: none !important;
+  pointer-events: none;
+  z-index: 0;
+  background: rgba(7, 13, 24, 0.96) !important;
+  clip-path: polygon(2.6px 0, calc(100% - 2.6px) 0, calc(100% - 29.8px) calc(100% - 1.8px), 29.8px calc(100% - 1.8px)) !important;
+}
+
+/* Layer 2: Deep smoked slate-navy center interior plate */
+#stage #scorebar-root[data-layout="volt-diamond"] .sb-center::after {
+  content: '';
+  display: block !important;
+  position: absolute !important;
+  inset: 0 !important;
+  width: auto !important;
+  height: auto !important;
+  transform: none !important;
+  opacity: 1 !important;
+  animation: none !important;
+  filter: none !important;
+  pointer-events: none;
+  z-index: 1;
+  background: var(--vd-center-bg) !important;
+  clip-path: polygon(5px 0, calc(100% - 5px) 0, calc(100% - 31.2px) calc(100% - 3.6px), 31.2px calc(100% - 3.6px)) !important;
+}
+
+#stage #scorebar-root[data-layout="volt-diamond"] .sb-center > * {
+  position: relative;
+  z-index: 3;
+}
+
+#stage #scorebar-root[data-layout="volt-diamond"] .round-text {
+  font-family: var(--font-display, 'Barlow Condensed', 'Oswald', sans-serif);
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #ffffff;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+#stage #scorebar-root[data-layout="volt-diamond"] .format-pill {
+  background: rgba(232, 244, 12, 0.16);
+  border: 1px solid rgba(232, 244, 12, 0.45);
+  color: #f4ff5c;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1;
+  padding: 2px 6px;
+  border-radius: 2px;
+  letter-spacing: 0.05em;
+  flex-shrink: 0;
+}
+
+/* Full Style Studio Custom Colors & Surface Materials Compatibility */
+#stage #scorebar-root[data-layout="volt-diamond"].custom-colors {
+  --vd-wing-bg-p1: var(--c-bg-fill);
+  --vd-wing-bg-p2: var(--c-bg-fill);
+  --vd-score-p1: var(--c-p1-score-bg);
+  --vd-score-p2: var(--c-p2-score-bg);
+  --vd-score-text-p1: var(--c-p1-score-text);
+  --vd-score-text-p2: var(--c-p2-score-text);
+  --vd-accent-p1: var(--c-p1-1);
+  --vd-accent-p2: var(--c-p2-1);
+  --vd-center-bg: var(--c-center-fill);
+  --vd-rim-top: color-mix(in srgb, var(--c-p1-1, #e8f40c) 22%, #dde8f6);
+  --vd-center-rim: linear-gradient(90deg, color-mix(in srgb, var(--c-p1-1, #e8f40c) 55%, #dde8f6) 0%, #d2dfec 13%, #d6e2ee 50%, #d2dfec 87%, color-mix(in srgb, var(--c-p2-1, #e8f40c) 55%, #dde8f6) 100%);
+}
+
+#stage #scorebar-root[data-layout="volt-diamond"].custom-colors[data-fill-mode="glass"] .kazuya-wing-bg,
+#stage #scorebar-root[data-layout="volt-diamond"].custom-colors[data-fill-mode="glass"] .sb-center::after {
+  background: var(--c-bg-glass) !important;
+  backdrop-filter: blur(var(--c-glass-blur, 14px)) saturate(145%) !important;
+  -webkit-backdrop-filter: blur(var(--c-glass-blur, 14px)) saturate(145%) !important;
+}
+
+#stage #scorebar-root[data-layout="volt-diamond"].custom-colors[data-fill-mode="transparent"] .kazuya-wing-bg,
+#stage #scorebar-root[data-layout="volt-diamond"].custom-colors[data-fill-mode="transparent"] .sb-center,
+#stage #scorebar-root[data-layout="volt-diamond"].custom-colors[data-fill-mode="transparent"] .sb-center::before,
+#stage #scorebar-root[data-layout="volt-diamond"].custom-colors[data-fill-mode="transparent"] .sb-center::after,
+#stage #scorebar-root[data-layout="volt-diamond"].custom-colors[data-fill-mode="transparent"] .score-box {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+#stage #scorebar-root[data-layout="volt-diamond"].custom-colors[data-fill-mode="transparent"] .sb-art-layer svg.vd-orb-svg {
+  opacity: 0.35;
+}
+
+#stage #scorebar-root[data-layout="volt-diamond"].custom-colors .player-name {
+  color: var(--c-text) !important;
+}
+
+#stage #scorebar-root[data-layout="volt-diamond"].custom-colors .sponsor-tag {
+  color: var(--c-sponsor) !important;
+}
+
+#stage #scorebar-root[data-layout="volt-diamond"].custom-colors .format-pill {
+  background: color-mix(in srgb, var(--c-center-acc, #e8f40c) 22%, rgba(8, 12, 20, 0.72));
+  border-color: var(--c-center-acc, #e8f40c);
+  color: #ffffff;
 }

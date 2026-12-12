@@ -13,6 +13,7 @@
     rel="stylesheet" />
   <link rel="stylesheet" href="css/game-scorebars.css" />
   <link rel="stylesheet" href="css/team-battle.css" />
+  <link rel="stylesheet" href="css/custom-overlays.css" />
   <style>
     /* =========================================================================
      FGC OPEN SCOREBAR — TEKKEN 8 PRECISION 1920x1080 CANVAS
@@ -4105,6 +4106,44 @@
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, var(--c-glass-border, 0.22)), inset 0 0 0 1px rgba(255, 255, 255, calc(var(--c-glass-border, 0.22) * 0.7)), 0 8px 28px rgba(0, 0, 0, 0.4) !important;
     }
 
+    /* 100% Transparent Plates Mode (Floating Text, Scores & Flags over your own custom art in OBS!) */
+    #scorebar-root.custom-colors[data-fill-mode="transparent"] .wing-plate,
+    #scorebar-root.custom-colors[data-fill-mode="transparent"] .score-box,
+    #scorebar-root.custom-colors[data-fill-mode="transparent"] .sb-center,
+    #scorebar-root.custom-colors[data-fill-mode="transparent"] .format-pill,
+    #scorebar-root.custom-colors[data-fill-mode="transparent"] .kazuya-wing-bg,
+    #smash-root.custom-colors[data-fill-mode="transparent"] .smash-bar,
+    #smash-root.custom-colors[data-fill-mode="transparent"] .smash-info-card,
+    #smash-root.custom-colors[data-fill-mode="transparent"] .smash-score,
+    #smash-root.custom-colors[data-fill-mode="transparent"] .smash-logo-box {
+      background: transparent !important;
+      border-color: transparent !important;
+      box-shadow: none !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+    #scorebar-root.custom-colors[data-fill-mode="transparent"] .wing-plate::before,
+    #scorebar-root.custom-colors[data-fill-mode="transparent"] .wing-plate::after,
+    #scorebar-root.custom-colors[data-fill-mode="transparent"] .sb-center::before,
+    #scorebar-root.custom-colors[data-fill-mode="transparent"] .sb-center::after,
+    #scorebar-root.custom-colors[data-fill-mode="transparent"] .blade-edge,
+    #scorebar-root.custom-colors[data-fill-mode="transparent"] .flag-slash,
+    #scorebar-root.custom-colors[data-fill-mode="transparent"] .wing-sheen {
+      opacity: 0 !important;
+      background: transparent !important;
+      box-shadow: none !important;
+    }
+    #scorebar-root.custom-colors[data-fill-mode="transparent"] .score-box,
+    #scorebar-root.custom-colors[data-fill-mode="transparent"] .format-pill {
+      color: var(--c-text, #ffffff) !important;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.92), 0 0 2px rgba(0, 0, 0, 0.95) !important;
+    }
+    #scorebar-root.custom-colors[data-fill-mode="transparent"] .player-name,
+    #scorebar-root.custom-colors[data-fill-mode="transparent"] .sponsor-tag,
+    #scorebar-root.custom-colors[data-fill-mode="transparent"] .round-text {
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.92), 0 0 2px rgba(0, 0, 0, 0.95) !important;
+    }
+
     #scorebar-root.custom-colors .sb-wing.p1 .wing-plate {
       border-bottom-color: var(--c-p1-1) !important;
       border-top-color: var(--c-p1-top, var(--c-p1-2)) !important;
@@ -5018,6 +5057,9 @@
       <div id="smash-bottom-ticker">SUPER SMASH BROS. ULTIMATE</div>
     </div>
 
+    <!-- CUSTOM OVERLAY PLATFORM v3.0 ROOT (1920x1080 WYSIWYG Engine — Zero impact on 92 native scorebars!) -->
+    <div id="custom-scorebar-root"></div>
+
     <!-- PRESET-ADAPTIVE EVENT BAR (Works across ALL games incl. Smash, with Start.gg/Manual Logo & Zero-Overlap!) -->
     <div id="bottom-event-bar" class="sb-hit" data-shape="trapezoid" data-pos="bottom-center" data-anim="slide-up"
       data-sb-el="eb-bar" data-sb-drag="eventBar" data-sb-label="🏷️ Event Bar (Drag to move)">
@@ -5081,6 +5123,7 @@
   <script src="js/designs/team-battle-designs.js"></script>
   <script src="js/core/custom-fonts.js"></script>
   <script src="js/core/audio-engine.js"></script>
+  <script src="js/core/custom-overlay-engine.js"></script>
   <script>
     (() => {
       /* =========================================================================
@@ -5229,6 +5272,19 @@
          VIEWPORT AUTO-SCALING (1920x1080 -> any window/iframe/OBS canvas size)
          ========================================================================= */
       const stage = document.getElementById('stage');
+      const customRootEl = document.getElementById('custom-scorebar-root');
+      const customOverlaysMap = new Map();
+      const customOverlayInFlight = new Set();
+      const customOvRenderer = (customRootEl && window.FGC_CUSTOM_OVERLAY)
+        ? new window.FGC_CUSTOM_OVERLAY.CustomOverlayRenderer(customRootEl, { editorMode: false })
+        : null;
+      function setCustomOverlaysList(list) {
+        if (!Array.isArray(list)) return;
+        customOverlaysMap.clear();
+        for (const ov of list) {
+          if (ov && ov.id) customOverlaysMap.set(ov.id, ov);
+        }
+      }
       function updateStageScale() {
         const scaleX = window.innerWidth / 1920;
         const scaleY = window.innerHeight / 1080;
@@ -5457,6 +5513,10 @@
         els.root.classList.remove('intro-flash');
         els.root.classList.add('no-trans', 'hidden');
         els.smashRoot.classList.add('no-trans', 'hidden');
+        if (customRootEl?.classList.contains('is-active')) {
+          customOvRenderer?.primeIntro(latestState);
+          customRootEl.classList.add('hidden');
+        }
         els.bottomBar.classList.remove('visible');
         els.casterBar.classList.remove('visible');
       }
@@ -5485,6 +5545,7 @@
           els.root.classList.add('hidden');
           els.smashRoot.classList.remove('no-trans');
           els.smashRoot.classList.add('hidden');
+          customRootEl?.classList.add('hidden');
           els.bottomBar.classList.remove('visible');
           els.casterBar.classList.remove('visible');
           return;
@@ -5495,6 +5556,7 @@
           introPending = false;
           els.root.classList.remove('hidden');
           els.smashRoot.classList.remove('hidden');
+          customRootEl?.classList.remove('hidden');
           requestAnimationFrame(() => {
             els.root.classList.remove('no-trans');
             els.smashRoot.classList.remove('no-trans');
@@ -5508,6 +5570,9 @@
         els.root.classList.remove('intro-flash');
         els.root.classList.add('no-trans', 'hidden');
         els.smashRoot.classList.add('no-trans', 'hidden');
+        if (customRootEl?.classList.contains('is-active')) {
+          customOvRenderer?.primeIntro(latestState);
+        }
         els.bottomBar.classList.remove('visible');
         els.casterBar.classList.remove('visible');
 
@@ -5516,6 +5581,7 @@
           if (latestState && latestState.visible === false) {
             els.root.classList.remove('no-trans');
             els.smashRoot.classList.remove('no-trans');
+            customRootEl?.classList.add('hidden');
             return;
           }
           els.root.classList.remove('no-trans');
@@ -5525,6 +5591,8 @@
           requestAnimationFrame(() => {
             els.root.classList.remove('hidden');
             els.smashRoot.classList.remove('hidden');
+            customRootEl?.classList.remove('hidden');
+            if (customRootEl?.classList.contains('is-active')) customOvRenderer?.releaseIntro(latestState);
             triggerIntroFlash();
           });
           if (latestState?.showCommentators || latestState?.showBottomBar) {
@@ -5550,6 +5618,8 @@
           els.root.classList.toggle('hidden', latestState.visible === false);
           els.smashRoot.classList.remove('no-trans');
           els.smashRoot.classList.toggle('hidden', latestState.visible === false);
+          customRootEl?.classList.remove('co-no-trans', 'co-primed');
+          customRootEl?.classList.toggle('hidden', latestState.visible === false);
           return;
         }
         playSceneIntro();
@@ -5896,6 +5966,7 @@
         const combinedOffsetY = `${baseUserOffsetY + extraOffsetY}px`;
         els.root?.style.setProperty('--offset-y', combinedOffsetY);
         els.smashRoot?.style.setProperty('--offset-y', combinedOffsetY);
+        customRootEl?.style.setProperty('--offset-y', combinedOffsetY);
 
         const embA = document.getElementById('tb-sb-emblem-a');
         const embB = document.getElementById('tb-sb-emblem-b');
@@ -5996,6 +6067,40 @@
         window.FGC_AUDIO?.syncState(state);
 
         // 1. Theme, Layout, Shape, Integrated Flags & Style Studio Engine
+        const isCustomOv = /^custom_ov_/i.test(String(state.theme || ''));
+        const activeMfEarly = isCustomOv ? customOverlaysMap.get(state.theme) : null;
+        const hasCustomEb = Boolean(isCustomOv && activeMfEarly && window.FGC_CUSTOM_OVERLAY?.hasCustomGroup?.(activeMfEarly, 'eventbar'));
+        const hasCustomCm = Boolean(isCustomOv && activeMfEarly && window.FGC_CUSTOM_OVERLAY?.hasCustomGroup?.(activeMfEarly, 'commentators'));
+        stage.dataset.customOverlay = isCustomOv ? '1' : '0';
+        stage.dataset.customEb = hasCustomEb ? '1' : '0';
+        stage.dataset.customCm = hasCustomCm ? '1' : '0';
+        if (customRootEl) {
+          customRootEl.classList.toggle('is-active', isCustomOv);
+          customRootEl.classList.toggle('is-preview-interactive', Boolean(isCustomOv && isPreviewMode && sbInteractiveEdit));
+          if (isCustomOv) {
+            const twC = state.tweaks || {};
+            customRootEl.style.setProperty('--offset-y', `${Number(twC.offsetY || 0)}px`);
+            customRootEl.style.setProperty('--user-scale', (Number(twC.scale || 100) / 100).toFixed(3));
+            customRootEl.style.setProperty('--user-opacity', (Number(twC.opacity ?? 100) / 100).toFixed(2));
+            if (!introPending) customRootEl.classList.toggle('hidden', state.visible === false);
+            if (activeMfEarly && customOvRenderer) {
+              customOvRenderer.render(activeMfEarly, state);
+            } else if (location.protocol.startsWith('http') && !customOverlayInFlight.has(state.theme)) {
+              const targetId = state.theme;
+              customOverlayInFlight.add(targetId);
+              fetch(`/api/custom-overlays/${encodeURIComponent(targetId)}`, { cache: 'no-store' })
+                .then(r => r.ok ? r.json() : null)
+                .then(d => {
+                  if (d?.overlay?.id) {
+                    customOverlaysMap.set(d.overlay.id, d.overlay);
+                    if (latestState && latestState.theme === d.overlay.id) applyState(latestState);
+                  }
+                })
+                .catch(() => {})
+                .finally(() => customOverlayInFlight.delete(targetId));
+            }
+          }
+        }
         const themeId = THEME_CONFIG[state.theme] ? state.theme : 'valq-tk8-blade';
         const cfg = THEME_CONFIG[themeId];
         const st = state.style || {};
@@ -6217,7 +6322,7 @@
             const b = parseInt(full.slice(4, 6), 16) || 0;
             return (0.299 * r + 0.587 * g + 0.114 * b) > 168;
           };
-          const alpha = Math.max(0.22, Math.min(1, Number(st.bgAlpha ?? 94) / 100));
+          const alpha = Math.max(0, Math.min(1, Number(st.bgAlpha ?? 94) / 100));
           const bg1Hex = st.bgColor1 || '#121520';
           const bg2Hex = st.bgColor2 || '#07080d';
           const bg1 = hexToRgba(bg1Hex, alpha);
@@ -6237,7 +6342,12 @@
           let p1ScoreBg = `linear-gradient(135deg, ${p1a}, ${p1b})`;
           let p2ScoreBg = `linear-gradient(135deg, ${p2a}, ${p2b})`;
 
-          if (fillMode === 'solid') {
+          if (fillMode === 'transparent') {
+            fillCss = 'transparent';
+            centerFill = 'transparent';
+            p1ScoreBg = 'transparent';
+            p2ScoreBg = 'transparent';
+          } else if (fillMode === 'solid') {
             fillCss = bg1;
             centerFill = hexToRgba(c1Hex, alpha);
             p1ScoreBg = p1a;
@@ -6267,8 +6377,8 @@
           els.root.style.setProperty('--c-p2-top', fillMode === 'solid' ? p2a : p2b);
           els.root.style.setProperty('--c-p1-score-bg', p1ScoreBg);
           els.root.style.setProperty('--c-p2-score-bg', p2ScoreBg);
-          els.root.style.setProperty('--c-p1-score-text', isLightHex(p1a) ? '#0b0d14' : '#ffffff');
-          els.root.style.setProperty('--c-p2-score-text', isLightHex(p2a) ? '#0b0d14' : '#ffffff');
+          els.root.style.setProperty('--c-p1-score-text', fillMode === 'transparent' ? (st.textColor || '#ffffff') : (isLightHex(p1a) ? '#0b0d14' : '#ffffff'));
+          els.root.style.setProperty('--c-p2-score-text', fillMode === 'transparent' ? (st.textColor || '#ffffff') : (isLightHex(p2a) ? '#0b0d14' : '#ffffff'));
           els.root.style.setProperty('--c-center-1', c1Hex);
           els.root.style.setProperty('--c-center-2', c2Hex);
           els.root.style.setProperty('--c-center-fill', centerFill);
@@ -6544,7 +6654,7 @@
               const b = parseInt(full.slice(4, 6), 16) || 0;
               return (0.299 * r + 0.587 * g + 0.114 * b) > 168;
             };
-            const a = Math.max(0.22, Math.min(1, Number(st.bgAlpha ?? 94) / 100));
+            const a = Math.max(0, Math.min(1, Number(st.bgAlpha ?? 94) / 100));
             const bg1Hex = st.bgColor1 || '#181c28';
             const bg2Hex = st.bgColor2 || '#0c0f16';
             const c1Hex = st.centerColor1 || bg1Hex;
@@ -6557,7 +6667,12 @@
             let infoFill = `linear-gradient(${ang}deg, ${hexToRgba(c1Hex, a)}, ${hexToRgba(c2Hex, a)})`;
             let p1Sc = `linear-gradient(135deg, ${smP1Col}, ${p1b})`;
             let p2Sc = `linear-gradient(135deg, ${smP2Col}, ${p2b})`;
-            if (fillMode === 'solid') {
+            if (fillMode === 'transparent') {
+              bgFill = 'transparent';
+              infoFill = 'transparent';
+              p1Sc = 'transparent';
+              p2Sc = 'transparent';
+            } else if (fillMode === 'solid') {
               bgFill = hexToRgba(bg1Hex, a);
               infoFill = hexToRgba(c1Hex, a);
               p1Sc = smP1Col;
@@ -6764,11 +6879,13 @@
         // Derive active preset visual tokens (bg, p1, p2, accent, text, shape, font) automatically!
         const rootCs = getComputedStyle(els.root);
         const activeThemeId = state.theme || 'valq-tk8-blade';
+        const activeCustomMf = isCustomOv ? customOverlaysMap.get(activeThemeId) : null;
+        const activeCustomRc = activeCustomMf?.reactiveColors || null;
         const sf6T = SF6_THEME_MAP[activeThemeId] || null;
         const isLightTheme = smIsLight || Boolean(!useCustom && gameTheme?.pv?.isLight) || ['t8-kazama-sanctuary', 'fgc-clean-major'].includes(activeThemeId);
-        const brandP1 = isSmash ? smP1Col : (useCustom ? (st.p1Color1 || '#ff512f') : (gameTheme?.pv?.p1 || sf6T?.pv?.p1 || rootCs.getPropertyValue('--p1-accent').trim() || '#ff512f'));
-        const brandP2 = isSmash ? smP2Col : (useCustom ? (st.p2Color1 || '#2563eb') : (gameTheme?.pv?.p2 || sf6T?.pv?.p2 || rootCs.getPropertyValue('--p2-accent').trim() || '#2563eb'));
-        const brandAcc = isSmash ? smAcc : (useCustom ? (st.centerAccent || '#ffd24d') : (gameTheme?.pv?.cborder || sf6T?.pv?.cborder || rootCs.getPropertyValue('--center-accent').trim() || brandP1 || '#ffd24d'));
+        const brandP1 = isSmash ? smP1Col : (useCustom ? (st.p1Color1 || '#ff512f') : (activeCustomRc?.p1 || gameTheme?.pv?.p1 || sf6T?.pv?.p1 || rootCs.getPropertyValue('--p1-accent').trim() || '#ff512f'));
+        const brandP2 = isSmash ? smP2Col : (useCustom ? (st.p2Color1 || '#2563eb') : (activeCustomRc?.p2 || gameTheme?.pv?.p2 || sf6T?.pv?.p2 || rootCs.getPropertyValue('--p2-accent').trim() || '#2563eb'));
+        const brandAcc = isSmash ? smAcc : (useCustom ? (st.centerAccent || '#ffd24d') : (activeCustomRc?.center || gameTheme?.pv?.cborder || sf6T?.pv?.cborder || rootCs.getPropertyValue('--center-accent').trim() || brandP1 || '#ffd24d'));
         const brandBg = useCustom
           ? `linear-gradient(180deg, ${hexToRgba(st.bgColor1 || '#121520', Math.max(0.4, Number(st.bgAlpha ?? 94) / 100))}, ${hexToRgba(st.bgColor2 || '#07080d', Math.max(0.4, Number(st.bgAlpha ?? 94) / 100))})`
           : (isSmash
@@ -6940,10 +7057,20 @@
         // 6C. REAL-TIME COLLISION-PROOF AUTO-STACK MEASUREMENT
         // If both Event Bar & Commentators occupy the same anchor zone, lift Commentators cleanly above Event Bar!
         const sameZone = showBottomEv && showCasters && antiOverlap === 'auto-stack' && ebPos === cmPos;
-        if (sameZone) {
+        if (sameZone && !hasCustomCm) {
           requestAnimationFrame(() => {
-            const ebRect = els.bottomBar.getBoundingClientRect();
-            const ebH = Math.max(54, Math.ceil(ebRect.height));
+            let ebH = 0;
+            if (hasCustomEb && customRootEl) {
+              const ebNodes = customRootEl.querySelectorAll('.co-layer[data-group="eventbar"]:not(.co-cond-hidden)');
+              const stScale = (stage.getBoundingClientRect().width / 1920) || 1;
+              let minTop = Infinity, maxBot = -Infinity;
+              ebNodes.forEach(n => {
+                const r = n.getBoundingClientRect();
+                if (r.height > 2) { minTop = Math.min(minTop, r.top); maxBot = Math.max(maxBot, r.bottom); }
+              });
+              if (Number.isFinite(minTop) && maxBot > minTop) ebH = Math.ceil((maxBot - minTop) / stScale);
+            }
+            if (!ebH) ebH = Math.max(54, Math.ceil(els.bottomBar.getBoundingClientRect().height));
             const baseGap = ebPos.startsWith('bottom') ? (ebPos === 'bottom-center' ? 14 : 26) : 26;
             els.casterBar.style.setProperty('--cm-stack-lift', `${ebH + baseGap}px`);
           });
@@ -7115,12 +7242,18 @@
         } else if (msg.type === 'fonts-update' && Array.isArray(msg.fonts)) {
           window.FGC_CUSTOM_FONTS?.setFonts(msg.fonts);
           if (latestState) applyState(latestState);
+        } else if (msg.type === 'custom-overlays-update' && Array.isArray(msg.overlays)) {
+          setCustomOverlaysList(msg.overlays);
+          if (latestState) applyState(latestState);
         } else if (msg.type === 'test-score-anim') {
           const testDur = Math.max(200, Math.min(1500, Number(latestState?.style?.scoreAnimDuration || 450)));
           triggerScorePop(els.p1ScoreBox, 'up', testDur);
           triggerScorePop(els.p2ScoreBox, 'up', testDur);
           triggerScorePop(els.smP1ScoreBox, 'up', testDur);
           triggerScorePop(els.smP2ScoreBox, 'up', testDur);
+          if (customRootEl?.classList.contains('is-active')) {
+            customOvRenderer?.triggerTestScoreAnim('both', latestState);
+          }
         } else if (msg.type === 'test-entry-anim') {
           const delay = msg.useSceneDelay ? (latestState?.style?.sceneDelay ?? 250) : 140;
           playSceneIntro(delay);
@@ -7130,8 +7263,10 @@
           if (msg.mirror !== undefined) sbMirrorDrag = Boolean(msg.mirror);
           document.body.classList.toggle('sb-interactive-edit', sbInteractiveEdit);
           document.body.classList.toggle('sb-drag-on', sbInteractiveEdit && sbDragEnabled);
+          customRootEl?.classList.toggle('is-preview-interactive', Boolean(stage.dataset.customOverlay === '1' && sbInteractiveEdit));
           if (!sbInteractiveEdit) {
             sbSelectedEl = '';
+            sbSelectedCustomDragKey = '';
             if (sbHoverBox) sbHoverBox.style.display = 'none';
             if (sbSelectBox) sbSelectBox.style.display = 'none';
             if (sbMirrorBox) sbMirrorBox.style.display = 'none';
@@ -7142,6 +7277,7 @@
           }
         } else if (msg.type === 'sb-highlight-element' && isPreviewMode) {
           sbSelectedEl = msg.element || '';
+          if (!sbSelectedEl) sbSelectedCustomDragKey = '';
           refreshSelectOverlay();
         }
       });
@@ -7154,6 +7290,7 @@
       let sbDragEnabled = isPreviewMode;
       let sbMirrorDrag = isPreviewMode;
       let sbSelectedEl = '';
+      let sbSelectedCustomDragKey = '';
       const sbHoverBox = document.getElementById('sb-hover-box');
       const sbSelectBox = document.getElementById('sb-select-box');
       const sbMirrorBox = document.getElementById('sb-mirror-box');
@@ -7202,19 +7339,73 @@
         return cs.display !== 'none' && cs.visibility !== 'hidden' && Number(cs.opacity) > 0.02;
       }
 
-      function positionBox(boxEl, targetEl) {
+      function positionBoxRect(boxEl, r) {
         if (!boxEl) return;
-        if (!targetEl || !sbInteractiveEdit || !isVisibleHit(targetEl)) {
+        if (!r || !sbInteractiveEdit || r.width < 2 || r.height < 2) {
           boxEl.style.display = 'none';
           return;
         }
-        const r = targetEl.getBoundingClientRect();
         const pad = 2;
         boxEl.style.left = `${Math.round(r.left - pad)}px`;
         boxEl.style.top = `${Math.round(r.top - pad)}px`;
         boxEl.style.width = `${Math.round(r.width + pad * 2)}px`;
         boxEl.style.height = `${Math.round(r.height + pad * 2)}px`;
         boxEl.style.display = 'block';
+      }
+
+      function positionBox(boxEl, targetEl) {
+        if (!boxEl) return;
+        if (!targetEl || !sbInteractiveEdit || !isVisibleHit(targetEl)) {
+          boxEl.style.display = 'none';
+          return;
+        }
+        positionBoxRect(boxEl, targetEl.getBoundingClientRect());
+      }
+
+      function getCustomDragKeyForLayer(lyr) {
+        if (!lyr) return '';
+        if (lyr.condition === 'p1.matchPoint') return 'p1Mp';
+        if (lyr.condition === 'p2.matchPoint') return 'p2Mp';
+        if (lyr.group === 'p1') return 'p1Wing';
+        if (lyr.group === 'p2') return 'p2Wing';
+        if (lyr.group === 'center') return 'center';
+        if (lyr.group === 'eventbar') return 'eventBar';
+        if (lyr.group === 'commentators') return 'commentators';
+        if (lyr.group === 'global' && Number(lyr.w || 0) < 1500) return 'center';
+        return '';
+      }
+
+      function getCustomGroupNodes(mf, dragKey, includeSubMp = false) {
+        if (!mf?.layers || !dragKey || !customRootEl) return [];
+        const layerById = new Map(mf.layers.map(l => [l.id, l]));
+        const out = [];
+        customRootEl.querySelectorAll('.co-layer[data-layer-id]').forEach(el => {
+          if (!isVisibleHit(el)) return;
+          const lyr = layerById.get(el.dataset.layerId);
+          if (!lyr) return;
+          const dk = getCustomDragKeyForLayer(lyr);
+          const matches = dk === dragKey
+            || (includeSubMp && dragKey === 'p1Wing' && dk === 'p1Mp')
+            || (includeSubMp && dragKey === 'p2Wing' && dk === 'p2Mp');
+          if (matches) out.push(el);
+        });
+        return out;
+      }
+
+      function getCustomGroupRect(mf, dragKey) {
+        const nodes = getCustomGroupNodes(mf, dragKey, false);
+        if (!nodes.length) return null;
+        let minL = Infinity, minT = Infinity, maxR = -Infinity, maxB = -Infinity;
+        for (const n of nodes) {
+          const r = n.getBoundingClientRect();
+          if (r.width < 2 || r.height < 2) continue;
+          if (r.left < minL) minL = r.left;
+          if (r.top < minT) minT = r.top;
+          if (r.right > maxR) maxR = r.right;
+          if (r.bottom > maxB) maxB = r.bottom;
+        }
+        if (!Number.isFinite(minL) || maxR <= minL || maxB <= minT) return null;
+        return { left: minL, top: minT, right: maxR, bottom: maxB, width: maxR - minL, height: maxB - minT };
       }
 
       function findSelectedNode(elKey) {
@@ -7377,7 +7568,22 @@
       }
 
       function refreshSelectOverlay() {
-        if (!isPreviewMode || !sbInteractiveEdit || !sbSelectedEl) {
+        if (!isPreviewMode || !sbInteractiveEdit) {
+          if (sbSelectBox) sbSelectBox.style.display = 'none';
+          hideResizeHandles();
+          return;
+        }
+        if (stage.dataset.customOverlay === '1') {
+          if (sbSelectedCustomDragKey) {
+            const mf = customOverlaysMap.get(latestState?.theme || '');
+            positionBoxRect(sbSelectBox, getCustomGroupRect(mf, sbSelectedCustomDragKey));
+          } else if (sbSelectBox) {
+            sbSelectBox.style.display = 'none';
+          }
+          hideResizeHandles();
+          return;
+        }
+        if (!sbSelectedEl) {
           if (sbSelectBox) sbSelectBox.style.display = 'none';
           hideResizeHandles();
           return;
@@ -7392,8 +7598,27 @@
         window.addEventListener('resize', () => requestAnimationFrame(refreshSelectOverlay));
 
         let dragState = null;
+        let customDragState = null;
         let resizeState = null;
         let lastSentTs = 0;
+
+        const findCustomMirrorLayer = (mf, lyr) => {
+          if (!mf?.layers || !lyr) return null;
+          const swap = (s) => String(s || '').replace(/^p1\./, '__P2__.').replace(/^p2\./, 'p1.').replace(/^__P2__\./, 'p2.');
+          if (lyr.binding && /^p[12]\./.test(lyr.binding)) {
+            const tb = swap(lyr.binding);
+            const hit = mf.layers.find(o => o.id !== lyr.id && o.type === lyr.type && o.binding === tb);
+            if (hit) return hit;
+          }
+          if (lyr.condition && /^p[12]\./.test(lyr.condition)) {
+            const tc = swap(lyr.condition);
+            const hit = mf.layers.find(o => o.id !== lyr.id && o.type === lyr.type && o.condition === tc);
+            if (hit) return hit;
+          }
+          if (/_p1(_|$)/i.test(lyr.id)) return mf.layers.find(o => o.id === lyr.id.replace(/_p1(_|$)/i, '_p2$1')) || null;
+          if (/_p2(_|$)/i.test(lyr.id)) return mf.layers.find(o => o.id === lyr.id.replace(/_p2(_|$)/i, '_p1$1')) || null;
+          return null;
+        };
 
         const placePill = (text, cx, cy) => {
           sbHoverPill.textContent = text;
@@ -7507,6 +7732,78 @@
             return;
           }
 
+          if (customDragState && sbDragEnabled) {
+            const cds = customDragState;
+            const spec = DRAG_SPEC[cds.dragKey];
+            if (!spec) return;
+            const stageScale = (stage.getBoundingClientRect().width / 1920) || 1;
+            const userScale = spec.scaled ? Math.max(0.5, Number(latestState?.tweaks?.scale || 100) / 100) : 1;
+            const div = stageScale * userScale;
+            const rawDx = (e.clientX - cds.startX) / div;
+            const rawDy = (e.clientY - cds.startY) / div;
+            if (!cds.moved && Math.hypot(e.clientX - cds.startX, e.clientY - cds.startY) > 4) {
+              cds.moved = true;
+              document.body.classList.add('sb-dragging');
+            }
+            if (cds.moved) {
+              const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, Math.round(v)));
+              const nx = clamp(cds.baseX + rawDx, spec.minX, spec.maxX);
+              const ny = clamp(cds.baseY + (cds.invertY ? -rawDy : rawDy), spec.minY, spec.maxY);
+              const ddx = nx - cds.baseX;
+              const ddy = cds.invertY ? -(ny - cds.baseY) : (ny - cds.baseY);
+              const patch = { [spec.xKey]: nx, [spec.yKey]: ny };
+
+              for (const item of cds.groupItems) {
+                item.el.style.left = `${item.ox + ddx}px`;
+                item.el.style.top = `${item.oy + ddy}px`;
+              }
+
+              // Cohesive Symmetrical Mirror Group Dragging (P1 Wing ⇄ P2 Wing, P1 MP ⇄ P2 MP — hold Alt to un-mirror!)
+              const pairKey = (sbMirrorDrag && !e.altKey) ? MIRROR_PAIR[cds.dragKey] : null;
+              const pairSpec = pairKey ? DRAG_SPEC[pairKey] : null;
+              let mirrored = false;
+              if (pairSpec && spec.target === 'layoutPos') {
+                const mx = clamp(-nx, pairSpec.minX, pairSpec.maxX);
+                const my = clamp(ny, pairSpec.minY, pairSpec.maxY);
+                patch[pairSpec.xKey] = mx;
+                patch[pairSpec.yKey] = my;
+                const pddx = mx - cds.pairBaseX;
+                const pddy = my - cds.pairBaseY;
+                for (const item of cds.pairItems) {
+                  item.el.style.left = `${item.ox + pddx}px`;
+                  item.el.style.top = `${item.oy + pddy}px`;
+                }
+                positionBoxRect(sbMirrorBox, getCustomGroupRect(cds.mf, pairKey));
+                mirrored = true;
+              } else {
+                // If user pressed Alt mid-drag, restore mirror group back to its starting positions
+                for (const item of cds.pairItems) {
+                  item.el.style.left = `${item.ox}px`;
+                  item.el.style.top = `${item.oy}px`;
+                }
+                if (sbMirrorBox) sbMirrorBox.style.display = 'none';
+              }
+
+              cds.lastPatch = patch;
+              const grpRect = getCustomGroupRect(cds.mf, cds.dragKey);
+              positionBoxRect(sbHoverBox, grpRect);
+              positionBoxRect(sbSelectBox, grpRect);
+              placePill(
+                mirrored
+                  ? `🪞 ${spec.name} (Mirror · X: ${nx >= 0 ? '+' : ''}${nx}px, Y: ${ny >= 0 ? '+' : ''}${ny}px)`
+                  : `✋ ${spec.name} (X: ${nx >= 0 ? '+' : ''}${nx}px, Y: ${ny >= 0 ? '+' : ''}${ny}px)`,
+                e.clientX, e.clientY
+              );
+
+              const now = performance.now();
+              if (now - lastSentTs > 28) {
+                lastSentTs = now;
+                window.parent?.postMessage({ type: 'sb-drag-patch', target: spec.target, patch, commit: false }, '*');
+              }
+            }
+            return;
+          }
+
           if (dragState && sbDragEnabled) {
             const spec = DRAG_SPEC[dragState.dragKey];
             if (!spec) return;
@@ -7589,6 +7886,28 @@
             return;
           }
 
+          const coHit = stage.dataset.customOverlay === '1'
+            ? e.target.closest?.('#custom-scorebar-root .co-layer')
+            : null;
+          if (coHit && isVisibleHit(coHit)) {
+            const mf = customOverlaysMap.get(latestState?.theme || '');
+            const lyr = mf?.layers?.find(x => x.id === coHit.dataset.layerId);
+            const dragKey = getCustomDragKeyForLayer(lyr);
+            const spec = dragKey ? DRAG_SPEC[dragKey] : null;
+            if (spec) {
+              positionBoxRect(sbHoverBox, getCustomGroupRect(mf, dragKey));
+              const cleanName = String(lyr?.name || '').replace(/^[◀️▶️🏆✨🖼️🎨▭\s]+/, '');
+              placePill(
+                `${sbDragEnabled ? '✋' : '🎯'} ${spec.name}${cleanName ? ` · ${cleanName}` : ''}${sbDragEnabled ? ' (Drag group · Dbl-click reset)' : ''}`,
+                e.clientX, e.clientY
+              );
+            } else {
+              positionBox(sbHoverBox, coHit);
+              placePill(`🎨 ${lyr?.name || coHit.dataset.layerId}`, e.clientX, e.clientY);
+            }
+            return;
+          }
+
           const hit = e.target.closest?.('.sb-hit');
           if (hit && isVisibleHit(hit)) {
             positionBox(sbHoverBox, hit);
@@ -7601,7 +7920,7 @@
         });
 
         document.addEventListener('mouseleave', () => {
-          if (!dragState && !resizeState) {
+          if (!dragState && !customDragState && !resizeState) {
             sbHoverBox.style.display = 'none';
             sbHoverPill.style.display = 'none';
           }
@@ -7610,6 +7929,43 @@
         document.addEventListener('mousedown', (e) => {
           if (!sbInteractiveEdit || e.button !== 0) return;
           if (e.target === sbResizeHandle || e.target === sbResizeHandleAlt) return;
+          const coHit = stage.dataset.customOverlay === '1'
+            ? e.target.closest?.('#custom-scorebar-root .co-layer')
+            : null;
+          if (coHit && isVisibleHit(coHit)) {
+            const ovId = latestState?.theme || '';
+            const mf = customOverlaysMap.get(ovId);
+            const lyr = mf?.layers?.find(x => x.id === coHit.dataset.layerId);
+            if (lyr) {
+              const dragKey = getCustomDragKeyForLayer(lyr);
+              const spec = dragKey ? DRAG_SPEC[dragKey] : null;
+              const srcObj = spec ? (latestState?.[spec.target] || {}) : {};
+              const baseX = spec ? Number(srcObj[spec.xKey] || 0) : 0;
+              const baseY = spec ? Number(srcObj[spec.yKey] || 0) : 0;
+              const invertY = Boolean(spec && (spec.target === 'eventBar' || spec.target === 'commentators'));
+              const pairKey = dragKey ? MIRROR_PAIR[dragKey] : null;
+              const pairSpec = pairKey ? DRAG_SPEC[pairKey] : null;
+              const pairSrc = pairSpec ? (latestState?.[pairSpec.target] || {}) : {};
+              const pairBaseX = pairSpec ? Number(pairSrc[pairSpec.xKey] || 0) : 0;
+              const pairBaseY = pairSpec ? Number(pairSrc[pairSpec.yKey] || 0) : 0;
+              const snapNodes = (dk) => getCustomGroupNodes(mf, dk, true).map(el => ({
+                el,
+                ox: parseFloat(el.style.left) || 0,
+                oy: parseFloat(el.style.top) || 0
+              }));
+              customDragState = {
+                ovId, mf, lyr, node: coHit, dragKey,
+                startX: e.clientX, startY: e.clientY,
+                baseX, baseY, invertY,
+                pairBaseX, pairBaseY,
+                groupItems: dragKey ? snapNodes(dragKey) : [],
+                pairItems: pairKey ? snapNodes(pairKey) : [],
+                moved: false, lastPatch: null
+              };
+              e.preventDefault();
+              return;
+            }
+          }
           const hit = e.target.closest?.('.sb-hit');
           if (!hit || !isVisibleHit(hit)) return;
           const elKey = hit.dataset.sbEl || '';
@@ -7656,6 +8012,39 @@
             requestAnimationFrame(refreshSelectOverlay);
             return;
           }
+          if (customDragState) {
+            const cds = customDragState;
+            customDragState = null;
+            document.body.classList.remove('sb-dragging');
+            if (cds.moved) {
+              sbHoverPill.style.display = 'none';
+              if (sbHoverBox) sbHoverBox.style.display = 'none';
+            }
+            if (sbMirrorBox) sbMirrorBox.style.display = 'none';
+            sbSelectedCustomDragKey = cds.dragKey || '';
+            if (cds.dragKey) {
+              positionBoxRect(sbSelectBox, getCustomGroupRect(cds.mf, cds.dragKey));
+            } else {
+              positionBox(sbSelectBox, cds.node);
+            }
+            hideResizeHandles();
+            const spec = cds.dragKey ? DRAG_SPEC[cds.dragKey] : null;
+            if (cds.moved && cds.lastPatch && spec) {
+              window.parent?.postMessage({ type: 'sb-drag-patch', target: spec.target, patch: cds.lastPatch, commit: true }, '*');
+            }
+            window.parent?.postMessage({
+              type: 'sb-select-custom-layer',
+              overlayId: cds.ovId,
+              layerId: cds.lyr.id,
+              layerName: cds.lyr.name,
+              layerType: cds.lyr.type,
+              binding: cds.lyr.binding || '',
+              group: cds.lyr.group || 'global',
+              dragKey: cds.dragKey || '',
+              moved: cds.moved
+            }, '*');
+            return;
+          }
           if (!dragState) return;
           const ds = dragState;
           dragState = null;
@@ -7680,6 +8069,29 @@
             moved: ds.moved
           }, '*');
         });
+
+        // Double-click any Custom Overlay group to snap it (and its mirror pair) back to (0, 0) just like native presets!
+        document.addEventListener('dblclick', (e) => {
+          if (!sbInteractiveEdit || !sbDragEnabled || stage.dataset.customOverlay !== '1') return;
+          const coHit = e.target.closest?.('#custom-scorebar-root .co-layer');
+          if (!coHit || !isVisibleHit(coHit)) return;
+          const mf = customOverlaysMap.get(latestState?.theme || '');
+          const lyr = mf?.layers?.find(x => x.id === coHit.dataset.layerId);
+          const dragKey = getCustomDragKeyForLayer(lyr);
+          const spec = dragKey ? DRAG_SPEC[dragKey] : null;
+          if (!spec) return;
+          e.preventDefault();
+          e.stopPropagation();
+          const patch = { [spec.xKey]: 0, [spec.yKey]: 0 };
+          const pairKey = (sbMirrorDrag && !e.altKey) ? MIRROR_PAIR[dragKey] : null;
+          const pairSpec = pairKey ? DRAG_SPEC[pairKey] : null;
+          if (pairSpec && spec.target === 'layoutPos') {
+            patch[pairSpec.xKey] = 0;
+            patch[pairSpec.yKey] = 0;
+          }
+          window.parent?.postMessage({ type: 'sb-drag-patch', target: spec.target, patch, commit: true }, '*');
+          requestAnimationFrame(refreshSelectOverlay);
+        });
       }
 
       // Initialize OBS-safe Audio & SFX engine (strictly silent inside preview iframes & 1080p PNG export)
@@ -7697,6 +8109,9 @@
               if (latestState) applyState(latestState);
             } else if (ev.data && ev.data.type === 'sfx' && Array.isArray(ev.data.payload)) {
               window.FGC_AUDIO?.setCustomSfx(ev.data.payload);
+            } else if (ev.data && ev.data.type === 'custom-overlays' && Array.isArray(ev.data.payload)) {
+              setCustomOverlaysList(ev.data.payload);
+              if (latestState) applyState(latestState);
             } else if (ev.data && ev.data.type === 'audio' && ev.data.payload) {
               window.FGC_AUDIO?.handleAudioEvent(ev.data.payload);
             }
@@ -7721,11 +8136,15 @@
       const useTbDraft = params.get('tbDraft') === '1';
       if (isHttp) {
         const fontsReq = window.FGC_CUSTOM_FONTS?.fetchAndSync().catch(() => {}) || Promise.resolve();
+        const customOvReq = fetch('/api/custom-overlays', { cache: 'no-store' })
+          .then(r => r.ok ? r.json() : null)
+          .then(d => { if (Array.isArray(d?.overlays)) setCustomOverlaysList(d.overlays); })
+          .catch(() => {});
         const stateReq = fetch('/api/state', { cache: 'no-store' }).then(r => r.json()).catch(() => null);
         const tbSnapReq = useTbDraft
           ? fetch('/api/team-battle/snapshot', { cache: 'no-store' }).then(r => r.json()).then(d => d?.snapshot || null).catch(() => null)
           : Promise.resolve(null);
-        Promise.all([fontsReq, stateReq, tbSnapReq]).then(async ([_, s, tbSnap]) => {
+        Promise.all([fontsReq, customOvReq, stateReq, tbSnapReq]).then(async ([_, _co, s, tbSnap]) => {
           if (s) {
             let finalSt = s;
             if (useTbDraft && tbSnap) {
@@ -7790,6 +8209,14 @@
                 const list = JSON.parse(ev.data);
                 window.FGC_AUDIO?.setCustomSfx(list);
                 if (bc) bc.postMessage({ type: 'sfx', payload: list, fromSse: true });
+              } catch { }
+            });
+            es.addEventListener('custom-overlays', (ev) => {
+              try {
+                const list = JSON.parse(ev.data);
+                setCustomOverlaysList(list);
+                if (latestState) applyState(latestState);
+                if (bc) bc.postMessage({ type: 'custom-overlays', payload: list, fromSse: true });
               } catch { }
             });
             es.addEventListener('audio', (ev) => {

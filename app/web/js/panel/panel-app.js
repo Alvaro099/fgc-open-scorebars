@@ -179,6 +179,15 @@
         { name: 'Platinum Chrome', bg1: '#cbd5e1', bg2: '#f8fafc', ang: 165, a: 98, p1a: '#dc2626', p1b: '#7f1d1d', p2a: '#2563eb', p2b: '#1e3a8a', c1: '#94a3b8', c2: '#e2e8f0', cacc: '#0f172a', text: '#0f172a', sp: '#b91c1c' }
       ]
     },
+    transparent: {
+      label: '👻 Transparent Plates · Floating Text Over Custom Art (1-click)',
+      items: [
+        { name: 'Clean White & Gold', bg1: '#000000', a: 0, p1a: '#ffffff', p2a: '#ffffff', cacc: '#facc15', text: '#ffffff', sp: '#facc15' },
+        { name: 'Red / Blue Sponsor', bg1: '#000000', a: 0, p1a: '#ff512f', p2a: '#38bdf8', cacc: '#ffffff', text: '#ffffff', sp: '#fb923c' },
+        { name: 'Dark Ink (Light Art)', bg1: '#ffffff', a: 0, p1a: '#0f172a', p2a: '#0f172a', cacc: '#dc2626', text: '#0f172a', sp: '#dc2626' },
+        { name: 'Cyber Cyan & Pink', bg1: '#000000', a: 0, p1a: '#22d3ee', p2a: '#f472b6', cacc: '#fde047', text: '#f8fafc', sp: '#22d3ee' }
+      ]
+    },
     theme: {
       label: '🎨 Quick Accent Palettes Over Active Theme (1-click)',
       items: [
@@ -455,7 +464,7 @@
     cardBorderColor: '',
     cardBorderFx: 'none',
     game: 'tekken8',
-    pack: 'full',
+    pack: 'vs_renders',
     title: 'TOP 8 RESULTS',
     subtitle: 'TOURNAMENT FINALS',
     entrantsCount: '',
@@ -865,7 +874,7 @@
   let bkPreviewPinned = localStorage.getItem('fgc_bk_preview_pinned') !== '0';
   let sidebarCollapsed = localStorage.getItem('fgc_sidebar_collapsed') === '1';
   let activeWorkspace = localStorage.getItem('fgc_active_workspace') || 'scorebars';
-  if (!['scorebars', 'vs', 'brackets', 'results', 'tournaments'].includes(activeWorkspace)) activeWorkspace = 'scorebars';
+  if (!['scorebars', 'vs', 'brackets', 'results', 'tournaments', 'overlay-studio'].includes(activeWorkspace)) activeWorkspace = 'scorebars';
   let pickerState = { open: false, side: 'p1', slot: 'flag', scope: 'countries', cont: 'all', country: 'ES', query: '', showAll: false };
 
   const $ = (id) => document.getElementById(id);
@@ -1218,6 +1227,7 @@
     const isSolid = mode === 'solid';
     const isGlass = mode === 'glass';
     const isMetal = mode === 'metallic';
+    const isTrans = mode === 'transparent';
     const isTheme = mode === 'theme';
     const isGrad = mode === 'gradient';
 
@@ -1226,16 +1236,17 @@
       solid: 'Plate Surface · Solid Color',
       glass: 'Plate Surface · Frosted Glass',
       metallic: 'Plate Surface · Metallic Finish',
+      transparent: 'Plate Surface · 100% Transparent',
       theme: 'Active Theme Background'
     };
     $('lbl-surface-card').textContent = card1Titles[mode];
     $('btn-flip-bg').style.display = (isGrad || isMetal) ? 'inline-flex' : 'none';
-    $('surface-controls-active').style.display = isTheme ? 'none' : 'block';
+    $('surface-controls-active').style.display = (isTheme || isTrans) ? 'none' : 'block';
     $('surface-theme-notice').style.display = isTheme ? 'block' : 'none';
     $('wrap-bg2').style.display = (isGrad || isMetal) ? 'flex' : 'none';
     $('wrap-bgAngle').style.display = (isGrad || isMetal) ? 'block' : 'none';
     $('wrap-glassControls').style.display = isGlass ? 'block' : 'none';
-    $('wrap-bgAlpha').style.display = isTheme ? 'none' : 'block';
+    $('wrap-bgAlpha').style.display = (isTheme || isTrans) ? 'none' : 'block';
 
     $('lbl-bg1').textContent = isSolid ? 'Surface Color' : isGlass ? 'Glass Tint' : isMetal ? 'Metal Base' : 'Color A';
     $('lbl-bg2').textContent = isMetal ? 'Sheen' : 'Color B';
@@ -1245,11 +1256,18 @@
     // Update Live Surface Preview Swatch
     const sw = $('surface-preview-swatch');
     const ly = $('surface-preview-layer');
-    sw.classList.toggle('is-checker', isGlass || Number(st.bgAlpha ?? 94) < 92);
-    const a01 = Math.max(0.22, Math.min(1, Number(st.bgAlpha ?? 94) / 100));
+    sw.classList.toggle('is-checker', isTrans || isGlass || Number(st.bgAlpha ?? 94) < 92);
+    const a01 = Math.max(0, Math.min(1, Number(st.bgAlpha ?? 94) / 100));
     const c1 = hexRgba(st.bgColor1, a01);
     const c2 = hexRgba(st.bgColor2, a01);
-    if (isTheme) {
+    if (isTrans) {
+      ly.style.background = 'transparent';
+      ly.style.backdropFilter = 'none';
+      ly.style.boxShadow = 'none';
+      $('surface-preview-tag').textContent = 'FLOATING TEXT & FLAGS ONLY';
+      $('surface-preview-tag').style.color = st.textColor || '#fff';
+      $('surface-preview-badge').textContent = '0% BG';
+    } else if (isTheme) {
       ly.style.background = 'repeating-linear-gradient(135deg, #161b2a 0 8px, #111521 8px 16px)';
       ly.style.backdropFilter = 'none';
       ly.style.boxShadow = 'none';
@@ -2456,6 +2474,13 @@
   }
 
   function renderThemeGallery() {
+    if (currentCat === 'custom-overlays') {
+      const list = window.FGC_CUSTOM_STUDIO?.getOverlays?.() || [];
+      if ($('theme-count')) $('theme-count').textContent = list.length;
+      lastThumbSig = `custom-overlays|${list.length}|${state.theme}`;
+      window.FGC_CUSTOM_STUDIO?.renderSidebarCustomGrid?.($('theme-grid'));
+      return;
+    }
     if (currentCat === 'my-presets') {
       const cnt = presetsDb.filter(p => (p.scope || 'scorebar') === 'scorebar').length;
       if ($('theme-count')) $('theme-count').textContent = cnt;
@@ -2497,7 +2522,7 @@
   }
 
   function setActiveWorkspace(ws) {
-    if (!['scorebars', 'vs', 'brackets', 'results', 'tournaments'].includes(ws)) ws = 'scorebars';
+    if (!['scorebars', 'vs', 'brackets', 'results', 'tournaments', 'overlay-studio'].includes(ws)) ws = 'scorebars';
     activeWorkspace = ws;
     try { localStorage.setItem('fgc_active_workspace', ws); } catch {}
     $('top-workspace-nav')?.querySelectorAll('button[data-ws]').forEach(b => {
@@ -2509,13 +2534,16 @@
     const isVs = ws === 'vs';
     const isBk = ws === 'brackets';
     const isRes = ws === 'results';
+    const isStudio = ws === 'overlay-studio';
     $('hdr-group-scorebars')?.classList.toggle('hidden', isVs || isBk || isRes);
     $('hdr-group-vs')?.classList.toggle('hidden', !isVs);
     $('hdr-group-brackets')?.classList.toggle('hidden', !isBk);
     $('hdr-group-results')?.classList.toggle('hidden', !isRes);
+    if ($('shared-sync-wrap')) $('shared-sync-wrap').style.display = isStudio ? 'none' : '';
     if ($('btn-am-go-scorebar')) $('btn-am-go-scorebar').style.display = ws === 'scorebars' ? 'none' : 'inline-flex';
     syncWorkspaceLayout();
     if (isVs || isBk || isRes) pushPreviewConfig();
+    if (isStudio) window.FGC_CUSTOM_STUDIO?.openOverlay?.();
   }
 
   function syncWorkspaceLayout() {
@@ -2529,7 +2557,10 @@
 
     shell.classList.toggle('sidebar-collapsed', !useSidebar);
     $('btn-toggle-sidebar').classList.toggle('active-chip', useSidebar);
-    $('btn-toggle-sidebar').style.display = (activeWorkspace === 'scorebars' && !isNarrow) ? 'inline-flex' : 'none';
+    const showSidebarToggle = activeWorkspace === 'scorebars' && !isNarrow;
+    $('btn-toggle-sidebar').style.display = showSidebarToggle ? 'inline-flex' : 'none';
+    const sbToggleSep = $('btn-toggle-sidebar')?.nextElementSibling;
+    if (sbToggleSep?.classList?.contains('pv-tray-sep')) sbToggleSep.style.display = showSidebarToggle ? '' : 'none';
     tabBtn.style.display = useSidebar ? 'none' : 'inline-flex';
 
     if (useSidebar) {
@@ -3113,6 +3144,23 @@
     renderVsUI();
     renderBracketsUI();
     renderResultsUI();
+    window.FGC_CUSTOM_STUDIO?.onStateUpdate?.();
+    const isCustomThemeNow = /^custom_ov_/i.test(String(state.theme || ''));
+    const coBanner = $('sb-custom-ov-banner');
+    if (isCustomThemeNow) {
+      const coList = window.FGC_CUSTOM_STUDIO?.getOverlays?.() || [];
+      const coFound = coList.find(o => o.id === state.theme);
+      if ($('active-theme-label') && coFound) {
+        $('active-theme-label').textContent = `🎨 ${coFound.name} (Custom)`;
+      }
+      if (coBanner) {
+        coBanner.style.display = 'flex';
+        const tEl = $('sb-custom-ov-banner-title');
+        if (tEl) tEl.textContent = `🎨 Custom Overlay Active: ${coFound?.name || state.theme}`;
+      }
+    } else if (coBanner) {
+      coBanner.style.display = 'none';
+    }
   }
 
   /* =========================================================================
@@ -3532,7 +3580,7 @@
       navigator.clipboard?.writeText(repoUrl).then(() => toast('📋 GitHub link copied')).catch(() => toast(repoUrl));
     });
     $('btn-share-copy-post')?.addEventListener('click', () => {
-      const msg = 'FGC Open Scorebars v2.9.1 — 100% free & open-source OBS broadcast suite for fighting game tournaments (92 Scorebars, 48 VS Splashes, Team Battle Mode, Live Brackets, 38 Results & Winner 1P, Live SFX & Start.gg/Challonge sync) by @Nordi5ke: https://github.com/N5K-dev/fgc-open-scorebars';
+      const msg = 'FGC Open Scorebars v3.0.0 — 100% free & open-source OBS broadcast suite for fighting game tournaments (Overlay Studio + 93 Scorebars, 48 VS Splashes, Team Battle Mode, Live Brackets, 38 Results & Winner 1P, Live SFX & Start.gg/Challonge sync) by @Nordi5ke: https://github.com/N5K-dev/fgc-open-scorebars';
       navigator.clipboard?.writeText(msg).then(() => toast('📢 Share text copied to clipboard')).catch(() => toast(msg));
     });
 
@@ -3666,9 +3714,10 @@
         const patch = { [styleKey]: val };
         if (styleKey === 'fillMode') {
           patch.customColors = true;
-          // Auto-tune opacity when entering/leaving Glassmorphism so blur is immediately visible!
+          // Auto-tune opacity when entering/leaving Transparent or Glassmorphism!
           const curA = Number(state.style?.bgAlpha ?? 94);
-          if (val === 'glass' && curA > 80) patch.bgAlpha = 62;
+          if (val === 'transparent') patch.bgAlpha = 0;
+          else if (val === 'glass' && (curA > 80 || curA < 20)) patch.bgAlpha = 62;
           else if ((val === 'solid' || val === 'gradient' || val === 'metallic') && curA < 75) patch.bgAlpha = 95;
           commitState({ tweaks: { customColors: true }, style: patch }, true);
           return;
@@ -7957,67 +8006,95 @@
     return cleaned.slice(0, 60);
   }
 
-  function buildGameOptionsHtml(data, includeAll = false, { includeCustom = true } = {}) {
-    const customPacks = includeCustom ? (data?.customPacks || []) : [];
-    const featured = (data?.featured || []).filter(g => !g.isCustomPack);
+  function buildGameOptionsHtml(data, includeAll = true, { includeCustom = true, filter = '', selectedId = '' } = {}) {
+    const q = normText(String(filter || '').trim());
+    const qWords = q ? q.split(/\s+/).filter(Boolean) : [];
+    const qCompact = q.replace(/\s+/g, '');
+    const matchesQ = (g) => {
+      if (!q) return true;
+      const hay = normText(`${g.name || ''} ${g.id || ''}`);
+      if (qCompact && hay.replace(/\s+/g, '').includes(qCompact)) return true;
+      return qWords.every(w => hay.includes(w));
+    };
+    const customPacks = (includeCustom ? (data?.customPacks || []) : []).filter(matchesQ);
+    const featured = (data?.featured || []).filter(g => !g.isCustomPack && matchesQ(g));
     const others = includeAll
-      ? (data?.all || []).filter(g => !g.isCustomPack && !g.featured)
+      ? (data?.all || []).filter(g => !g.isCustomPack && !g.featured && matchesQ(g))
       : [];
+    const totalMatches = customPacks.length + featured.length + others.length;
+    const hasSelected = selectedId && (customPacks.some(x => x.id === selectedId) || featured.some(x => x.id === selectedId) || others.some(x => x.id === selectedId));
     const escOpt = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
     let html = '';
+    if (q && totalMatches > 0 && !hasSelected) {
+      html += `<option value="" selected disabled>🎯 ${totalMatches} ${escOpt(totalMatches === 1 ? tr('match — pick or press Enter') : tr('matches — pick game'))}</option>`;
+    }
     if (customPacks.length) {
-      html += `<optgroup label="${escOpt(tr('✨ Custom Packs'))}">`;
+      html += `<optgroup label="${escOpt(tr('✨ Custom Packs'))} (${customPacks.length})">`;
       html += customPacks.map(p => `<option value="${escOpt(p.id)}">✨ ${escOpt(p.name)} (${p.charCount || 0})</option>`).join('');
       html += '</optgroup>';
     }
     if (featured.length) {
-      html += `<optgroup label="${escOpt(tr('★ Featured Games'))}">`;
+      html += `<optgroup label="${escOpt(tr('★ Featured FGC Games'))} (${featured.length})">`;
       html += featured.map(g => `<option value="${escOpt(g.id)}">★ ${escOpt(g.name)}</option>`).join('');
       html += '</optgroup>';
     }
     if (others.length) {
-      html += `<optgroup label="${escOpt(tr('🎮 All Catalog Games'))}">`;
+      html += `<optgroup label="${escOpt(tr('🎮 All Community Games'))} (${others.length})">`;
       html += others.map(g => `<option value="${escOpt(g.id)}">${escOpt(g.name)}</option>`).join('');
       html += '</optgroup>';
+    }
+    if (!html) {
+      html = `<option value="${escOpt(selectedId || 'tekken8')}">${escOpt(tr('No games matched filter'))}</option>`;
     }
     return html;
   }
 
+  function defaultResultsPackForGame(gameId) {
+    const g = String(gameId || 'tekken8');
+    if (isCustomPackGameId(g)) return 'custom';
+    return g === 'tekken8' ? 'vs_renders' : 'full';
+  }
+
+  let resRosterSearch = '';
+  let resQuickAssignSlot = 0;
+  let lastResRosterSig = '';
+
   function renderCustomPacksList() {
-    const host = $('vs-custom-packs-list');
-    const countEl = $('vs-custom-packs-count');
     const packs = gamesCatalog.customPacks || [];
-    if (countEl) countEl.textContent = `${packs.length} ${packs.length === 1 ? tr('pack') : tr('packs')}`;
-    if (!host) return;
     const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
-    if (!packs.length) {
-      host.innerHTML = `<div class="cp-empty-note">${esc(tr('No Custom Packs yet — click "➕ New Custom Pack" or "📁 Import Folder" to build an offline roster for any game or mod.'))}</div>`;
-      return;
-    }
-    const activeGame = state.vs?.game || '';
-    host.innerHTML = packs.map(p => {
-      const isActive = activeGame === p.id;
-      const thumbs = (p.previewUrls || []).slice(0, 4).map(u => `<img src="${esc(u)}" alt="" loading="lazy" />`).join('');
-      return `
-        <div class="cp-card ${isActive ? 'is-active' : ''}" data-cp-id="${esc(p.id)}">
-          <div class="cp-card-top">
-            <div>
-              <div class="cp-card-title">✨ ${esc(p.name)}</div>
-              <div class="cp-card-sub">${p.charCount || 0} ${tr('characters')}${p.description ? ` · ${esc(p.description)}` : ''}</div>
+    const buildPacksHtml = (activeGame) => {
+      if (!packs.length) {
+        return `<div class="cp-empty-note">${esc(tr('No Custom Packs yet — click "➕ New Custom Pack" or "📁 Import Folder" to build an offline roster for any game or mod.'))}</div>`;
+      }
+      return packs.map(p => {
+        const isActive = activeGame === p.id;
+        const thumbs = (p.previewUrls || []).slice(0, 4).map(u => `<img src="${esc(u)}" alt="" loading="lazy" />`).join('');
+        return `
+          <div class="cp-card ${isActive ? 'is-active' : ''}" data-cp-id="${esc(p.id)}">
+            <div class="cp-card-top">
+              <div>
+                <div class="cp-card-title">✨ ${esc(p.name)}</div>
+                <div class="cp-card-sub">${p.charCount || 0} ${tr('characters')}${p.description ? ` · ${esc(p.description)}` : ''}</div>
+              </div>
+              ${isActive ? `<span class="designs-count-pill" style="background:rgba(168,85,247,0.28);color:#f3e8ff;">${esc(tr('Active'))}</span>` : ''}
             </div>
-            ${isActive ? `<span class="designs-count-pill" style="background:rgba(168,85,247,0.28);color:#f3e8ff;">${esc(tr('Active'))}</span>` : ''}
+            <div class="cp-thumbs">${thumbs || `<span style="font-size:10px;color:var(--muted);">${esc(tr('Empty pack — import images'))}</span>`}</div>
+            <div class="cp-card-actions">
+              <button type="button" class="${isActive ? 'active-chip' : 'primary'}" data-cp-use="${esc(p.id)}">${isActive ? '✓ ' + esc(tr('Active')) : '▶ ' + esc(tr('Use'))}</button>
+              <button type="button" data-cp-import="${esc(p.id)}" title="${esc(tr('Bulk-import folder/files into this pack'))}">📁 ${esc(tr('Import'))}</button>
+              <button type="button" data-cp-add="${esc(p.id)}" title="${esc(tr('Add single character PNG'))}">⬆ PNG</button>
+              <button type="button" data-cp-rename="${esc(p.id)}" title="${esc(tr('Rename pack'))}">✏</button>
+              <button type="button" class="roster-chip-del" data-cp-del="${esc(p.id)}" title="${esc(tr('Delete Custom Pack'))}">🗑</button>
+            </div>
           </div>
-          <div class="cp-thumbs">${thumbs || `<span style="font-size:10px;color:var(--muted);">${esc(tr('Empty pack — import images'))}</span>`}</div>
-          <div class="cp-card-actions">
-            <button type="button" class="${isActive ? 'active-chip' : 'primary'}" data-cp-use="${esc(p.id)}">${isActive ? '✓ ' + esc(tr('Active')) : '▶ ' + esc(tr('Use'))}</button>
-            <button type="button" data-cp-import="${esc(p.id)}" title="${esc(tr('Bulk-import folder/files into this pack'))}">📁 ${esc(tr('Import'))}</button>
-            <button type="button" data-cp-add="${esc(p.id)}" title="${esc(tr('Add single character PNG'))}">⬆ PNG</button>
-            <button type="button" data-cp-rename="${esc(p.id)}" title="${esc(tr('Rename pack'))}">✏</button>
-            <button type="button" class="roster-chip-del" data-cp-del="${esc(p.id)}" title="${esc(tr('Delete Custom Pack'))}">🗑</button>
-          </div>
-        </div>
-      `;
-    }).join('');
+        `;
+      }).join('');
+    };
+    const countLabel = `${packs.length} ${packs.length === 1 ? tr('pack') : tr('packs')}`;
+    if ($('vs-custom-packs-count')) $('vs-custom-packs-count').textContent = countLabel;
+    if ($('vs-custom-packs-list')) $('vs-custom-packs-list').innerHTML = buildPacksHtml(state.vs?.game || '');
+    if ($('res-custom-packs-count')) $('res-custom-packs-count').textContent = countLabel;
+    if ($('res-custom-packs-list')) $('res-custom-packs-list').innerHTML = buildPacksHtml(state.results?.game || '');
   }
 
   function syncPackSelectForGame(gameId, preferredPack) {
@@ -8040,52 +8117,59 @@
     return chosen;
   }
 
-  async function loadGamesCatalog(includeAll = false) {
+  async function loadGamesCatalog(includeAll = true, forceRefresh = false) {
     if (!isHttp) return;
     try {
-      const res = await fetch(`/api/assets/games${includeAll ? '?all=1' : ''}`, { cache: 'no-store' });
+      const qs = `?all=${includeAll ? '1' : '0'}${forceRefresh ? '&refresh=1' : ''}`;
+      const res = await fetch(`/api/assets/games${qs}`, { cache: 'no-store' });
       if (!res.ok) return;
       const data = await res.json();
       gamesCatalog = { ...data, customPacks: data.customPacks || [], loadedAll: includeAll };
       const allList = includeAll ? (data.all || []) : [...(data.customPacks || []), ...(data.featured || [])];
-      const gameOptsHtml = buildGameOptionsHtml(gamesCatalog, includeAll, { includeCustom: true });
+      const fullOptsHtml = buildGameOptionsHtml(gamesCatalog, includeAll, { includeCustom: true });
+      const vsFilter = $('vs-game-filter')?.value || '';
+      const resFilter = $('res-game-filter')?.value || '';
       const sel = $('vs-game-select');
-      sel.innerHTML = gameOptsHtml;
       const activeGame = state.vs?.game || 'tekken8';
+      sel.innerHTML = vsFilter ? buildGameOptionsHtml(gamesCatalog, includeAll, { includeCustom: true, filter: vsFilter, selectedId: activeGame }) : fullOptsHtml;
       if (allList.some(g => g.id === activeGame)) sel.value = activeGame;
       const pcGameSel = $('vs-pc-game');
       if (pcGameSel) {
-        pcGameSel.innerHTML = gameOptsHtml;
+        pcGameSel.innerHTML = fullOptsHtml;
         if (allList.some(g => g.id === activeGame)) pcGameSel.value = activeGame;
       }
       const muGameSel = $('vs-mu-game');
       if (muGameSel) {
-        muGameSel.innerHTML = gameOptsHtml;
+        muGameSel.innerHTML = fullOptsHtml;
         if (allList.some(g => g.id === activeGame)) muGameSel.value = activeGame;
       }
       const chosenPack = syncPackSelectForGame(sel.value, state.vs?.pack || (isCustomPackGameId(sel.value) ? 'custom' : 'full'));
-      if (includeAll) {
-        if ($('btn-load-all-games')) {
-          $('btn-load-all-games').textContent = `${data.totalCatalogGames} Games Loaded`;
-          $('btn-load-all-games').disabled = true;
-        }
-        if ($('btn-vs-pc-allgames')) {
-          $('btn-vs-pc-allgames').textContent = `${data.totalCatalogGames} ✓`;
-          $('btn-vs-pc-allgames').disabled = true;
-        }
+      const totalCnt = Number(data.totalCatalogGames || allList.length || 0);
+      if ($('btn-load-all-games')) {
+        $('btn-load-all-games').textContent = `🔄 ${totalCnt} Games`;
+        $('btn-load-all-games').disabled = false;
+      }
+      if ($('btn-vs-pc-allgames')) {
+        $('btn-vs-pc-allgames').textContent = `🔄 ${totalCnt}`;
+        $('btn-vs-pc-allgames').disabled = false;
+      }
+      if ($('btn-res-load-all-games')) {
+        $('btn-res-load-all-games').textContent = `🔄 ${totalCnt} Games`;
+        $('btn-res-load-all-games').disabled = false;
       }
       // Also populate Tournament Results game/pack selectors (including Custom Packs!)
       const resSel = $('res-game-select');
       if (resSel) {
-        resSel.innerHTML = gameOptsHtml;
         const activeResGame = state.results?.game || state.vs?.game || 'tekken8';
+        resSel.innerHTML = resFilter ? buildGameOptionsHtml(gamesCatalog, includeAll, { includeCustom: true, filter: resFilter, selectedId: activeResGame }) : fullOptsHtml;
         if (allList.some(g => g.id === activeResGame)) resSel.value = activeResGame;
-        const chosenResPack = syncResPackSelect(resSel.value, state.results?.pack || (isCustomPackGameId(resSel.value) ? 'custom' : 'full'));
+        const chosenResPack = syncResPackSelect(resSel.value, state.results?.pack || defaultResultsPackForGame(resSel.value));
         loadResultsRoster(resSel.value, chosenResPack);
       }
       renderCustomPacksList();
       await loadActiveRoster(sel.value, chosenPack);
       window.FGC_TB_PANEL?.onPlayersDbUpdate?.();
+      if (forceRefresh) toast(`🔄 ${tr('Catalog refreshed')}: ${totalCnt} ${tr('games available')}`);
     } catch {}
   }
 
@@ -8182,16 +8266,24 @@
         if (!res.ok) return;
         const st = await res.json();
         const pct = st.total ? Math.round((st.done / st.total) * 100) : 0;
-        $('vs-dl-progress').classList.add('active');
-        $('vs-dl-fill').style.width = `${pct}%`;
-        $('vs-dl-pct').textContent = `${pct}%`;
-        $('vs-dl-text').textContent = st.running
+        const dlMsg = st.running
           ? `Downloading ${st.game}/${st.pack}: ${st.currentChar} (${st.done}/${st.total})`
           : `✅ Pack cached offline (${st.done - st.failed}/${st.total} renders ready)`;
+        if ($('vs-dl-progress')) $('vs-dl-progress').classList.add('active');
+        if ($('vs-dl-fill')) $('vs-dl-fill').style.width = `${pct}%`;
+        if ($('vs-dl-pct')) $('vs-dl-pct').textContent = `${pct}%`;
+        if ($('vs-dl-text')) $('vs-dl-text').textContent = dlMsg;
+        if ($('res-dl-progress')) $('res-dl-progress').classList.add('active');
+        if ($('res-dl-fill')) $('res-dl-fill').style.width = `${pct}%`;
+        if ($('res-dl-pct')) $('res-dl-pct').textContent = `${pct}%`;
+        if ($('res-dl-text')) $('res-dl-text').textContent = dlMsg;
         if (!st.running) {
           clearInterval(dlPollTimer);
-          $('btn-dl-pack').disabled = false;
+          if ($('btn-dl-pack')) $('btn-dl-pack').disabled = false;
+          if ($('btn-res-dl-pack')) $('btn-res-dl-pack').disabled = false;
           await loadActiveRoster(state.vs?.game || 'tekken8', state.vs?.pack || 'full');
+          const rg = state.results?.game || 'tekken8';
+          await loadResultsRoster(rg, state.results?.pack || defaultResultsPackForGame(rg));
           pushPreviewConfig();
           toast(`📦 Pack ready offline (${st.game}/${st.pack})`);
         }
@@ -8587,6 +8679,47 @@
         renderMatchupFramingUI({ ...DEFAULT_VS, ...(state.vs || {}) });
       } else if (msg.type === 'sb-select-element' && msg.element) {
         openScorebarInspectorForElement(msg.element, msg.label, { moved: Boolean(msg.moved) });
+      } else if (msg.type === 'sb-select-custom-layer' && msg.layerId) {
+        const lName = msg.layerName || msg.layerId;
+        const bind = msg.binding || '';
+        $('sb-sel-label').textContent = `🎨 Custom: ${lName}`;
+        $('btn-sb-clear-sel').style.display = 'inline-flex';
+        const actHost = $('sb-sel-actions');
+        if (actHost) {
+          actHost.innerHTML = '';
+          const addChip = (txt, fn, primary = false) => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.textContent = txt;
+            if (primary) b.className = 'active-chip';
+            b.addEventListener('click', fn);
+            actHost.appendChild(b);
+          };
+          addChip('✏️ Edit in Overlay Studio', () => {
+            window.FGC_CUSTOM_STUDIO?.openOverlayLayer?.(msg.overlayId, msg.layerId);
+            setActiveWorkspace('overlay-studio');
+          }, true);
+          if (msg.layerType === 'text') {
+            addChip('🔤 Fonts', () => { switchScorebarTab('tweaks', 'fonts'); flashScorebarTarget('st-font-name', true); });
+            addChip('🎨 Colors', () => { switchScorebarTab('tweaks', 'colors'); flashScorebarTarget('st-text'); });
+          } else if (msg.layerType === 'flag') {
+            addChip('🏳️ Pick Flag', () => openFlagPicker(bind.startsWith('p2') ? 'p2' : 'p1', 'flag'));
+          } else {
+            addChip('🎨 Reactive Colors', () => { switchScorebarTab('tweaks', 'colors'); flashScorebarTarget('chk-custom-colors'); });
+          }
+        }
+        if (!msg.moved) {
+          if (bind.startsWith('p1.sponsor') || bind === 'p1.name') flashScorebarTarget('p1-name', true);
+          else if (bind.startsWith('p2.sponsor') || bind === 'p2.name') flashScorebarTarget('p2-name', true);
+          else if (bind === 'p1.handle') flashScorebarTarget('p1-handle', true);
+          else if (bind === 'p2.handle') flashScorebarTarget('p2-handle', true);
+          else if (bind === 'p1.character') flashScorebarTarget('p1-char', true);
+          else if (bind === 'p2.character') flashScorebarTarget('p2-char', true);
+          else if (bind.startsWith('match.round')) flashScorebarTarget('round-input', true);
+          else if (msg.layerType === 'flag') openFlagPicker(bind.startsWith('p2') ? 'p2' : 'p1', 'flag');
+        }
+      } else if (msg.type === 'sb-custom-layer-move' && msg.overlayId && Array.isArray(msg.moves)) {
+        window.FGC_CUSTOM_STUDIO?.applyExternalLayerMoves?.(msg.overlayId, msg.moves);
       } else if (msg.type === 'sb-drag-patch' && msg.target && msg.patch) {
         if (msg.target === 'layoutPos') commitState({ layoutPos: msg.patch }, Boolean(msg.commit));
         else if (msg.target === 'tweaks') commitState({ tweaks: msg.patch }, Boolean(msg.commit));
@@ -9145,7 +9278,7 @@
       commitState({ vs: { nextMatch: null } }, true);
       toast('↺ Returned to automatic Team Battle Next Match');
     });
-    $('btn-vs-pc-allgames')?.addEventListener('click', () => loadGamesCatalog(true));
+    $('btn-vs-pc-allgames')?.addEventListener('click', () => loadGamesCatalog(true, true));
     $('btn-vs-pc-open-packs')?.addEventListener('click', () => {
       const tabBtn = $('vs-insp-tabs')?.querySelector('[data-vspane="packs"]');
       if (tabBtn) tabBtn.click();
@@ -9457,7 +9590,23 @@
     });
 
     // Multi-Game Asset Manager controls
-    $('btn-load-all-games').addEventListener('click', () => loadGamesCatalog(true));
+    $('btn-load-all-games').addEventListener('click', () => loadGamesCatalog(true, true));
+    $('vs-game-filter')?.addEventListener('input', (e) => {
+      const sel = $('vs-game-select');
+      if (!sel) return;
+      const cur = state.vs?.game || 'tekken8';
+      sel.innerHTML = buildGameOptionsHtml(gamesCatalog, true, { includeCustom: true, filter: e.target.value, selectedId: cur });
+      if (Array.from(sel.options).some(o => o.value === cur && !o.disabled)) sel.value = cur;
+    });
+    $('vs-game-filter')?.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter') return;
+      const sel = $('vs-game-select');
+      const first = sel && Array.from(sel.options).find(o => o.value && !o.disabled);
+      if (first) {
+        sel.value = first.value;
+        sel.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+    });
     $('vs-game-select').addEventListener('change', async (e) => {
       const g = e.target.value;
       if ($('vs-pc-game')) $('vs-pc-game').value = g;
@@ -9799,7 +9948,7 @@
         }
         await loadGamesCatalog(Boolean(gamesCatalog.loadedAll));
         await loadActiveRoster(targetGame, packToUse);
-        if (state.results?.game === targetGame) await loadResultsRoster(targetGame, isCustomPackGameId(targetGame) ? 'custom' : (state.results?.pack || 'full'));
+        if (state.results?.game === targetGame) await loadResultsRoster(targetGame, isCustomPackGameId(targetGame) ? 'custom' : (state.results?.pack || defaultResultsPackForGame(targetGame)));
         if ($('chk-cu-assign-p1')?.checked) assignCharacterToSide('p1', charName);
         if ($('chk-cu-assign-p2')?.checked) assignCharacterToSide('p2', charName);
         bumpAssetVersion();
@@ -9910,7 +10059,7 @@
             commitState({ vs: { game: 'tekken8', pack: 'full' } }, true);
           }
           if (state.results?.game === pid) {
-            commitState({ results: { game: 'tekken8', pack: 'full' } }, true);
+            commitState({ results: { game: 'tekken8', pack: 'vs_renders' } }, true);
           }
           await loadGamesCatalog(Boolean(gamesCatalog.loadedAll));
           toast(`🗑 ${tr('Custom Pack deleted')}`);
@@ -10636,17 +10785,71 @@
     const isCp = isCustomPackGameId(gameId);
     const packs = g?.packs?.length ? g.packs : [{ id: isCp ? 'custom' : 'full', name: isCp ? 'Custom Pack' : 'Full Renders', cachedCount: 0 }];
     const sel = $('res-pack-select');
-    if (!sel) return preferredPack || (isCp ? 'custom' : 'full');
+    const fallbackPack = defaultResultsPackForGame(gameId);
+    if (!sel) return preferredPack || fallbackPack;
     sel.innerHTML = packs.map(p => `<option value="${p.id}">${p.name}${p.cachedCount ? ` (${p.cachedCount} cached)` : ''}</option>`).join('');
-    const chosen = packs.some(p => p.id === preferredPack) ? preferredPack : (g?.defaultPack || packs[0].id);
+    const chosen = packs.some(p => p.id === preferredPack)
+      ? preferredPack
+      : (packs.some(p => p.id === fallbackPack) ? fallbackPack : (g?.defaultPack || packs[0].id));
     sel.value = chosen;
     return chosen;
+  }
+
+  function renderResRosterStrip(force = false) {
+    const host = $('res-roster-strip');
+    if (!host) return;
+    const q = normText(resRosterSearch.trim());
+    const placements = getResPlacementsClone().slice(0, 8);
+    const assignedMap = new Map();
+    placements.forEach((pl, idx) => {
+      const k = normText(pl.character || '').trim();
+      if (!k) return;
+      if (!assignedMap.has(k)) assignedMap.set(k, []);
+      assignedMap.get(k).push(idx + 1);
+    });
+    const sig = `${resRoster.game}|${resRoster.pack}|${resRoster.cachedCount}|${resRoster.customCount || 0}|${resRoster.total}|${q}|${resQuickAssignSlot}|${placements.map(p => p.character || '').join(',')}`;
+    if (!force && sig === lastResRosterSig) return;
+    lastResRosterSig = sig;
+    const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+    const chars = (resRoster.characters || []).filter(c => !q || normText(`${c.name} ${c.shortName} ${c.codename}`).includes(q));
+    const slotNum = resQuickAssignSlot + 1;
+    host.innerHTML = chars.map(c => {
+      const cn = normText(c.name).trim();
+      const slots = assignedMap.get(cn) || [];
+      const isCurSlot = slots.includes(slotNum);
+      const assignedBadges = slots.filter(n => n !== slotNum).map(n => `<span style="font-size:9.5px;font-weight:900;padding:1px 4px;border-radius:3px;background:${n === 1 ? 'var(--gold)' : 'rgba(56,189,248,0.22)'};color:${n === 1 ? '#0b0d14' : '#7dd3fc'};border:1px solid ${n === 1 ? '#fde047' : 'rgba(56,189,248,0.45)'};">#${n}</span>`).join('');
+      const assignStyle = isCurSlot
+        ? 'border-color:var(--gold);background:var(--gold);color:#0b0d14;font-weight:900;'
+        : 'border-color:rgba(99,102,241,0.7);';
+      const thumbHtml = c.thumbUrl
+        ? `<img class="roster-chip-thumb" src="${esc(c.thumbUrl)}" alt="" loading="lazy" />`
+        : '';
+      const customBadge = (c.custom && !resRoster.isCustomPack) ? `<span class="roster-chip-custom-tag" title="Custom PNG">★</span>` : '';
+      const delBtn = c.custom
+        ? `<button type="button" class="roster-chip-del" data-res-char-del="${esc(c.name)}" title="${esc(c.customOnly ? tr('Delete custom character') : tr('Remove custom PNG override (revert to official)'))}">✕</button>`
+        : '';
+      return `
+      <div class="roster-chip ${c.cached ? 'cached' : ''} ${c.custom ? 'is-custom' : ''}">
+        <span class="roster-chip-left">
+          ${thumbHtml}
+          <span class="roster-chip-name" title="${esc(c.name)}${c.custom ? ' (Custom PNG)' : (c.cached ? ' (Cached Offline)' : ' (Auto-downloads on select)')}">
+            ${!c.thumbUrl && c.cached ? '✅ ' : ''}${esc(c.name)}
+          </span>
+          ${customBadge}
+        </span>
+        <span class="roster-chip-btns">
+          ${assignedBadges}
+          <button type="button" data-res-char-assign="${esc(c.name)}" style="${assignStyle}" title="${esc(tr('Assign to Placement'))} #${slotNum}">#${slotNum}</button>
+          ${delBtn}
+        </span>
+      </div>`;
+    }).join('') || `<div style="grid-column:1/-1;color:var(--muted);font-size:11px;padding:8px;">${resRoster.isCustomPack ? esc(tr('This Custom Pack has no characters yet — click "📁 Import Folder" or "⬆ Custom PNG" above.')) : esc(tr('No characters matched.'))}</div>`;
   }
 
   async function loadResultsRoster(gameId, packId) {
     if (!isHttp) return;
     const g = gameId || 'tekken8';
-    const p = isCustomPackGameId(g) ? 'custom' : (packId || 'full');
+    const p = isCustomPackGameId(g) ? 'custom' : (packId || defaultResultsPackForGame(g));
     const key = `${g}/${p}`;
     resRosterLoadingKey = key;
     try {
@@ -10658,9 +10861,18 @@
       failedResRosterKeys.delete(key);
       resRoster = await res.json();
       populateResCharDropdowns();
+      if ($('res-cache-status')) {
+        if (resRoster.isCustomPack) {
+          $('res-cache-status').textContent = `✨ ${resRoster.total || 0} ${tr('custom renders (offline)')}`;
+        } else {
+          const customNote = resRoster.customCount ? ` · ${resRoster.customCount} custom` : '';
+          $('res-cache-status').textContent = `${resRoster.cachedCount || 0} / ${resRoster.total || 0} cached offline${customNote}`;
+        }
+      }
       if ($('res-roster-status')) {
         $('res-roster-status').textContent = `${resRoster.gameName || g} · ${resRoster.total || 0} characters (${resRoster.cachedCount || 0} cached)`;
       }
+      renderResRosterStrip(true);
     } catch {
       failedResRosterKeys.add(key);
     } finally {
@@ -10965,15 +11177,29 @@
       if ($('val-res-logoScale')) $('val-res-logoScale').textContent = `${res.logoScale ?? 100}%`;
     }
 
+    const isResCustomActive = isCustomPackGameId(res.game);
+    if ($('res-pack-select-wrap')) $('res-pack-select-wrap').style.display = isResCustomActive ? 'none' : '';
+    if ($('btn-res-dl-pack')) $('btn-res-dl-pack').style.display = isResCustomActive ? 'none' : '';
+    if ($('btn-res-clear-pack')) $('btn-res-clear-pack').style.display = isResCustomActive ? 'none' : '';
+    if ($('res-pack-source-note')) {
+      $('res-pack-source-note').innerHTML = isResCustomActive
+        ? tr('Source: <b>Local Custom Pack</b> · stored offline in <code>data/assets/_custom_packs/</code>')
+        : tr('Source: community <code>StreamHelperAssets</code> · cached locally in <code>data/assets/</code>');
+    }
+    $('res-custom-packs-list')?.querySelectorAll('.cp-card[data-cp-id]').forEach(card => {
+      card.classList.toggle('is-active', card.dataset.cpId === res.game);
+    });
+
     if ($('res-game-select')?.options.length && res.game) {
       $('res-game-select').value = res.game;
-      const wantPack = res.pack || 'full';
+      const wantPack = isResCustomActive ? 'custom' : (res.pack || defaultResultsPackForGame(res.game));
       const wantKey = `${res.game}/${wantPack}`;
       if ((resRoster.game !== res.game || resRoster.pack !== wantPack) && resRosterLoadingKey !== wantKey && !failedResRosterKeys.has(wantKey)) {
         syncResPackSelect(res.game, wantPack);
         loadResultsRoster(res.game, wantPack);
       }
     }
+    if (resRoster.characters?.length || isResCustomActive) renderResRosterStrip();
     renderResultsSyncPill();
     renderTop8BracketEditorUI();
   }
@@ -11676,27 +11902,214 @@
       commitState({ results: { logoScale: v } });
     });
 
-    // Game & Art Pack selector
+    // Game & Art Pack Manager (Full Parity with VS Splash Manager!)
+    $('btn-res-load-all-games')?.addEventListener('click', () => loadGamesCatalog(true, true));
+    $('res-game-filter')?.addEventListener('input', (e) => {
+      const sel = $('res-game-select');
+      if (!sel) return;
+      const cur = state.results?.game || 'tekken8';
+      sel.innerHTML = buildGameOptionsHtml(gamesCatalog, true, { includeCustom: true, filter: e.target.value, selectedId: cur });
+      if (Array.from(sel.options).some(o => o.value === cur && !o.disabled)) sel.value = cur;
+    });
+    $('res-game-filter')?.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter') return;
+      const sel = $('res-game-select');
+      const first = sel && Array.from(sel.options).find(o => o.value && !o.disabled);
+      if (first) {
+        sel.value = first.value;
+        sel.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+    });
     $('res-game-select').addEventListener('change', async (e) => {
       const gameId = e.target.value;
-      const packId = syncResPackSelect(gameId, 'full');
+      const packId = syncResPackSelect(gameId, defaultResultsPackForGame(gameId));
+      failedResRosterKeys.delete(`${gameId}/${packId}`);
       commitState({ results: { game: gameId, pack: packId } }, true);
       await loadResultsRoster(gameId, packId);
+      renderCustomPacksList();
       toast(`🎮 Results game → ${e.target.selectedOptions[0]?.textContent || gameId}`);
     });
     $('res-pack-select').addEventListener('change', async (e) => {
       const gameId = $('res-game-select').value || state.results?.game || 'tekken8';
       const packId = e.target.value;
+      failedResRosterKeys.delete(`${gameId}/${packId}`);
       commitState({ results: { game: gameId, pack: packId } }, true);
       await loadResultsRoster(gameId, packId);
     });
     $('btn-res-sync-game').addEventListener('click', async () => {
       const g = state.vs?.game || 'tekken8';
-      const p = state.vs?.pack || 'full';
+      const p = state.vs?.pack || defaultResultsPackForGame(g);
       syncResPackSelect(g, p);
+      failedResRosterKeys.delete(`${g}/${p}`);
       commitState({ results: { game: g, pack: p } }, true);
       await loadResultsRoster(g, p);
+      renderCustomPacksList();
       toast(`🔄 Synced Results game with VS Splash (${g})`);
+    });
+    $('btn-res-dl-pack')?.addEventListener('click', async () => {
+      if (!isHttp) return toast('Start the local server first');
+      const game = $('res-game-select')?.value || state.results?.game || 'tekken8';
+      const pack = $('res-pack-select')?.value || defaultResultsPackForGame(game);
+      $('btn-res-dl-pack').disabled = true;
+      try {
+        const res = await fetch('/api/assets/download-pack', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ game, pack })
+        });
+        if (!res.ok) throw new Error((await res.json()).error || 'Download error');
+        toast(`⬇ Downloading ${game}/${pack} pack for offline use...`);
+        pollDownloadStatus();
+      } catch (err) {
+        $('btn-res-dl-pack').disabled = false;
+        toast(`⚠️ ${err.message}`);
+      }
+    });
+    $('btn-res-clear-pack')?.addEventListener('click', async () => {
+      const btn = $('btn-res-clear-pack');
+      const game = $('res-game-select')?.value || state.results?.game || 'tekken8';
+      const pack = $('res-pack-select')?.value || defaultResultsPackForGame(game);
+      if (isCustomPackGameId(game)) return toast(tr('Use 🗑 inside My Custom Packs to delete a Custom Pack'));
+      if (btn.dataset.armed !== '1') {
+        btn.dataset.armed = '1';
+        const prevTxt = btn.textContent;
+        btn.textContent = tr('Confirm?');
+        btn.classList.add('is-arming');
+        clearTimeout(btn._armTimer);
+        btn._armTimer = setTimeout(() => {
+          btn.dataset.armed = '0';
+          btn.textContent = prevTxt;
+          btn.classList.remove('is-arming');
+        }, 3200);
+        return;
+      }
+      clearTimeout(btn._armTimer);
+      btn.dataset.armed = '0';
+      btn.textContent = '🗑';
+      btn.classList.remove('is-arming');
+      await fetch('/api/assets/clear-pack', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ game, pack })
+      });
+      await loadResultsRoster(game, pack);
+      if (state.vs?.game === game && state.vs?.pack === pack) await loadActiveRoster(game, pack);
+      toast(`🗑 ${tr('Cleared cache for')} ${game}/${pack}`);
+    });
+    $('btn-res-upload-custom-char')?.addEventListener('click', () => {
+      const g = $('res-game-select')?.value || state.results?.game || 'tekken8';
+      openCharUploadModal({ targetGame: g });
+    });
+    $('btn-res-open-bulk-import')?.addEventListener('click', () => {
+      const g = $('res-game-select')?.value || state.results?.game || 'tekken8';
+      if (isCustomPackGameId(g)) openBulkImportModal({ destMode: 'custom-pack', packId: g });
+      else openBulkImportModal({ destMode: 'official-game', gameId: g });
+    });
+    $('btn-res-new-custom-pack')?.addEventListener('click', () => openCustomPackModal(null));
+    $('res-custom-packs-list')?.addEventListener('click', async (e) => {
+      const useBtn = e.target.closest('[data-cp-use]');
+      if (useBtn) {
+        const pid = useBtn.dataset.cpUse;
+        if ($('res-game-select')) $('res-game-select').value = pid;
+        syncResPackSelect(pid, 'custom');
+        commitState({ results: { game: pid, pack: 'custom' } }, true);
+        await loadResultsRoster(pid, 'custom');
+        renderCustomPacksList();
+        const pk = (gamesCatalog.customPacks || []).find(x => x.id === pid);
+        toast(`✨ Results ${tr('Active Pack')} → ${pk?.name || pid}`);
+        return;
+      }
+      const impBtn = e.target.closest('[data-cp-import]');
+      if (impBtn) {
+        openBulkImportModal({ destMode: 'custom-pack', packId: impBtn.dataset.cpImport });
+        return;
+      }
+      const addBtn = e.target.closest('[data-cp-add]');
+      if (addBtn) {
+        openCharUploadModal({ targetGame: addBtn.dataset.cpAdd });
+        return;
+      }
+      const renBtn = e.target.closest('[data-cp-rename]');
+      if (renBtn) {
+        const pk = (gamesCatalog.customPacks || []).find(x => x.id === renBtn.dataset.cpRename);
+        if (pk) openCustomPackModal(pk);
+        return;
+      }
+      const delBtn = e.target.closest('[data-cp-del]');
+      if (delBtn) {
+        if (delBtn.dataset.armed !== '1') {
+          delBtn.dataset.armed = '1';
+          delBtn.textContent = tr('Confirm?');
+          delBtn.classList.add('is-arming');
+          setTimeout(() => { delBtn.dataset.armed = '0'; delBtn.textContent = '🗑'; delBtn.classList.remove('is-arming'); }, 3200);
+          return;
+        }
+        const pid = delBtn.dataset.cpDel;
+        try {
+          const resp = await fetch('/api/assets/custom-packs/delete', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ id: pid })
+          });
+          const data = await resp.json();
+          if (!resp.ok) throw new Error(data.error || 'Delete failed');
+          if (state.vs?.game === pid) commitState({ vs: { game: 'tekken8', pack: 'full' } }, true);
+          if (state.results?.game === pid) commitState({ results: { game: 'tekken8', pack: 'vs_renders' } }, true);
+          await loadGamesCatalog(Boolean(gamesCatalog.loadedAll));
+          toast(`🗑 ${tr('Custom Pack deleted')}`);
+        } catch (err) {
+          toast(`⚠️ ${err.message}`);
+        }
+      }
+    });
+    $('res-roster-search')?.addEventListener('input', (e) => {
+      resRosterSearch = e.target.value;
+      renderResRosterStrip(true);
+    });
+    $('seg-res-assign-slot')?.addEventListener('click', (e) => {
+      const b = e.target.closest('button[data-slot]');
+      if (!b) return;
+      resQuickAssignSlot = Math.max(0, Math.min(7, Number(b.dataset.slot) || 0));
+      $('seg-res-assign-slot').querySelectorAll('button[data-slot]').forEach(x => x.classList.toggle('active-chip', x === b));
+      renderResRosterStrip(true);
+    });
+    $('res-roster-strip')?.addEventListener('click', async (e) => {
+      const delBtn = e.target.closest('[data-res-char-del]');
+      if (delBtn) {
+        if (delBtn.dataset.armed !== '1') {
+          delBtn.dataset.armed = '1';
+          delBtn.textContent = '✓?';
+          delBtn.classList.add('is-arming');
+          setTimeout(() => { delBtn.dataset.armed = '0'; delBtn.textContent = '✕'; delBtn.classList.remove('is-arming'); }, 2800);
+          return;
+        }
+        const charName = delBtn.dataset.resCharDel;
+        const g = $('res-game-select')?.value || state.results?.game || 'tekken8';
+        const p = isCustomPackGameId(g) ? 'custom' : ($('res-pack-select')?.value || defaultResultsPackForGame(g));
+        try {
+          const resp = await fetch('/api/assets/custom-char/delete', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ game: g, name: charName })
+          });
+          if (!resp.ok) throw new Error((await resp.json()).error || 'Delete failed');
+          await loadGamesCatalog(Boolean(gamesCatalog.loadedAll));
+          await loadResultsRoster(g, p);
+          bumpAssetVersion();
+          toast(`🗑 ${tr('Removed custom render for')} ${charName}`);
+        } catch (err) {
+          toast(`⚠️ ${err.message}`);
+        }
+        return;
+      }
+      const assignBtn = e.target.closest('[data-res-char-assign]');
+      if (assignBtn) {
+        const charName = assignBtn.dataset.resCharAssign;
+        const idx = resQuickAssignSlot;
+        const pls = getResPlacementsClone();
+        if (pls[idx]) {
+          pls[idx].character = charName;
+          commitState({ results: { placements: pls } }, true);
+          renderResRosterStrip(true);
+          toast(`✅ #${idx + 1} (${pls[idx].name || `Player ${idx + 1}`}) → ${charName}`);
+        }
+      }
     });
 
     // 24 Results Designs Sidebar (Search + Filters + Card Selection)
@@ -14007,7 +14420,7 @@
       }
       renderUI();
       pushPreviewConfig();
-      loadGamesCatalog(false);
+      loadGamesCatalog(true);
     }).catch(() => {});
     fetch('/api/players').then(r => r.json()).then(list => { playersDb = list; renderPlayersDb(); }).catch(() => {});
     fetch('/api/presets').then(r => r.json()).then(list => { presetsDb = list; renderPresetsList(); }).catch(() => {});
@@ -14168,6 +14581,14 @@
           if (bc) bc.postMessage({ type: 'teambattle', payload, fromSse: true });
         } catch {}
       });
+      es.addEventListener('custom-overlays', (ev) => {
+        try {
+          const list = JSON.parse(ev.data);
+          window.FGC_CUSTOM_STUDIO?.setOverlays?.(list);
+          try { previewFrame?.contentWindow?.postMessage({ type: 'custom-overlays-update', overlays: list }, '*'); } catch {}
+          if (bc) bc.postMessage({ type: 'custom-overlays', payload: list, fromSse: true });
+        } catch {}
+      });
       es.onerror = () => {
         if (activeEs === es) activeEs = null;
         try { es.close(); } catch {}
@@ -14230,7 +14651,7 @@
     const applyBtn = $('btn-upd-apply');
     const ghLnk = $('lnk-upd-github');
 
-    const curV = info?.currentVersion ? `v${info.currentVersion}` : 'v2.9.1';
+    const curV = info?.currentVersion ? `v${info.currentVersion}` : 'v3.0.0';
     const latV = info?.latestVersion ? `v${info.latestVersion}` : (isEs() ? 'Sin conexión' : 'Offline');
     if (curEl) curEl.textContent = curV;
     if (latEl) latEl.textContent = latV;
@@ -14307,7 +14728,7 @@
 
   async function checkForUpdates(force = false) {
     if (!isHttp) {
-      renderUpdateUI({ status: 'offline', currentVersion: '2.9.1' });
+      renderUpdateUI({ status: 'offline', currentVersion: '3.0.0' });
       return;
     }
     try {
@@ -14321,7 +14742,7 @@
         else toast(isEs() ? `✅ Estás al día (v${info.currentVersion})` : `✅ Up to date (v${info.currentVersion})`);
       }
     } catch {
-      renderUpdateUI({ status: 'offline', currentVersion: lastUpdateInfo?.currentVersion || '2.9.1' });
+      renderUpdateUI({ status: 'offline', currentVersion: lastUpdateInfo?.currentVersion || '3.0.0' });
     }
   }
 
@@ -14987,6 +15408,32 @@
     setActiveWorkspace,
     getCurrentCats: () => ({ sb: currentCat, vs: vsDesignCat, bk: bkDesignCat, res: resDesignCat })
   };
+
+  // Initialize FGC Overlay Studio v3.0 (Dedicated Top-Level Workspace — Scorebars Only)
+  const openCustomOverlayStudioTab = () => {
+    setActiveWorkspace('overlay-studio');
+  };
+  $('btn-sb-edit-active-custom')?.addEventListener('click', () => {
+    if (/^custom_ov_/i.test(String(state.theme || ''))) {
+      window.FGC_CUSTOM_STUDIO?.openOverlay?.(state.theme);
+    }
+    setActiveWorkspace('overlay-studio');
+  });
+  window.FGC_CUSTOM_STUDIO?.init({
+    getState: () => state,
+    toast,
+    activateCustomOverlay: (ovId) => {
+      commitState({ theme: ovId }, true);
+      if (currentCat === 'custom-overlays') renderThemeGallery();
+    },
+    openStudioTab: openCustomOverlayStudioTab,
+    onOverlaysChanged: (list) => {
+      const btn = $('btn-sb-custom-ov-tab');
+      if (btn) btn.textContent = list.length ? `🎨 Custom (${list.length})` : '🎨 Custom';
+      try { previewFrame?.contentWindow?.postMessage({ type: 'custom-overlays-update', overlays: list }, '*'); } catch {}
+      if (currentCat === 'custom-overlays') renderThemeGallery();
+    }
+  });
 
   /* Sync dynamic sticky header offset (--hdr-h) so pinned previews & sidebars never clip */
   const hdrEl = document.querySelector('header');
