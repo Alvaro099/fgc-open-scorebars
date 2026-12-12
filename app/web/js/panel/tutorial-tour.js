@@ -76,8 +76,8 @@
           icon: '🎨',
           title: { en: '92 Scorebar Designs (1v1 & 2v2)', es: '92 Diseños de Scorebar (1v1 y 2v2)' },
           body: {
-            en: 'Browse 92 HUD-calibrated designs across 7 fighting games (including 7 Fatal Fury: CotW designs) + Universal styles. Filter by Game, 1v1, 2v2 / Doubles, Blades, Characters, Minimal, or ★ My Presets, and click 💾 Save anytime to preserve your customized look.',
-            es: 'Explora 92 diseños calibrados para 7 juegos de lucha (incluyendo 7 diseños de Fatal Fury: CotW) + estilos Universales. Filtra por Juego, 1v1, 2v2 / Dobles, Hojas, Personajes, Minimal o ★ Mis Presets, y pulsa 💾 Guardar cuando personalices un diseño.'
+            en: 'Browse 92 HUD-calibrated designs across 7 fighting games + 🎨 Custom overlays from Overlay Studio. Filter by Game, 🎨 Custom, ★ My Presets, 1v1, 2v2 / Doubles, Blades, Characters, or Minimal, and click 💾 Save anytime to preserve your customized look.',
+            es: 'Explora 92 diseños calibrados para 7 juegos de lucha + tus marcadores 🎨 Custom de Overlay Studio. Filtra por Juego, 🎨 Custom, ★ Mis Presets, 1v1, 2v2 / Dobles, Hojas, Personajes o Minimal, y pulsa 💾 Guardar cuando personalices un diseño.'
           },
           tip: {
             en: 'Selecting an official design loads its factory defaults — save custom tweaks to ★ My Presets first!',
@@ -693,6 +693,95 @@
           body: {
             en: 'Automatically tracks recorded sets, displays the live Head-to-Head score for your current P1 vs P2 matchup (and feeds it into VS Splash), and lets you export your event match log as JSON or CSV.',
             es: 'Registra todos los sets guardados, calcula en vivo el historial Cara a Cara (H2H) del cruce J1 vs J2 actual (y lo muestra en VS Splash) y permite exportar el registro en JSON o CSV.'
+          }
+        }
+      ]
+    },
+    'overlay-studio': {
+      icon: '🎨',
+      name: { en: 'Overlay Studio Interactive Tour', es: 'Tour Interactivo · Overlay Studio' },
+      steps: [
+        {
+          before: () => { clickSel('[data-co-act="open-hub"]'); },
+          target: () => document.querySelector('.co-hub-header') || document.querySelector('.co-studio-topbar'),
+          guide: 'overlay-studio:os-hub-referencias',
+          icon: '🏠',
+          title: { en: 'Studio Hub & Scope Switcher', es: 'Inicio Studio y Selector de Módulos' },
+          body: {
+            en: 'Welcome to Overlay Studio! From this Hub you create new Custom Scorebars, switch modules (Results / Top 8 coming soon), download 1080p Base References for all 7 games, and open/manage all your saved overlays.',
+            es: '¡Bienvenido a Overlay Studio! Desde aquí creas nuevos Marcadores Custom, cambias de módulo (Resultados / Top 8 próximamente), descargas Referencias Base 1080p de los 7 juegos y gestionas tus diseños guardados.'
+          },
+          tip: {
+            en: 'Start by uploading ONLY your P1 Wing PNG — Overlay Studio clones and mirrors it to P2 automatically!',
+            es: 'Recomendación práctica: empieza subiendo SOLO tu Ala P1 en PNG — la app la clona volteada a P2 sola.'
+          }
+        },
+        {
+          before: () => { clickSel('[data-co-act="open-hub"]'); },
+          target: () => document.querySelector('[data-co-ref-toggle="hub-refs"]') || document.querySelector('.co-hub-create-panel'),
+          guide: 'overlay-studio:os-hub-referencias',
+          icon: '🖼️',
+          title: { en: '1080p Base References & HUD Guides (7 Games)', es: 'Referencias Base 1080p y Guías HUD (7 Juegos)' },
+          body: {
+            en: 'Click here before opening Photoshop or Canva to download the exact 1920×1080 gameplay screenshot (Preview) OR transparent HUD Safe-Zone Guide (with round-orb circles) for any of the 7 supported games.',
+            es: 'Pulsa aquí antes de abrir Photoshop o Canva para descargar la captura real 1920×1080 del juego (Preview) o la Guía HUD transparente (con círculos de orbes de ronda) de los 7 juegos.'
+          }
+        },
+        {
+          before: () => {
+            if (document.querySelector('[data-co-act="resume-draft"]')) clickSel('[data-co-act="resume-draft"]');
+            else if (document.querySelector('[data-co-hub-edit]')) clickSel('[data-co-hub-edit]');
+            setTimeout(() => clickSel('.co-step-tab[data-co-step="1"]'), 60);
+          },
+          target: () => document.querySelector('.co-easy-sidebar') || document.querySelector('.co-hub-create-panel'),
+          guide: 'overlay-studio:os-paso1-alas',
+          icon: '🖼️',
+          title: { en: 'Step 1 · Artwork (Wings, Extra Pieces & Lower Plates)', es: 'Paso 1 · Imagen (Alas, Piezas por Capas y Placas Inferiores)' },
+          body: {
+            en: 'Upload your P1 Wing PNG (auto-mirrors to P2 with independent 3D Color / Alpha Fill / Hue), add extra colorable parts (+ Side / Center Piece), or upload custom bottom Event Bar & Commentators plates.',
+            es: 'Sube tu Ala P1 en PNG (se espeja a P2 con Color 3D / Tinte Alfa / Tono propios), añade capas sueltas recoloreables (+ Pieza Lateral/Centro) o sube placas inferiores de Barra de Evento y Comentaristas.'
+          }
+        },
+        {
+          before: () => { clickSel('.co-step-tab[data-co-step="2"]'); },
+          target: () => document.querySelector('.co-easy-sidebar') || document.querySelector('.co-hub-wrap'),
+          guide: 'overlay-studio:os-paso2-elementos',
+          icon: '🧩',
+          title: { en: 'Step 2 · Live Elements & Auto-Fit Scanner', es: 'Paso 2 · Elementos en Vivo y Auto-Encaje' },
+          body: {
+            en: 'Click ✨ Auto-Fit Texts Inside My Art to automatically align Flags, Names, Scores & Round inside your PNGs, toggle only the data your overlay needs, and drag boxes with live P1 ⇄ P2 mirror.',
+            es: 'Pulsa ✨ Auto-Encajar Textos en mi Arte para colocar Banderas, Nombres, Puntos y Ronda dentro de tus PNG en 1 clic, activa solo los datos que uses y arrastra en espejo P1 ⇄ P2.'
+          }
+        },
+        {
+          before: () => { clickSel('.co-step-tab[data-co-step="3"]'); },
+          target: () => document.querySelector('.co-easy-sidebar') || document.querySelector('.co-hub-wrap'),
+          guide: 'overlay-studio:os-paso3-estilo',
+          icon: '🎨',
+          title: { en: 'Step 3 · Fonts, Flag Clipping & Hole Puncher', es: 'Paso 3 · Fuentes, Recorte de Bandera y Perforar Huecos' },
+          body: {
+            en: 'Click any layer to tune Fonts & Colors, clip Flags pixel-perfect to your Wing silhouette (🎭 Clip to Wing Art), punch 100% transparent Round-Orb holes (🕳️ Hole Puncher), and pick your OBS Entry Animation.',
+            es: 'Haz clic en cualquier capa para editar Fuentes y Colores, recortar Banderas a la silueta de tu Ala (🎭 Recortar al Ala), perforar huecos transparentes para orbes de ronda (🕳️ Perforar Huecos) y elegir la entrada OBS.'
+          }
+        },
+        {
+          target: () => document.querySelector('.co-stage-bar') || document.querySelector('.co-studio-topbar'),
+          guide: 'overlay-studio:os-lienzo-pruebas',
+          icon: '🖥️',
+          title: { en: 'Canvas Toolbar: Contrast Backdrops, Guides & Live Tests', es: 'Barra del Lienzo: Contraste Blanco/Negro, Guías y Pruebas' },
+          body: {
+            en: 'Switch Backdrop between all 7 games, Transparent Grid, ⬛ Solid Black or ⬜ Solid White to inspect contrast without changing your Target Game. Test 🔍 Top HUD Crop, 📐 HUD Guides, ✏️ Long Name, 🔥 Test MP, 🏷️ Test Event & 🎙️ Test Casters!',
+            es: 'Cambia el Fondo entre los 7 juegos, Transparente, ⬛ Pantalla Negra o ⬜ Pantalla Blanca para revisar contrastes sin cambiar el juego guardado. Prueba 🔍 Zoom Barra HUD, 📐 Guías HUD, ✏️ Nombre Largo, 🔥 Probar MP, 🏷️ Ver Evento y 🎙️ Ver Casters.'
+          }
+        },
+        {
+          target: () => document.querySelector('.co-studio-topbar') || document.querySelector('.co-hub-wrap'),
+          guide: 'overlay-studio:os-usar-compartir',
+          icon: '🚀',
+          title: { en: 'Pro Mode, Live Marcadores Parity, Save to Custom & .zip', es: 'Modo Pro, Control en Marcadores, Guardar en Custom y .zip' },
+          body: {
+            en: 'Switch to 🛠️ Pro Mode anytime for WebM video, Z-Index & CSS. Once saved, your Custom Scorebar acts 1:1 like a native preset in Marcadores (whole-group dragging, independent per-piece colors & 💾 Save to Custom to bake live changes permanently) — or 📤 Export .zip to share!',
+            es: 'Cambia a 🛠️ Modo Pro cuando necesites vídeo WebM, Z-Index o CSS. Una vez guardado, tu marcador Custom funciona 1:1 como un preset nativo en Marcadores (arrastre por bloques, colores pieza a pieza y 💾 Guardar en Custom para fijar tus retoques) o 📤 Exportar .zip para compartirlo.'
           }
         }
       ]

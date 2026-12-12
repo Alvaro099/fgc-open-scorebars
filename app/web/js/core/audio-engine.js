@@ -182,7 +182,10 @@
     if (!ctx) return 'unsupported';
     try {
       if (ctx.state === 'suspended') {
-        await ctx.resume();
+        await Promise.race([
+          ctx.resume().catch(() => {}),
+          new Promise(r => setTimeout(r, 120))
+        ]);
       }
       // Play 1-sample silent buffer to guarantee iOS/Chromium audio gate opens
       const silent = ctx.createBuffer(1, 1, ctx.sampleRate);
@@ -196,19 +199,29 @@
   }
 
   function attachAutoUnlock() {
-    const tryUnlock = () => {
-      unlock().then(st => {
-        if (st === 'running') {
-          global.removeEventListener('pointerdown', tryUnlock, true);
-          global.removeEventListener('keydown', tryUnlock, true);
-        }
-      }).catch(() => {});
-    };
-    global.addEventListener('pointerdown', tryUnlock, { capture: true, passive: true });
-    global.addEventListener('keydown', tryUnlock, { capture: true, passive: true });
-    // OBS CEF allows autoplay immediately when "Control audio via OBS" is enabled
-    if (global.obsstudio || role !== 'panel') {
-      setTimeout(() => { unlock().catch(() => {}); }, 80);
+    // Preview iframes & export views are permanently muted — never allocate an AudioContext there!
+    if (isPreviewEnv) return;
+    // Control Panel unlocks lazily on first user gesture (e.g. clicking a soundboard / preview button)
+    if (role === 'panel') {
+      const tryUnlock = () => {
+        if (!audioCtx && (!currentAudioConfig || currentAudioConfig.enabled === false)) return;
+        unlock().then(st => {
+          if (st === 'running') {
+            global.removeEventListener('pointerdown', tryUnlock, true);
+            global.removeEventListener('keydown', tryUnlock, true);
+          }
+        }).catch(() => {});
+      };
+      global.addEventListener('pointerdown', tryUnlock, { capture: true, passive: true });
+      global.addEventListener('keydown', tryUnlock, { capture: true, passive: true });
+      return;
+    }
+    // Dedicated Audio Hub (/audio.html) arms smoothly once idle; live OBS overlays create
+    // AudioContext strictly on-demand on the first real SFX event (eliminates OBS boot spike!).
+    if (role === 'hub') {
+      const arm = () => { unlock().catch(() => {}); };
+      if (typeof global.requestIdleCallback === 'function') global.requestIdleCallback(arm, { timeout: 1500 });
+      else setTimeout(arm, 1000);
     }
   }
 
@@ -528,6 +541,9 @@
     const evVol = Math.max(0, Math.min(150, Number(resolved.volume ?? 90))) / 100;
     const finalGain = masterVol * evVol;
 
+    if (!audioCtx || audioCtx.state === 'suspended') {
+      await unlock();
+    }
     const ok = await playSoundRef(resolved.sound, finalGain);
     lastPlayedInfo = {
       id: ev.id,

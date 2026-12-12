@@ -429,10 +429,10 @@
           id: 'sb-designs',
           icon: '🎨',
           shortTitle: { en: 'Scorebar Designs', es: 'Scorebar Designs' },
-          title: { en: 'Scorebar Designs Library (87 Designs · 7 Game Profiles)', es: 'Biblioteca de Scorebar Designs (87 diseños · 7 juegos)' },
+          title: { en: 'Scorebar Designs Library (92 Designs · 7 Game Profiles + 🎨 Custom)', es: 'Biblioteca de Scorebar Designs (92 diseños · 7 juegos + 🎨 Custom)' },
           what: {
-            en: 'A scrollable right-side library of 87 built-in HUD-calibrated broadcast scorebars spanning Tekken 8, Street Fighter 6, 2XKO, Fatal Fury: CotW, Super Smash Bros. Ultimate, Avatar Legends, Mortal Kombat 1, and Universal FGC styles.',
-            es: 'Biblioteca lateral derecha con 87 marcadores calibrados para HUD real de Tekken 8, Street Fighter 6, 2XKO, Fatal Fury: CotW, Super Smash Bros. Ultimate, Avatar Legends, Mortal Kombat 1 y estilos FGC universales.'
+            en: 'A scrollable right-side library of 92 built-in HUD-calibrated broadcast scorebars spanning Tekken 8, Street Fighter 6, 2XKO, Fatal Fury: CotW, Super Smash Bros. Ultimate, Avatar Legends, Mortal Kombat 1, and Universal FGC styles — plus your own Custom Scorebars from Overlay Studio.',
+            es: 'Biblioteca lateral derecha con 92 marcadores calibrados para HUD real de Tekken 8, Street Fighter 6, 2XKO, Fatal Fury: CotW, Super Smash Bros. Ultimate, Avatar Legends, Mortal Kombat 1 y estilos FGC universales — además de tus propios marcadores Custom creados en Overlay Studio.'
           },
           purpose: {
             en: 'Lets you match the exact in-game lifebar geometry and visual energy of the game on stream in one click, without manually aligning boxes over health bars.',
@@ -441,14 +441,14 @@
           steps: {
             en: [
               'Use the Game dropdown (Tekken 8, SF6, 2XKO, CotW, Smash, Avatar, MK1, Universal) or type keywords in the Search box.',
-              'Filter by category chips: All, ★ My Presets, 👤 1v1, 👥 2v2 / Doubles, ⚡ Blades, Characters, or Minimal.',
-              'Click any design card to apply its HUD geometry, typography, and colors immediately to both Preview and OBS.',
+              'Filter by category chips: All, 🎨 Custom, ★ My Presets, 👤 1v1, 👥 2v2 / Doubles, ⚡ Blades, Characters, or Minimal.',
+              'Click any built-in or Custom design card to apply its saved factory layout, typography, and colors immediately to both Preview and OBS (re-clicking an active card cleanly restores its saved baseline).',
               'Collapse the sidebar with "✕" on small screens or OBS Docks — it automatically moves into a "🎨 Designs" tab.'
             ],
             es: [
               'Usa el selector de Juego (Tekken 8, SF6, 2XKO, CotW, Smash, Avatar, MK1, Universal) o escribe palabras clave en el buscador.',
-              'Filtra por categoría: Todos, ★ Mis Presets, 👤 1v1, 👥 2v2 / Dobles, ⚡ Hojas, Personajes o Minimal.',
-              'Haz clic en cualquier tarjeta para aplicar su geometría, tipografía y paleta de inmediato tanto a la Preview como a OBS.',
+              'Filtra por categoría: Todos, 🎨 Custom, ★ Mis Presets, 👤 1v1, 👥 2v2 / Dobles, ⚡ Hojas, Personajes o Minimal.',
+              'Haz clic en cualquier tarjeta (nativa o Custom) para aplicar al instante su diseño, tipografía y colores base en Preview y OBS (volver a pulsar la tarjeta activa restaura sus valores guardados).',
               'En pantallas pequeñas o OBS Dock puedes cerrar la barra lateral con "✕": pasará automáticamente a una pestaña "🎨 Diseños".'
             ]
           },
@@ -487,7 +487,7 @@
           controls: [
             { name: 'Background selector (Tekken 8 / SF6 / ...)', desc: { en: 'Panel-only gameplay mockup behind the transparent scorebar to verify lifebar clearance (never appears in OBS!).', es: 'Fondo de prueba solo en el panel para comprobar si tapas barras de vida (¡nunca sale en OBS!).' } },
             { name: '🎯 Edit', desc: { en: 'Enables click-to-inspect: clicking P1, P2, Round, Flags, Event Bar, or Casters opens its matching Style Studio or tab panel.', es: 'Activa clic-para-inspeccionar: pulsar J1, J2, Ronda, Banderas, Barra Evento o Comentaristas salta directo a su panel.' } },
-            { name: '✋ Drag', desc: { en: 'Lets you drag elements directly on the 16:9 stage and resize widths with side handles.', es: 'Permite mover elementos arrastrando sobre el lienzo 16:9 y ajustar anchos desde los tiradores.' } },
+            { name: '✋ Drag', desc: { en: 'Lets you drag whole groups (P1 Wing, P2 Wing, Center, Event Bar, Casters) directly on the 16:9 stage — works identically on both built-in presets and Custom Scorebars! Double-click any group to reset to (0, 0).', es: 'Permite arrastrar bloques completos (Ala J1, Ala J2, Centro, Barra Evento, Comentaristas) sobre el lienzo 16:9 — funciona igual tanto en presets nativos como en marcadores Custom. Doble clic en un grupo lo devuelve a (0, 0).' } },
             { name: '⇄ Mirror', desc: { en: 'Mirrors P1 and P2 horizontal drags/widths symmetrically so both sides stay perfectly balanced.', es: 'Refleja simétricamente los movimientos y anchos entre J1 y J2 para mantener equilibrio perfecto.' } },
             { name: '↺ (Reset Positions)', desc: { en: 'Resets custom dragged offsets and widths back to the active design factory layout.', es: 'Devuelve las posiciones arrastradas y anchos personalizados al diseño original.' } },
             { name: '📐 Guides & 🔍 HUD', desc: { en: 'Guides draws broadcast safe-area alignment rulers; HUD zooms/crops the monitor tightly onto the top scorebar.', es: 'Guías muestra reglas de alineación y áreas seguras; HUD hace zoom al área del marcador para ajustes finos.' } },
@@ -513,8 +513,8 @@
             es: 'El motor de materiales y paleta de Scorebars: controla el tipo de superficie, ángulo de degradado, desenfoque cristal, opacidad y colores independientes de Placa, J1, J2, Centro, Texto y Sponsors.'
           },
           purpose: {
-            en: 'Re-skins any of the 87 designs to match your tournament branding (e.g., royal blue & gold, cyber magenta, clean light frosted glass) without editing CSS.',
-            es: 'Re-estiliza cualquiera de los 87 diseños con la identidad visual de tu torneo (azul/oro, neón, cristal esmerilado) sin tocar una sola línea de CSS.'
+            en: 'Re-skins any of the 92 built-in designs — or your own Custom Scorebars — to match your tournament branding (royal blue & gold, cyber magenta, clean light frosted glass, etc.) without editing CSS.',
+            es: 'Re-estiliza cualquiera de los 92 diseños nativos — o tus propios marcadores Custom — con la identidad visual de tu torneo (azul/oro, neón, cristal esmerilado...) sin tocar una sola línea de CSS.'
           },
           steps: {
             en: [
@@ -537,11 +537,13 @@
           tips: {
             en: [
               'Use "⇄ Flip" on Plate Surface or "⇄ Swap P1/P2 Colors" to quickly invert palettes.',
-              'Unchecking "Enable Custom Colors & Surface" restores the design original palette cleanly without deleting your saved color picks.'
+              'Unchecking "Enable Custom Colors & Surface" restores the design original palette cleanly without deleting your saved color picks.',
+              'Using a Custom Scorebar? The "🎨 Live Custom Piece Colors" bar lets you tint individual pieces independently (even on top of a Gradient/Solid palette!), clear single pieces with ✕, or click "💾 Save to Custom" to bake your live look permanently!'
             ],
             es: [
               'Usa "⇄ Invertir" en la superficie o "⇄ Intercambiar colores J1/J2" para probar combinaciones al instante.',
-              'Desmarcar "Activar Colores Personalizados" vuelve al tema original sin borrar los colores que habías elegido.'
+              'Desmarcar "Activar Colores Personalizados" vuelve al tema original sin borrar los colores que habías elegido.',
+              '¿Usas un marcador Custom? En la barra "🎨 Colores en Vivo de las Piezas" puedes teñir cada pieza suelta sin afectar a las demás (¡incluso sobre un degradado de Style Studio!), limpiar una pieza con ✕ o pulsar "💾 Guardar en Custom" para fijar el cambio para siempre.'
             ]
           }
         },
@@ -1495,6 +1497,410 @@
               'Para ensayar sin internet: elige "⚡ Demo (Offline)", selecciona cualquiera de los 13 juegos y pulsa "🔌 Conectar e Importar".',
               'Al cambiar a un torneo real (o terminar el evento): pulsa "🧹 Limpiar Torneo" (en Torneos o en la barra global superior).',
               'Elige "🧹 Limpiar Torneo por Completo (Recomendado)" para vaciar de forma atómica datos, pools, brackets, combate activo y logos automáticos en TODOS los overlays conservando el 100% de tus diseños, presets, SFX y tokens.'
+            ]
+          }
+        }
+      ]
+    },
+
+    /* =====================================================================
+       07. OVERLAY STUDIO — CUSTOM SCOREBARS, WINGS, RECOLOR & LOWER-THIRDS
+       ===================================================================== */
+    {
+      id: 'overlay-studio',
+      icon: '🎨',
+      shortTitle: { en: 'Overlay Studio', es: 'Overlay Studio' },
+      badge: { en: 'CUSTOM SCOREBARS · ZERO CODE', es: 'MARCADORES CUSTOM · SIN CÓDIGO' },
+      title: { en: 'Overlay Studio — Create Custom Scorebars from Your Own PNGs', es: 'Overlay Studio — Crea tus Propios Marcadores desde PNG' },
+      summary: {
+        en: 'Practical visual guide to every Overlay Studio screen & submenu: what "Wings" and "Center Plate" mean, the fastest way to start (upload ONLY P1 Wing and auto-mirror to P2!), multi-layer live recoloring, round-orb hole punching, custom Event Bar / Commentators plates, contrast backdrops, and .fgcpack.zip sharing.',
+        es: 'Guía visual y directa al grano de cada pantalla y submenú de Overlay Studio: qué son las "Alas" y la "Placa Central", la forma más rápida de empezar (subir SOLO el Ala P1 y clonarla en espejo a P2), piezas recoloreables por capas, perforar huecos de orbes de ronda, placas de Evento/Comentaristas, pantallas de contraste Blanco/Negro y compartir en .fgcpack.zip.'
+      },
+      topics: [
+        {
+          id: 'os-concepto-alas',
+          icon: '🦅',
+          shortTitle: { en: 'Wings Concept & Paths', es: 'Qué son las Alas y Opciones' },
+          title: { en: 'What Are "Wings", "Center Plate" & the 3 Ways to Build Your Overlay', es: '¿Qué llamamos "Alas", "Placa Central" y las 3 Formas de Crear tu Marcador?' },
+          badge: { en: 'START HERE · 30 SECONDS', es: 'EMPIEZA AQUÍ · 30 SEGUNDOS' },
+          diagram: 'overlayStudioAnatomyDiagram',
+          what: {
+            en: 'We call the left player bar "P1 Wing" and the right player bar "P2 Wing" because they extend outward like wings from the middle "Center Plate" (where Round & Format sit above the game timer).',
+            es: 'Llamamos "Ala P1" a la barra/placa del Jugador 1 (izquierda) y "Ala P2" a la del Jugador 2 (derecha) porque salen desde el centro hacia los lados como las alas de un avión. En medio va la "Placa Central" (Ronda y Formato, encima del reloj del juego).'
+          },
+          purpose: {
+            en: 'Shows you the exact pieces of a fighting-game scorebar and lets you choose the easiest workflow for your artwork without getting overwhelmed.',
+            es: 'Entender en 30 segundos qué piezas forman un marcador y elegir la forma más rápida y cómoda según cómo tengas dibujado tu diseño.'
+          },
+          controls: [
+            { name: { en: '◀️ P1 Wing (Left Bar)', es: '◀️ Ala P1 (Barra Izquierda)' }, desc: { en: 'The left graphic plate holding P1 Flag, Sponsor + Name, and Score. Export it EMPTY (transparent PNG, zero text or flags painted on it).', es: 'La placa izquierda donde irán la bandera, sponsor, nombre y puntuación de J1. Expórtala VACÍA (PNG transparente, sin textos ni números pintados encima).' } },
+            { name: { en: '▶️ P2 Wing (Right Bar — Auto-Cloned!)', es: '▶️ Ala P2 (Derecha — ¡Se clona sola!)' }, desc: { en: 'You do NOT need to draw P2 separately if both sides are symmetric: upload ONLY P1 Wing and the studio mirrors it to P2 automatically (and lets you shift P2 color independently!).', es: 'Si los dos lados son simétricos NO hace falta dibujar P2: sube SOLO el Ala P1 y la app la clona volteada en espejo hacia P2 (¡y además te deja cambiarle el color a P2 sin Photoshop!).' } },
+            { name: { en: '🏆 Center Plate (Optional)', es: '🏆 Placa Central (Opcional)' }, desc: { en: 'Small top-center bar/badge for "WINNERS FINALS · FT3" above the timer. Skip it if your design puts the round text clean without a plate.', es: 'Placa o pastilla central superior para "WINNERS FINALS · FT3" encima del reloj. Si tu diseño lleva el texto limpio sin fondo, déjala vacía.' } },
+            { name: { en: '🏷️ Event Bar & 🎙️ Commentators (Optional)', es: '🏷️ Barra de Evento y 🎙️ Comentaristas' }, desc: { en: 'Optional bottom broadcast plates. If you upload them, they automatically replace the built-in Event Bar / Commentators in OBS.', es: 'Placas inferiores opcionales. Si las subes, sustituyen automáticamente la Barra de Evento y Comentaristas estándar en OBS.' } }
+          ],
+          tips: {
+            en: [
+              'Recommended for 90% of designs: choose "🧩 Modular Pieces (Wings + Center)" and upload ONLY your P1 Wing PNG first. You can clone/mirror to P2 in 1 click, recolor P2, and keep independent Left (←) / Right (→) OBS entry animations.',
+              'Want asymmetric art (different graphic on P1 vs P2)? Simply uncheck "🪞 Mirror P1" and upload a separate P2 Wing PNG.',
+              'Want multiple recolorable parts (like Kazuya gloves + name shadow + FT plate)? Export each part as its own PNG and add them with "+ Side Piece (P1+P2)" or "+ Center Piece".',
+              'Already flattened everything into one 1920×1080 transparent PNG? Use "🖼️ 1 Full Image (1920×1080)" — just remember it animates as a single block instead of split wings.'
+            ],
+            es: [
+              'Recomendación práctica para empezar: elige "🧩 Por Piezas (Alas + Centro)" y sube ÚNICAMENTE tu Ala P1. La app la voltea a P2 al instante, te deja cambiarle el color y mantiene animaciones separadas (izquierda ←, derecha →, centro ↓) en OBS.',
+              '¿Tu P1 y P2 son dibujos distintos (asimétricos)? Desmarca "🪞 Espejar P1" y sube el PNG de P2 por separado.',
+              '¿Quieres poder cambiar el color de cada parte por separado (ej. Guante, Sombra del Nombre, Barra FT)? Exporta cada capa en PNG suelto y añádelas con "+ Pieza Lateral (P1+P2)" o "+ Pieza Central".',
+              '¿Ya tienes todo unido en un solo PNG 1920×1080 transparente? Usa "🖼️ 1 Imagen Completa (1920×1080)" (ten en cuenta que entrará animado como 1 bloque único).'
+            ]
+          }
+        },
+        {
+          id: 'os-hub-referencias',
+          icon: '🏠',
+          shortTitle: { en: 'Hub & 1080p Base Refs', es: 'Inicio y Referencias 1080p' },
+          title: { en: 'Studio Hub & 1080p Base References Downloader (Before Photoshop/Canva)', es: 'Inicio Studio y Referencias Base 1080p (Antes de abrir Photoshop / Canva)' },
+          badge: { en: 'STEP 0 · DESIGN PREP', es: 'PASO 0 · ANTES DE DISEÑAR' },
+          diagram: 'overlayStudioWorkflowDiagram',
+          media: [
+            {
+              src: '/assets/tutorials/os-hub-overview.jpg',
+              kind: 'img',
+              badge: { en: 'STUDIO HUB', es: 'INICIO STUDIO' },
+              caption: { en: 'Studio Hub: switch modules (Scorebars / upcoming Results), create new overlays, grab 1080p game references, or manage saved custom scorebars.', es: 'Inicio Studio: cambia de módulo (Marcadores / futuros Resultados), crea diseños nuevos, descarga referencias 1080p o gestiona tus marcadores guardados.' }
+            },
+            {
+              src: '/assets/tutorials/os-refs-download.webp',
+              kind: 'gif',
+              badge: { en: 'GIF · 7 GAMES', es: 'GIF · 7 JUEGOS' },
+              caption: { en: '1-click Base References (1080p) picker: download the real gameplay screenshot (Preview) OR transparent HUD Safe-Zone Guide for any of the 7 games.', es: 'Selector Referencias Base (1080p): descarga en 1 clic la captura real del juego (Preview) o la Guía HUD transparente de los 7 juegos.' }
+            }
+          ],
+          what: {
+            en: 'The landing screen of Overlay Studio where you start new custom scorebars, open/duplicate/export/delete existing ones, and download pixel-accurate 1920×1080 game reference files.',
+            es: 'La pantalla principal de Overlay Studio donde creas marcadores nuevos, gestionas los que ya tienes guardados y descargas las imágenes de referencia exactas en 1920×1080 para diseñar sin fallar ni un píxel.'
+          },
+          steps: {
+            en: [
+              'Before drawing in Photoshop, Canva, Figma, Photopea or GIMP, click "🖼️ Base References (1080p) ▾".',
+              'Click "🖼️ Preview" next to your game (Tekken 8, SF6, 2XKO, Fatal Fury, Smash, Avatar, MK1) to download a pixel-exact 1920×1080 gameplay screenshot — place it as your bottom layer in Photoshop so you see health bars, portraits and round orbs in real scale.',
+              'Optionally click "📐 Guide" to also download the transparent 1920×1080 HUD Safe-Zone PNG (RED = game HUD do not cover, GREEN = safe wing zone, CYAN CIRCLES = exact round orbs).',
+              'IMPORTANT: hide or delete the Preview/Guide layer before exporting your transparent PNG!',
+              'Back in Studio Hub, type a Scorebar Name, pick your Target Game, and click "🧩 Modular Pieces (Wings + Center)" (or drag your PNG straight onto the card!).'
+            ],
+            es: [
+              'Antes de ponerte a diseñar en Photoshop, Canva, Figma, Photopea o GIMP, pulsa "🖼️ Referencias Base (1080p) ▾".',
+              'Pulsa "🖼️ Preview" en tu juego (Tekken 8, SF6, 2XKO, Fatal Fury, Smash, Avatar o MK1) para descargar la captura real 1920×1080 del juego: ponla como capa base abajo del todo en tu editor para cuadrar barras de vida, retratos y orbes al píxel.',
+              'Si además quieres las cajas de zona segura, pulsa "📐 Guía HUD": ROJO = HUD del juego (no tapar), VERDE = zona segura de Alas/Centro, CÍRCULOS CIAN = posición exacta de los orbes de ronda.',
+              'IMPORTANTE: oculta esa capa de Preview/Guía antes de exportar tu PNG transparente.',
+              'De vuelta en Inicio Studio, escribe un nombre, elige el juego y pulsa "🧩 Por Piezas (Alas + Centro)" (¡o arrastra tu PNG directamente encima de la tarjeta!).'
+            ]
+          },
+          controls: [
+            { name: { en: '🎛️ Scorebars / 🏆 Results (Soon)', es: '🎛️ Marcadores / 🏆 Resultados (Pronto)' }, desc: { en: 'Top scope switcher preparing Overlay Studio for future Custom Results / Top 8 templates alongside Scorebars.', es: 'Selector superior preparado para cuando se añadan también plantillas custom de Resultados / Top 8 junto a Marcadores.' } },
+            { name: { en: '✏️ Resume "<Overlay>" → / 🏠 Studio Hub', es: '✏️ Continuar "<Overlay>" → / 🏠 Inicio Studio' }, desc: { en: 'Jump straight back into your last edited overlay from Hub, or return to Hub anytime from the Editor topbar.', es: 'Vuelve en 1 clic a tu último diseño abierto, o regresa al Inicio Studio desde la barra superior del editor.' } },
+            { name: { en: '📂 My Custom Scorebars', es: '📂 Mis Marcadores Custom' }, desc: { en: 'Live miniature gallery showing BOTH wings at real scale with 1-click Edit, Use/Live, Export .zip, Duplicate & 2-click Delete.', es: 'Galería con miniaturas reales (ambas alas + centro) y botones rápidos de Editar, Usar/Activo, Exportar .zip, Duplicar y Eliminar en 2 clics.' } }
+          ]
+        },
+        {
+          id: 'os-paso1-alas',
+          icon: '🖼️',
+          shortTitle: { en: 'Step 1 · Upload Wings', es: 'Paso 1 · Subir Alas' },
+          title: { en: 'Step 1 (Artwork): What to Upload, How to Upload & Auto-Mirror P1 → P2', es: 'Paso 1 (Imagen): Qué Subir, Cómo Subirlo y Clonar Ala P1 → P2 en Espejo' },
+          badge: { en: 'STEP 1 · CORE ARTWORK', es: 'PASO 1 · ARTE BASE' },
+          media: [
+            {
+              src: '/assets/tutorials/os-step1-wings.jpg',
+              kind: 'img',
+              badge: { en: 'STEP 1 · WINGS', es: 'PASO 1 · ALAS' },
+              caption: { en: 'Step 1 Artwork sidebar: upload P1 Wing, keep Mirror P1 enabled (auto-flips to P2 with independent color), and optionally add Center Plate.', es: 'Paso 1 Imagen: sube el Ala P1, deja Espejar P1 activado (se clona volteada a P2 con color propio) y añade la Placa Central si quieres.' }
+            }
+          ],
+          what: {
+            en: 'Where you upload your graphic files (PNG, WebP, SVG, GIF or transparent WebM video) and decide whether P2 mirrors P1 automatically or uses its own artwork.',
+            es: 'El submenú donde subes tus imágenes (PNG, WebP, SVG, GIF o vídeo WebM transparente) y eliges si el Ala P2 se clona automáticamente en espejo desde P1 o lleva un archivo aparte.'
+          },
+          steps: {
+            en: [
+              'Upload ONLY "◀️ P1 Wing (Left Bar)": drag & drop or click Upload PNG. Cropped wings of any size (e.g. 520×64 px) work great — no need to pad them to 1920×1080!',
+              'Check "▶️ P2 Wing (Right Bar)": with "🪞 MIRROR P1" checked (default), P2 appears flipped horizontally right away. Drag P1 on the canvas and P2 mirrors symmetrically.',
+              'Want different art on P2 (e.g. asymmetric badge or text)? Uncheck "🪞 MIRROR P1" and upload your separate P2 PNG.',
+              'Optional "🏆 Center Plate": upload your center round/FT graphic and it centers automatically at the top middle.',
+              'Optional Extra Graphics (bottom of Step 1): "🧤 Front Overlay Art" sits ABOVE player names (ideal for overlapping gloves/sparks/frames), and "🔥 Custom Match Point Image" appears ONLY when a player reaches Match Point.'
+            ],
+            es: [
+              'Sube ÚNICAMENTE "◀️ Ala P1 (Barra Izquierda)": arrastra tu PNG transparente o pulsa Subir PNG. Puedes subirla recortada a su tamaño real (ej. 520×64 px), ¡no hace falta rellenarla a 1920×1080!',
+              'Mira "▶️ Ala P2 (Barra Derecha)": al tener "🪞 ESPEJAR P1" activado por defecto, tu Ala P1 se clona volteada al lado derecho al instante. Si la mueves o redimensionas en el lienzo, P2 se mueve simétrico.',
+              '¿Necesitas un dibujo distinto en P2 (por ejemplo, texto fijo o adorno asimétrico)? Desmarca "🪞 ESPEJAR P1" y sube el archivo de P2 aparte.',
+              'Opcional "🏆 Placa Central": sube tu placa de ronda/FT y se centra sola arriba en medio.',
+              'Opcional al final del Paso 1: "🧤 Adorno Delantero" se dibuja POR ENCIMA de los textos (brillos, puños o marcos que muerden la barra), e "🔥 Imagen Match Point" solo aparece automáticamente cuando alguien llega a punto de partido.'
+            ]
+          },
+          tips: {
+            en: [
+              'Smart Cropped-Wing Rescue: if you accidentally drop a small cropped wing into the "1 Full 1080p PNG" slot, Overlay Studio automatically detects it and converts it to P1 Wing + Mirrored P2 Wing so it never stretches!',
+              'Use the 🔒 Lock icon on any artwork card once positioned so you never accidentally drag the background while moving player names.'
+            ],
+            es: [
+              'Rescate inteligente: si por despiste sueltas un ala recortada en el modo "1 PNG Completo 1080p", Overlay Studio la detecta sola y la convierte en Ala P1 + Espejo P2 para que jamás se deforme.',
+              'Cuando una pieza ya esté clavada en su sitio, pulsa su icono 🔒 Candado para no moverla sin querer al arrastrar nombres o banderas.'
+            ]
+          }
+        },
+        {
+          id: 'os-paso1-piezas-recolor',
+          icon: '🎨',
+          shortTitle: { en: 'Multi-Part & Live Recolor', es: 'Piezas por Capas y Color' },
+          title: { en: 'Multi-Layer Pieces & Live Recoloring (Glove, Name Shadow, FT Bar, Studs...)', es: 'Piezas por Capas y Recoloreado en Vivo (Guante, Sombra, Barra FT, Tachuelas...)' },
+          badge: { en: 'PRO DESIGN · ZERO PHOTOSHOP', es: 'CAMBIO DE COLOR EN VIVO' },
+          diagram: 'overlayStudioRecolorDiagram',
+          media: [
+            {
+              src: '/assets/tutorials/os-recolor-modes.webp',
+              kind: 'gif',
+              badge: { en: 'GIF · LIVE PALETTES', es: 'GIF · COLOR EN VIVO' },
+              caption: { en: 'One single custom scorebar recolored live across Crimson, Obsidian Gold, Reina Purple, Emerald & EVO Navy using Color 3D + Color Links.', es: 'Un mismo marcador custom recoloreado al vuelo en Carmesí, Oro, Morado, Esmeralda y Azul EVO gracias a Color 3D y los Enlaces de Color.' }
+            }
+          ],
+          what: {
+            en: 'Lets you upload separate PNG layers (e.g. Glove, Name Shadow Bar, Center FT Plate, Metallic Studs) and recolor each one independently — either in Overlay Studio OR live during a tournament from Marcadores → Style Studio.',
+            es: 'Te permite subir partes separadas en PNG (ej. Guante, Sombra del Nombre, Placa FT, Tachuelas) y cambiar el color de cada parte independientemente tanto en Overlay Studio como en directo desde Marcadores → Style Studio.'
+          },
+          steps: {
+            en: [
+              'In Photoshop/Canva, hide all other layers and export each colorable part as its own transparent PNG (e.g. glove_p1.png, name_shadow_p1.png, studs_p1.png, ft_bar.png).',
+              'In Step 1 → "🧩 Add Extra Graphic Piece (Multi-Part Overlay)", click "+ 🪞 Side Piece (P1+P2)" for parts that exist on both sides (auto-clones P1 → P2!) or "+ 🏆 Center Piece" for center elements.',
+              'Name each piece clearly (e.g. "Glove", "Name Shadow") and order which piece sits in front using the ▲ / ▼ arrows.',
+              'Choose the recolor mode on each piece: use "🎨 3D Color" for shaded/beveled graphics (keeps all 3D volume & shadows!), "💧 Alpha Fill" for flat shapes/shadows, "🌈 Hue" to shift an accent stripe on a dark bar, or "Original" to leave it untouched.',
+              'Pick its "Scorebars Color Link": bind main plates to 🔗 P1/P2 Primary, background shadows to 🔗 Plate Surface / Fondo, FT bars to 🔗 Center / FT, independent parts to 🎛 Own Color, or metallic logos/studs to 🔒 Keep Original Art (Never Tint).'
+            ],
+            es: [
+              'En tu editor (Photoshop/Canva), exporta cada parte que quieras poder teñir en su propio PNG transparente (ej. guante_p1.png, sombra_nombre_p1.png, tachuelas_p1.png, barra_ft.png).',
+              'En Paso 1 → "🧩 Añadir Otra Pieza Gráfica (Por Capas)", pulsa "+ 🪞 Pieza Lateral (P1+P2)" para piezas que van a ambos lados (¡se clona P1 → P2 sola!) o "+ 🏆 Pieza Central" para el centro.',
+              'Ponle un nombre claro a cada pieza ("Guante", "Sombra") y ajusta qué pieza va delante o detrás con las flechas ▲ / ▼.',
+              'Elige el modo de color en cada pieza: "🎨 Color 3D" para piezas con volumen, brillos o degradados (conserva todo el sombreado 3D), "💧 Tinte Alfa" para sombras o barras planas, "🌈 Tono" para rotar solo un acento de color, u "Original" para dejarla tal cual.',
+              'Elige su "Enlace de Color en Marcadores": vincula las placas principales a 🔗 J1/J2 Primario, la sombra de fondo a 🔗 Superficie / Fondo, la barra FT a 🔗 Centro / FT, piezas libres a 🎛 Color Propio, o logos/tachuelas a 🔒 Mantener Arte Original (No Teñir).'
+            ]
+          },
+          tips: {
+            en: [
+              'Tip for best recoloring results: export your base piece in clean WHITE, LIGHT GRAY, or bright saturated color — "🎨 3D Color" even recolors dark/black shaded bars cleanly while preserving highlights!',
+              'Once active in Marcadores, EVERY visible graphic piece appears in the "🎨 Live Custom Piece Colors" chip bar: click a piece on the preview to highlight its chip in cyan, recolor THAT single piece independently (even while a Style Studio Gradient/Solid palette is active!), clear single overrides with ✕, copy P1 → P2, or click "💾 Save to Custom" to save your new look permanently!'
+            ],
+            es: [
+              'Truco maestro: si quieres máximo brillo al recolorear, exporta la pieza base en blanco/gris claro o color vivo; aun así, "🎨 Color 3D" también tiñe piezas rojas u oscuras conservando luces y degradados.',
+              'Al activarlo en Marcadores, TODAS las piezas visibles aparecen en "🎨 Colores en Vivo de las Piezas": haz clic en una pieza en la preview para resaltarla en cian, cambia el color de ESA única pieza sin alterar las demás (¡incluso con una paleta/degradado activo!), limpia piezas sueltas con ✕, copia J1 → J2 o pulsa "💾 Guardar en Custom" para guardarlo como diseño base.'
+            ]
+          }
+        },
+        {
+          id: 'os-paso1-inferiores',
+          icon: '🏷️',
+          shortTitle: { en: 'Step 1 · Event & Casters', es: 'Paso 1 · Evento y Casters' },
+          title: { en: 'Step 1 (Bottom Plates): Custom Event Bar & Commentators Lower-Thirds', es: 'Paso 1 (Placas Inferiores): Barra de Evento y Comentaristas Custom' },
+          badge: { en: 'OPTIONAL · AUTO-REPLACE OBS', es: 'OPCIONAL · AUTO-SUSTITUYE OBS' },
+          media: [
+            {
+              src: '/assets/tutorials/os-step1-lowerthirds.jpg',
+              kind: 'img',
+              badge: { en: 'LOWER-THIRDS', es: 'PLACAS INFERIORES' },
+              caption: { en: 'Upload custom Event Bar & Commentators PNGs in Step 1: live Title/Subtitle and Caster 1/2 slots auto-create at the bottom of the 1080p canvas.', es: 'Sube tus PNG de Barra de Evento y Comentaristas en el Paso 1: los textos en vivo (Título, Subtítulo y Caster 1/2) se colocan solos abajo.' }
+            }
+          ],
+          what: {
+            en: 'Optional custom graphic plates at the bottom of the 1920×1080 frame for your Tournament Event Bar and Commentators booth, fully synced with Marcadores toggles and Event Bar Studio.',
+            es: 'Placas gráficas opcionales en la parte inferior del lienzo 1920×1080 para tu Barra de Evento y Comentaristas, 100% conectadas con los interruptores y controles de Marcadores.'
+          },
+          steps: {
+            en: [
+              'Scroll down inside Step 1 to "🏷️ Event Bar & 🎙️ Commentators Plates".',
+              'Drop or upload your Event Bar PNG (e.g. 600×84 px transparent) — Overlay Studio places it at bottom-center and auto-creates live Event Title & Subtitle text layers inside it.',
+              'Drop or upload your Commentators PNG (e.g. 760×84 px transparent) — Caster 1 & Caster 2 Name + @Handle slots are auto-created inside it.',
+              'Toggle "🏷️ Test Event" and "🎙️ Test Casters" in the top Studio toolbar to preview and adjust text placement (you can also enable Event Ticker, Event Logo, Caster 3, or Casters Logo in Step 2!).',
+              'Each plate has its own 3D Color / Alpha Fill / Hue strip so it matches your broadcast palette or reacts live to Event Bar custom colors.'
+            ],
+            es: [
+              'Baja un poco en el Paso 1 hasta "🏷️ Placas de Evento y 🎙️ Comentaristas".',
+              'Sube o arrastra tu PNG de Barra de Evento (ej. 600×84 px transparente): se coloca abajo al centro y crea automáticamente los textos en vivo de Título y Subtítulo del Evento dentro de la placa.',
+              'Sube o arrastra tu PNG de Comentaristas (ej. 760×84 px transparente): crea automáticamente los huecos en vivo de Comentarista 1 y 2 (Nombre + @Usuario).',
+              'Usa los botones "🏷️ Ver Evento" y "🎙️ Ver Casters" en la barra superior para previsualizarlas y ajustarlas (en el Paso 2 puedes activar también Ticker, Logo de Evento, Caster 3 o Logo de Casters).',
+              'Cada placa tiene sus controles de Color 3D / Tinte Alfa / Tono y responde en directo a los colores de Event Bar Studio.'
+            ]
+          },
+          tips: {
+            en: [
+              'Smart Auto-Replace: if you do NOT upload a custom Event Bar or Commentators plate, the normal built-in Event Bar / Commentators still work automatically in OBS.',
+              'Zero-Overlap Auto-Stack: turning ON both Event Bar and Commentators simultaneously in OBS stacks Commentators cleanly above Event Bar automatically — and top Scorebar Global Scale/Offset NEVER pushes bottom plates off-screen!'
+            ],
+            es: [
+              'Sustitución inteligente: si NO subes placa custom de Evento o Comentaristas, OBS seguirá mostrando las nativas con total normalidad.',
+              'Cero solapamientos: si activas Barra de Evento y Comentaristas a la vez en directo, Comentaristas sube automáticamente encima de la Barra de Evento sin pisarse nunca.'
+            ]
+          }
+        },
+        {
+          id: 'os-paso2-elementos',
+          icon: '🧩',
+          shortTitle: { en: 'Step 2 · Live Elements', es: 'Paso 2 · Elementos en Vivo' },
+          title: { en: 'Step 2 (Elements): Auto-Fit Scanner, Live Data & Live Mirror Dragging', es: 'Paso 2 (Elementos): Auto-Encajar Textos, Datos en Vivo y Arrastre en Espejo' },
+          badge: { en: 'STEP 2 · PLACEMENT', es: 'PASO 2 · COLOCACIÓN' },
+          media: [
+            {
+              src: '/assets/tutorials/os-step2-elements.jpg',
+              kind: 'img',
+              badge: { en: 'STEP 2 · MIRROR DRAG', es: 'PASO 2 · ESPEJO VIVO' },
+              caption: { en: 'Move or resize any P1 box (blue outline) and P2 (purple dashed mirror outline) aligns symmetrically in real time!', es: 'Al mover o redimensionar cualquier caja de J1 (marco azul), J2 (marco morado espejo) se alinea simétricamente al milímetro.' }
+            }
+          ],
+          what: {
+            en: 'Toggle which live broadcast data elements appear on your overlay (Names, Scores, Round, Flags, Country ISO, @Handles, Seeds, Characters, [W]/[L], Match Point, Logos & Lower-Third texts) and drag them directly onto your art.',
+            es: 'El checklist donde enciendes solo los datos que lleva tu diseño (Nombres, Puntos, Ronda, Banderas, Código ISO, @Twitter, Seed, Personaje, [W]/[L], Match Point, Logos y textos inferiores) y los colocas sobre tu arte.'
+          },
+          steps: {
+            en: [
+              'Click the purple button "✨ Auto-Fit Texts Inside My Art": the alpha scanner reads the exact opaque pixels of your PNG wings and places Flags, Player Names, Scores & Round cleanly inside them in 1 second.',
+              'Check ONLY the elements your scorebar uses (leave unchecked ones off to keep your HUD clean).',
+              'Drag & resize any element directly on the canvas. Keep "🪞 Live Mirror P1 ⇄ P2" ON so aligning P1 automatically mirrors P2!',
+              'Hold Alt while dragging if you ever want to move just ONE side without touching the other. Use Arrow keys for 1px micro-nudges (Shift + Arrows = 10px) and Ctrl+Z to Undo.',
+              'Click the little 🎨 palette icon next to any element row to jump straight to its fonts/colors in Step 3.'
+            ],
+            es: [
+              'Pulsa el botón morado "✨ Auto-Encajar Textos en mi Arte": escanea la silueta real de tus PNG y coloca Banderas, Nombres, Puntos y Ronda dentro de tus barras en 1 segundo.',
+              'Marca SOLO las casillas que realmente necesite tu marcador (lo que dejes desmarcado no estorba ni aparece en OBS).',
+              'Arrastra y redimensiona cualquier caja directamente en el lienzo. Con "🪞 Espejo P1 ⇄ P2 en Vivo" activado, al ajustar J1 se cuadra J2 automáticamente.',
+              'Mantén pulsada la tecla Alt mientras arrastras si quieres mover SOLO un lado. Usa las flechas del teclado para mover de 1 en 1 px (Shift + Flechas = 10 px) y Ctrl+Z para deshacer.',
+              'Pulsa el icono 🎨 al lado de cualquier fila para saltar directo a editar su fuente, color o recorte en el Paso 3.'
+            ]
+          }
+        },
+        {
+          id: 'os-paso3-estilo',
+          icon: '✨',
+          shortTitle: { en: 'Step 3 · Style, Clip & Holes', es: 'Paso 3 · Estilo, Cortes y Huecos' },
+          title: { en: 'Step 3 (Style): Custom Fonts, Wing Flag Clipping & Round-Orb Hole Puncher', es: 'Paso 3 (Estilo): Fuentes, Recorte de Banderas y Perforar Huecos de Orbes' },
+          badge: { en: 'STEP 3 · FINISH & SAVE', es: 'PASO 3 · ACABADO Y GUARDAR' },
+          media: [
+            {
+              src: '/assets/tutorials/os-step3-style.jpg',
+              kind: 'img',
+              badge: { en: 'STEP 3 · CONTROLS', es: 'PASO 3 · AJUSTES' },
+              caption: { en: 'Select any element on canvas or via the top chips to customize Fonts, Colors, Wing Mask Clipping, Round-Orb Cutouts & OBS Intro.', es: 'Haz clic en cualquier capa (o chip superior) para ajustar Fuentes, Colores, Recorte al Ala, Perforar Huecos de Orbes y Animación de Entrada.' }
+            },
+            {
+              src: '/assets/tutorials/os-holepunch-flagclip.webp',
+              kind: 'gif',
+              badge: { en: 'GIF · HOLE PUNCHER', es: 'GIF · PERFORAR ORBES' },
+              caption: { en: 'Real-time Round-Orb Hole Puncher: punch 100% transparent Tekken 8 circles, pill windows or diamonds straight through your PNG without reopening Photoshop!', es: 'Perforador de Huecos en vivo: troquela agujeros 100% transparentes (3 círculos T8, cápsula o rombos) en tu PNG sin volver a Photoshop.' }
+            }
+          ],
+          what: {
+            en: 'Context-aware style editor: click a Text layer to tune fonts/colors/outlines, click a Flag/Character to clip it pixel-perfect to your Wing silhouette or cut diagonal corners, or click an Artwork layer to punch transparent Round-Orb holes!',
+            es: 'Editor de estilo inteligente que cambia según lo que toques: al clicar un Texto editas fuentes/colores/contorno; al clicar una Bandera la recortas a la forma de tu Ala o en diagonal; y al clicar una Pieza de Arte puedes perforarle agujeros transparentes para los orbes de ronda.'
+          },
+          controls: [
+            { name: { en: '🔤 Fonts & + Upload Font (.TTF/.OTF/.WOFF2)', es: '🔤 Fuentes y + Subir Fuente (.TTF/.OTF/.WOFF2)' }, desc: { en: 'Pick any built-in broadcast font, PC custom font, or bundle a font directly inside your overlay pack. Auto-Fit keeps ultra-long tags readable.', es: 'Elige fuentes broadcast, tus fuentes instaladas del PC o sube un archivo .ttf/.otf/.woff2 empaquetado dentro del overlay. Auto-Ajuste encoge nombres largos solos.' } },
+            { name: { en: '🎭 Clip to Wing Art (Photoshop Clipping Mask)', es: '🎭 Recortar al Ala (Máscara de Recorte)' }, desc: { en: 'Select a Flag/Avatar layer and toggle this ON: the flag trims pixel-perfect inside your Wing PNG curves & borders, with optional 1–10px Inner Margin (Inset).', es: 'Selecciona una Bandera o Personaje y actívalo: se recorta al píxel siguiendo las curvas y bordes de tu Ala PNG (como Máscara de Recorte en Photoshop), con margen interior opcional.' } },
+            { name: { en: '✂️ Cut Shape Presets & 4-Corner Canvas Editor', es: '✂️ Cortes Rápidos y Editar 4 Esquinas en Lienzo' }, desc: { en: 'Slant flags cleanly (/ \\ Blade, Trapezoid, Chevron, Hexagon) OR click "✂️ Edit 4 Corners on Canvas" to drag each corner freely (auto-mirrors P1 ⇄ P2!).', es: 'Corta banderas en ángulo (/ \\ Hoja, Trapecio, Flecha, Hexágono) o pulsa "✂️ Editar 4 Esquinas en Lienzo" para mover cada esquina a mano (con espejo P1 ⇄ P2).' } },
+            { name: { en: '🕳️ Round Orb Cutouts (Hole Puncher)', es: '🕳️ Perforar Huecos (Orbes de Ronda)' }, desc: { en: 'Select any Wing/Art layer to punch 100% transparent holes (Tekken 8 3 ○, T8 Pill Window, SF6 2 ○, Diamond, Square) with live X/Y/Radius/Spacing sliders — zero Photoshop rework!', es: 'Selecciona tu Ala o Pieza gráfica para troquelar agujeros 100% transparentes (Tekken 8 3 ○, Ventana T8, SF6 2 ○, Rombo, Cuadrado) con controles de posición, radio y separación.' } },
+            { name: { en: '🎬 OBS Entry Animation & 💾 Save Overlay', es: '🎬 Animación de Entrada OBS y 💾 Guardar Overlay' }, desc: { en: 'Choose how your scorebar animates into OBS (Wings + Center Drop, Center Wipe, Drop Top, Zoom Pop), test with ▶ Intro, and click 💾 Save Overlay to update your live card.', es: 'Elige la entrada en OBS (Alas + Caída Centro, Apertura Central, Caer Arriba, Zoom Pop), pruébala con ▶ Intro y pulsa 💾 Guardar Overlay para guardar y regenerar la miniatura.' } }
+          ]
+        },
+        {
+          id: 'os-lienzo-pruebas',
+          icon: '🖥️',
+          shortTitle: { en: 'Canvas, Black/White & Tests', es: 'Lienzo, Contraste y Pruebas' },
+          title: { en: 'Canvas Toolbar: Solid Black & White Contrast Backdrops, Guides & Stress Tests', es: 'Barra del Lienzo: Pantallas Blanco/Negro de Contraste, Guías HUD y Pruebas' },
+          badge: { en: 'QUALITY CHECK', es: 'CONTROL DE CALIDAD' },
+          media: [
+            {
+              src: '/assets/tutorials/os-contrast-backdrops.webp',
+              kind: 'gif',
+              badge: { en: 'GIF · CONTRAST & GUIDES', es: 'GIF · CONTRASTE Y GUÍAS' },
+              caption: { en: 'Cycle Tekken 8 → Solid White → Solid Black → HUD Safe Guides (with cyan round orbs) → Top HUD Crop in 1 click without altering your saved Target Game!', es: 'Alterna Tekken 8 → Pantalla Blanca → Pantalla Negra → Guías HUD (con orbes cian) → Zoom Barra HUD en 1 clic sin cambiar el juego guardado.' }
+            }
+          ],
+          what: {
+            en: 'The live inspection strip directly above the 1920×1080 canvas so you can verify alignment, alpha edges, contrast, and live match edge-cases before ever going live on stream.',
+            es: 'La barra de inspección encima del lienzo 1920×1080 para comprobar alineación, transparencias, legibilidad sobre claro/oscuro y casos límite antes de abrir directo.'
+          },
+          controls: [
+            { name: { en: '🖼️ Backdrop (7 Games + Transparent + ⬛ Black + ⬜ White)', es: '🖼️ Fondo (7 Juegos + Transparente + ⬛ Negro + ⬜ Blanco)' }, desc: { en: 'Test over any of the 7 real fighting games, Transparent Grid for alpha checks, or Solid Black / Solid White to verify drop shadows, glows and text contrast. Utility backdrops NEVER overwrite your overlay Target Game.', es: 'Prueba sobre cualquiera de los 7 juegos reales, Fondo Transparente para revisar canales alfa, o ⬛ Pantalla Negra / ⬜ Pantalla Blanca para verificar contraste de textos, brillos y sombras (no pisa el juego guardado de tu diseño).' } },
+            { name: { en: '🔍 Top HUD Crop & 📐 HUD Guides', es: '🔍 Zoom Barra HUD y 📐 Guías HUD' }, desc: { en: 'Top HUD Crop zooms deeply into the top scorebar strip for pixel-accurate alignment; HUD Guides overlays red game-HUD boxes + cyan round-orb circles.', es: 'Zoom Barra HUD amplía la franja superior al máximo para alinear al píxel; Guías HUD superpone las cajas rojas del juego y círculos cian de orbes.' } },
+            { name: { en: '🪞 Mirror ON · 🧲 Snap · ✏️ Long Name · ⚡ +1 FX', es: '🪞 Espejo ON · 🧲 Imán · ✏️ Nombre Largo · ⚡ +1 FX' }, desc: { en: 'Mirror keeps P1⇄P2 symmetric; Snap aligns edges/centers magnetically; Long Name stress-tests Auto-Fit with huge tags; +1 FX tests score pop animations live.', es: 'Espejo mantiene simetría P1⇄P2; Imán ajusta bordes y centro; Nombre Largo prueba el Auto-Ajuste con nicks gigantes; +1 FX dispara la animación al sumar punto.' } },
+            { name: { en: '🔥 Test MP · 🏷️ Test Event · 🎙️ Test Casters · ▶ Intro', es: '🔥 Probar MP · 🏷️ Ver Evento · 🎙️ Ver Casters · ▶ Intro' }, desc: { en: 'Top-right preview switches to trigger Match Point badges, bottom Event Bar, Commentators plate, and full OBS entry animation on demand.', es: 'Botones arriba a la derecha para simular Match Point, Barra de Evento, Comentaristas y la animación completa de entrada OBS al instante.' } }
+          ]
+        },
+        {
+          id: 'os-modo-pro',
+          icon: '🛠️',
+          shortTitle: { en: 'Pro Mode, WebM & .jsx', es: 'Modo Pro, WebM y .jsx' },
+          title: { en: 'Pro Mode (Layers): Manual Z-Index, Transparent WebM, CSS & Photoshop .jsx', es: 'Modo Pro (Capas): Z-Index, Vídeo WebM Transparente, CSS y Script Photoshop .jsx' },
+          badge: { en: 'ADVANCED · OPTIONAL', es: 'AVANZADO · OPCIONAL' },
+          media: [
+            {
+              src: '/assets/tutorials/os-pro-mode.jpg',
+              kind: 'img',
+              badge: { en: 'PRO MODE · LAYERS', es: 'MODO PRO · CAPAS' },
+              caption: { en: '3-column Pro Mode: complete front-to-back Layer stack on the left, live 1080p canvas in the middle, and full Layer / Blend / Condition / CSS Inspector on the right.', es: 'Modo Pro en 3 columnas: pila completa de capas a la izquierda, lienzo 1080p en medio e inspector total de propiedades, condiciones y CSS a la derecha.' }
+            }
+          ],
+          what: {
+            en: 'Full 3-column layer editor for motion designers and power users. You never HAVE to use it for standard PNG scorebars — switch between ✨ Easy Mode and 🛠️ Pro Mode anytime without losing anything.',
+            es: 'Editor completo por capas en 3 columnas para diseñadores avanzados. NO hace falta usarlo para marcadores normales: puedes alternar entre ✨ Modo Fácil y 🛠️ Modo Pro cuando quieras sin perder ningún cambio.'
+          },
+          controls: [
+            { name: { en: '+ 🎬 WebM Video (VP9 Alpha)', es: '+ 🎬 Vídeo WebM (VP9 Alfa)' }, desc: { en: 'Upload looping or intro-triggered transparent WebM animations (glowing frames, energy bars, sparks) directly into your scorebar.', es: 'Sube animaciones en vídeo .webm transparente (VP9 alfa) en bucle o sincronizadas con la Intro OBS (marcos animados, llamas, energía).' } },
+            { name: { en: '+ ▭ Shape Plate / + 🔤 Text / + 🏳️ Flag / + 🎨 Char', es: '+ ▭ Placa Forma / + 🔤 Texto / + 🏳️ Bandera / + 🎨 Personaje' }, desc: { en: 'Add unlimited extra layers with exact X/Y/W/H/Z/Skew/Rotate/Opacity, 30+ live data bindings, 28 visibility conditions (e.g. only if P1 in Winners [W]), and Blend Modes.', es: 'Añade capas ilimitadas con X/Y/W/H/Z/Inclinación/Rotación/Opacidad exactas, más de 30 enlaces de datos en vivo, 28 condiciones de visibilidad (ej. solo si J1 está en [W]) y Modos de Fusión.' } },
+            { name: { en: '🎨 Overlay & CSS Tab', es: '🎨 Pestaña Overlay y CSS' }, desc: { en: 'Write custom scoped CSS rules or inspect bundled custom fonts & preview thumbnails.', es: 'Escribe reglas CSS avanzadas aisladas a tu overlay o revisa las fuentes y recursos empaquetados.' } },
+            { name: { en: '🧩 Export_to_FGC_Scorebars.jsx (Photoshop Script)', es: '🧩 Export_to_FGC_Scorebars.jsx (Script Photoshop)' }, desc: { en: '1-click script for Adobe Photoshop: prefix layers with p1_, p2_, center_, text_ and run File → Scripts → Browse to auto-export every piece + manifest.json.', es: 'Script 1-clic para Adobe Photoshop: nombra tus capas con prefijos p1_, p2_, center_, text_ y ejecútalo en Archivo → Secuencias de comandos → Explorar para exportar todas las piezas listas.' } }
+          ]
+        },
+        {
+          id: 'os-usar-compartir',
+          icon: '🚀',
+          shortTitle: { en: 'Go Live & .fgcpack.zip', es: 'Usar en OBS y .zip' },
+          title: { en: 'Going Live in Marcadores, Style Studio Compatibility & Sharing .fgcpack.zip', es: 'Activar en Marcadores, Control Total desde Style Studio y Compartir en .fgcpack.zip' },
+          badge: { en: 'LIVE IN OBS · SHAREABLE', es: 'EN DIRECTO OBS · COMPARTIBLE' },
+          media: [
+            {
+              src: '/assets/tutorials/os-marcadores-live.jpg',
+              kind: 'img',
+              badge: { en: 'LIVE IN MARCADORES', es: 'EN VIVO EN MARCADORES' },
+              caption: { en: 'Native-preset parity in Scorebars: unified P1 Wing group dragging, independent per-piece live colors (dark wings + gradient gloves), cyan selected-piece chip, ✕ per-piece reset, and 💾 Save to Custom.', es: 'Paridad total con presets nativos en Marcadores: arrastre en bloque del Ala J1, colores independientes pieza a pieza (alas oscuras + guantes en degradado), chip seleccionado en cian, ✕ individual y 💾 Guardar en Custom.' }
+            }
+          ],
+          what: {
+            en: 'How to put your custom overlay live on OBS in 2 clicks, control it inside Marcadores exactly like a built-in preset (cohesive group drag, independent per-piece colors, 1-click factory restore, 💾 Save to Custom), and share it as a portable .fgcpack.zip file.',
+            es: 'Cómo activar tu marcador custom en OBS en 2 clics, manejarlo en Marcadores exactamente igual que un preset nativo (arrastre por bloques, colores pieza a pieza, restauración a fábrica, 💾 Guardar en Custom) y compartirlo en un único .fgcpack.zip.'
+          },
+          controls: [
+            { name: { en: '✋ Cohesive Group Dragging (Native Preset Parity)', es: '✋ Arrastre por Bloques (Igual que un Preset Nativo)' }, desc: { en: 'Dragging ANY piece of P1 moves the ENTIRE P1 Wing together (art + glove + flags + name + score) with live Mirror to P2 (hold Alt for 1 side; double-click to snap back to 0,0) — without ever altering your saved Studio layout!', es: 'Arrastrar cualquier pieza de J1 mueve TODO el bloque del Ala J1 unido (arte + guante + banderas + nombre + puntos) con Espejo en vivo en J2 (mantén Alt para 1 lado; doble clic devuelve a 0,0) sin descolocar jamás tu diseño guardado en Overlay Studio.' } },
+            { name: { en: '🎨 Independent Live Piece Colors + ✕ & ↺ Reset Overrides', es: '🎨 Colores en Vivo Pieza a Pieza + ✕ y ↺ Reset Piezas' }, desc: { en: 'Every visible graphic piece has its own live color chip (clicking a piece in preview highlights its chip in cyan). Recolor ONE single piece even on top of a Style Studio Gradient/Solid palette without bleeding into sibling pieces; clear single pieces with ✕, copy P1 → P2, or view raw untinted art with ↺ Original Art.', es: 'Cada pieza gráfica visible tiene su propio chip (clicarla en la preview la resalta en cian). Cambia el color de UNA sola pieza incluso con un degradado/paleta de Style Studio activo sin afectar a sus piezas hermanas; borra cambios sueltos con ✕, copia J1 → J2 o muestra los PNG sin teñir con ↺ Arte Original.' } },
+            { name: { en: '↺ Safe Factory Restore (Re-Click Card or Reset Theme)', es: '↺ Restauración Segura a Fábrica (Re-clic o Restablecer)' }, desc: { en: 'Live tweaks & drags stay temporary and safe during a stream. Re-clicking your Custom card in Designs → Custom (or clicking ↺ Reset Theme / ↺ Reset Pos) instantly restores your saved Overlay Studio layout & colors.', es: 'Los retoques y arrastres en directo son temporales y seguros. Volver a pulsar tu tarjeta en Diseños → Custom (o pulsar ↺ Restablecer / ↺ Reset Pos) devuelve al instante tu diseño exacto guardado.' } },
+            { name: { en: '💾 Save to Custom (✓ Overwrite Custom?)', es: '💾 Guardar en Custom (✓ ¿Sobrescribir?)' }, desc: { en: 'Love the live combo you dialed in inside Marcadores? Click 💾 Save to Custom twice (2-click safety confirm) to permanently bake your piece colors, Style Studio gradients, dragged positions & fonts into your custom overlay with ZERO visual jump and instant sidebar thumbnail update!', es: '¿Te flipa cómo te ha quedado en Marcadores? Pulsa 💾 Guardar en Custom dos veces (confirmación rápida anti-accidentes) para hornear de forma permanente tus colores, degradados, posiciones arrastradas y fuentes en el marcador custom, sin ningún salto visual y actualizando su miniatura al momento.' } }
+          ],
+          steps: {
+            en: [
+              'Click "💾 Save Overlay" in Overlay Studio so your initial layout & live miniature preview are saved to data/custom-overlays/.',
+              'Go to Scorebars → Designs sidebar → click the "🎨 Custom" filter chip → click "▶ Use" on your overlay card. Done! OBS updates immediately on your normal http://localhost:8787/ Browser Source.',
+              'Tune freely live in Scorebars: drag entire Wings/Center as cohesive blocks, apply Style Studio palettes/gradients/FX, and override single pieces in "🎨 Live Custom Piece Colors".',
+              'If you want to keep your live tweaks permanently, click "💾 Save to Custom" → "✓ Overwrite Custom?". If you just experimented, re-click your Custom card or "↺ Reset Theme" to snap cleanly back to factory!',
+              'Share or back up your pack anytime: click "📤 Export .zip" to download a portable .fgcpack.zip (all PNGs, WebMs, fonts & baked styles included) that anyone installs in 1 click via "📥 Import .zip".'
+            ],
+            es: [
+              'Pulsa "💾 Guardar Overlay" en Overlay Studio para guardar tu diseño y su miniatura en data/custom-overlays/.',
+              'Ve a Marcadores → barra de Diseños → filtra por "🎨 Custom" → pulsa "▶ Usar" en tu tarjeta. ¡Listo! Se actualiza al instante en tu misma fuente de OBS http://localhost:8787/ sin tocar nada.',
+              'Retoca con total libertad en Marcadores: arrastra Alas/Centro en bloque, aplica paletas/degradados/FX de Style Studio y tiñe piezas individuales desde "🎨 Colores en Vivo de las Piezas".',
+              '¿Quieres guardar esa combinación como nuevo diseño base? Pulsa "💾 Guardar en Custom" → "✓ ¿Sobrescribir?". ¿Solo estabas probando? Vuelve a clicar tu tarjeta en Diseños → Custom o pulsa "↺ Restablecer" para volver al original.',
+              'Compartir o hacer copia de seguridad: pulsa "📤 Exportar .zip" para descargar un .fgcpack.zip autocontenido (PNGs, WebMs, fuentes y colores guardados) que cualquiera instala en 1 clic con "📥 Importar .zip".'
+            ]
+          },
+          tips: {
+            en: [
+              'Safe across updates: your custom overlays live inside data/custom-overlays/ and are NEVER deleted when updating FGC Open Scorebars.',
+              'Remember: individual piece positioning lives inside Overlay Studio; Marcadores dragging moves whole cohesive groups just like native presets.'
+            ],
+            es: [
+              'A salvo en actualizaciones: tus creaciones se guardan en data/custom-overlays/ y NUNCA se borran al actualizar FGC Open Scorebars.',
+              'Regla rápida: para mover una pieza suelta dentro de un ala usa Overlay Studio; para mover el ala completa en directo usa ✋ Arrastrar en Marcadores (igual que un preset nativo).'
             ]
           }
         }

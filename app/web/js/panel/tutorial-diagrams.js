@@ -390,6 +390,149 @@
       </figure>`;
   }
 
+  function overlayStudioAnatomyDiagram(lang) {
+    const t = (en, es) => L(lang, en, es);
+    return `
+      <figure class="tut-diagram">
+        <svg viewBox="0 0 820 278" role="img" aria-label="${t('Anatomy of a Scorebar: P1 Wing, Center Plate, P2 Wing & Lower Thirds', 'Anatomía de un Scorebar: Ala P1, Placa Central, Ala P2 y Placas Inferiores')}">
+          <rect width="820" height="278" rx="12" fill="#0b101d" stroke="#24314c" stroke-width="1.5"/>
+          <text x="20" y="27" fill="#f8fafc" font-size="13" font-weight="800" font-family="system-ui,sans-serif">🦅 ${t('What are "Wings", "Center Plate", "Orb Holes" & "Lower Plates"? (1920×1080 Map)', '¿Qué llamamos "Alas", "Placa Central", "Huecos de Orbes" y "Placas Inferiores"?')}</text>
+          <!-- 16:9 Screen Frame -->
+          <rect x="20" y="40" width="780" height="196" rx="9" fill="#0f172a" stroke="#334155" stroke-width="1.4"/>
+          <!-- Game Health Bars (Red Avoid Zone) -->
+          <rect x="30" y="50" width="66" height="44" rx="5" fill="rgba(239,68,68,0.16)" stroke="#f87171" stroke-dasharray="4 3"/>
+          <text x="63" y="75" text-anchor="middle" fill="#fca5a5" font-size="8.5" font-weight="800" font-family="system-ui,sans-serif">${t('P1 FACE', 'CARA J1')}</text>
+          <rect x="104" y="80" width="268" height="15" rx="3" fill="rgba(239,68,68,0.18)" stroke="#f87171" stroke-dasharray="3 2"/>
+          <text x="238" y="91" text-anchor="middle" fill="#fecaca" font-size="8.5" font-weight="700" font-family="system-ui,sans-serif">${t('IN-GAME HEALTH BAR (DO NOT COVER)', 'BARRA DE VIDA DEL JUEGO (NO TAPAR)')}</text>
+          <rect x="382" y="72" width="56" height="32" rx="4" fill="rgba(239,68,68,0.18)" stroke="#f87171" stroke-dasharray="3 2"/>
+          <text x="410" y="92" text-anchor="middle" fill="#fecaca" font-size="11" font-weight="900" font-family="system-ui,sans-serif">58</text>
+          <rect x="448" y="80" width="268" height="15" rx="3" fill="rgba(239,68,68,0.18)" stroke="#f87171" stroke-dasharray="3 2"/>
+          <text x="582" y="91" text-anchor="middle" fill="#fecaca" font-size="8.5" font-weight="700" font-family="system-ui,sans-serif">${t('IN-GAME HEALTH BAR (DO NOT COVER)', 'BARRA DE VIDA DEL JUEGO (NO TAPAR)')}</text>
+          <rect x="724" y="50" width="66" height="44" rx="5" fill="rgba(239,68,68,0.16)" stroke="#f87171" stroke-dasharray="4 3"/>
+          <text x="757" y="75" text-anchor="middle" fill="#fca5a5" font-size="8.5" font-weight="800" font-family="system-ui,sans-serif">${t('P2 FACE', 'CARA J2')}</text>
+          <!-- ALA P1 (Left Wing) -->
+          <rect x="104" y="48" width="212" height="28" rx="6" fill="rgba(249,115,22,0.32)" stroke="#fb923c" stroke-width="2"/>
+          <text x="115" y="66" fill="#fff7ed" font-size="10.5" font-weight="900" font-family="system-ui,sans-serif">◀️ ${t('P1 WING (Left Bar)', 'ALA P1 (Barra Izq.)')}</text>
+          <text x="294" y="66" fill="#fed7aa" font-size="11" font-weight="900" font-family="system-ui,sans-serif">0</text>
+          <!-- P1 Round Orbs -->
+          <circle cx="328" cy="68" r="6" fill="rgba(56,189,248,0.25)" stroke="#38bdf8" stroke-width="1.6"/>
+          <circle cx="343" cy="68" r="6" fill="rgba(56,189,248,0.25)" stroke="#38bdf8" stroke-width="1.6"/>
+          <circle cx="358" cy="68" r="6" fill="rgba(56,189,248,0.25)" stroke="#38bdf8" stroke-width="1.6"/>
+          <!-- CENTER PLATE -->
+          <rect x="372" y="46" width="76" height="22" rx="5" fill="rgba(250,204,21,0.28)" stroke="#facc15" stroke-width="2"/>
+          <text x="410" y="60" text-anchor="middle" fill="#fef08a" font-size="8.5" font-weight="900" font-family="system-ui,sans-serif">${t('CENTER', 'CENTRO')}</text>
+          <!-- P2 Round Orbs -->
+          <circle cx="462" cy="68" r="6" fill="rgba(56,189,248,0.25)" stroke="#38bdf8" stroke-width="1.6"/>
+          <circle cx="477" cy="68" r="6" fill="rgba(56,189,248,0.25)" stroke="#38bdf8" stroke-width="1.6"/>
+          <circle cx="492" cy="68" r="6" fill="rgba(56,189,248,0.25)" stroke="#38bdf8" stroke-width="1.6"/>
+          <!-- ALA P2 (Right Wing - Auto Mirrored!) -->
+          <rect x="504" y="48" width="212" height="28" rx="6" fill="rgba(59,130,246,0.32)" stroke="#60a5fa" stroke-width="2"/>
+          <text x="515" y="66" fill="#bfdbfe" font-size="11" font-weight="900" font-family="system-ui,sans-serif">0</text>
+          <text x="536" y="66" fill="#eff6ff" font-size="10.5" font-weight="900" font-family="system-ui,sans-serif">${t('P2 WING (Auto-Mirror 🪞)', 'ALA P2 (Espejo Auto 🪞)')} ▶️</text>
+          <!-- Callout pointers in middle -->
+          <rect x="64" y="108" width="215" height="44" rx="6" fill="#131c31" stroke="#fb923c" stroke-opacity="0.6"/>
+          <text x="74" y="125" fill="#fdba74" font-size="10" font-weight="800" font-family="system-ui,sans-serif">◀️ ${t('Upload ONLY P1 Wing PNG!', '¡Sube SOLO el Ala P1!')}</text>
+          <text x="74" y="142" fill="#cbd5e1" font-size="9.5" font-family="system-ui,sans-serif">${t('Empty PNG (NO text/flags baked in)', 'PNG vacío (SIN texto ni banderas)')}</text>
+          <rect x="296" y="108" width="228" height="44" rx="6" fill="#131c31" stroke="#38bdf8" stroke-opacity="0.6"/>
+          <text x="306" y="125" fill="#7dd3fc" font-size="10" font-weight="800" font-family="system-ui,sans-serif">🕳️ ${t('Round Orbs & Center Plate', 'Orbes de Ronda y Placa Central')}</text>
+          <text x="306" y="142" fill="#cbd5e1" font-size="9.5" font-family="system-ui,sans-serif">${t('Punch transparent holes live in Step 3', 'Perfora huecos en vivo en el Paso 3')}</text>
+          <rect x="541" y="108" width="215" height="44" rx="6" fill="#131c31" stroke="#60a5fa" stroke-opacity="0.6"/>
+          <text x="551" y="125" fill="#93c5fd" font-size="10" font-weight="800" font-family="system-ui,sans-serif">🪞 ${t('P2 Clones & Flips Automatically', 'P2 se clona y voltea solo')}</text>
+          <text x="551" y="142" fill="#cbd5e1" font-size="9.5" font-family="system-ui,sans-serif">${t('Or uncheck Mirror for asymmetric P2', 'O desmarca Espejo para P2 distinto')}</text>
+          <!-- Lower-Thirds (Optional) -->
+          <rect x="220" y="166" width="380" height="24" rx="6" fill="rgba(14,165,233,0.2)" stroke="#38bdf8" stroke-dasharray="4 3"/>
+          <text x="410" y="182" text-anchor="middle" fill="#bae6fd" font-size="10" font-weight="800" font-family="system-ui,sans-serif">🎙️ ${t('OPTIONAL: Custom Commentators Plate (Auto-stacks above Event Bar)', 'OPCIONAL: Placa Comentaristas (Se apila sola encima del Evento)')}</text>
+          <rect x="255" y="198" width="310" height="26" rx="6" fill="rgba(167,139,250,0.22)" stroke="#a78bfa" stroke-dasharray="4 3"/>
+          <text x="410" y="215" text-anchor="middle" fill="#ddd6fe" font-size="10" font-weight="800" font-family="system-ui,sans-serif">🏷️ ${t('OPTIONAL: Custom Event Bar Plate (Tournament Title & Round)', 'OPCIONAL: Placa Barra de Evento (Título del Torneo y Ronda)')}</text>
+          <!-- Footer rule -->
+          <rect x="20" y="244" width="780" height="24" rx="6" fill="rgba(34,197,94,0.12)" stroke="rgba(74,222,128,0.4)"/>
+          <text x="34" y="260" fill="#86efac" font-size="10.5" font-weight="700" font-family="system-ui,sans-serif">💡 ${t('Golden Rule: Export your PNG shapes EMPTY (transparent background) — Overlay Studio puts live Names, Scores & Flags on top!', 'Regla de Oro: Exporta tus PNG VACÍOS (fondo transparente) — Overlay Studio coloca encima Nombres, Puntos y Banderas en vivo.')}</text>
+        </svg>
+        <figcaption>${t('Visual map of every slot in Overlay Studio — upload only the pieces your design needs.', 'Mapa visual de todas las piezas en Overlay Studio: sube solo las que necesite tu diseño.')}</figcaption>
+      </figure>`;
+  }
+
+  function overlayStudioWorkflowDiagram(lang) {
+    const t = (en, es) => L(lang, en, es);
+    const paths = [
+      {
+        x: 18, c: '#8b5cf6', tag: t('RECOMMENDED · FASTEST', 'RECOMENDADO · RÁPIDO'),
+        title: t('1. Single P1 Wing → Auto Mirror', '1. Solo Ala P1 → Espejo P2'),
+        lines: [
+          t('• Draw ONLY Left Wing (P1) PNG', '• Diseña SOLO el Ala Izquierda (P1)'),
+          t('• App flips & clones P2 live 🪞', '• La app la clona volteada a P2 🪞'),
+          t('• Recolor P2 without Photoshop', '• Cambias color de P2 sin Photoshop'),
+          t('• Independent ← & → OBS intros', '• Intros separadas ← y → en OBS')
+        ]
+      },
+      {
+        x: 284, c: '#38bdf8', tag: t('PRO · PBRD STYLE', 'NIVEL PRO · POR CAPAS'),
+        title: t('2. Multi-Part Layers (Glove + BG)', '2. Piezas Sueltas (Guante + Sombra)'),
+        lines: [
+          t('• Export parts separately (PNG)', '• Exporta cada parte por separado'),
+          t('• Add via "+ Side / Center Piece"', '• Súbelas en "+ Pieza Lateral/Centro"'),
+          t('• Recolor EACH part live on OBS', '• Recolorea CADA parte en directo'),
+          t('• Lock silver/logos so they stay', '• Bloquea logos/tachuelas intactos')
+        ]
+      },
+      {
+        x: 550, c: '#f59e0b', tag: t('SIMPLE · ALL-IN-ONE', 'SIMPLE · TODO JUNTO'),
+        title: t('3. 1 Full 1920×1080 PNG', '3. 1 Imagen Completa 1080p'),
+        lines: [
+          t('• P1 + Center + P2 in ONE PNG', '• P1 + Centro + P2 en UN solo PNG'),
+          t('• Drop it → locks at (0,0) auto', '• Lo sueltas → se fija en (0,0) solo'),
+          t('• Click Auto-Fit for live texts', '• Pulsa Auto-Encajar para textos'),
+          t('• Note: animates as 1 single bar', '• Nota: anima como 1 bloque único')
+        ]
+      }
+    ];
+    return `
+      <figure class="tut-diagram">
+        <svg viewBox="0 0 820 212" role="img" aria-label="${t('3 Practical Ways to Build Your Custom Scorebar', '3 Formas Prácticas de Crear tu Marcador Custom')}">
+          <rect width="820" height="212" rx="12" fill="#0b101d" stroke="#24314c" stroke-width="1.5"/>
+          <text x="20" y="27" fill="#f8fafc" font-size="13" font-weight="800" font-family="system-ui,sans-serif">🧭 ${t('Pick the Easiest Path for Your Artwork (All 3 Work 100% Live in OBS)', 'Elige el Camino Más Cómodo para tu Diseño (Los 3 Funcionan 100% en OBS)')}</text>
+          ${paths.map(p => `
+            <rect x="${p.x}" y="42" width="252" height="154" rx="9" fill="#131c31" stroke="${p.c}" stroke-width="1.6"/>
+            <rect x="${p.x + 12}" y="53" width="156" height="17" rx="8" fill="${p.c}" fill-opacity="0.22"/>
+            <text x="${p.x + 20}" y="65" fill="${p.c}" font-size="9" font-weight="900" font-family="system-ui,sans-serif">${p.tag}</text>
+            <text x="${p.x + 12}" y="89" fill="#ffffff" font-size="12" font-weight="800" font-family="system-ui,sans-serif">${p.title}</text>
+            <line x1="${p.x + 12}" y1="98" x2="${p.x + 240}" y2="98" stroke="#24314c"/>
+            <text x="${p.x + 12}" y="118" fill="#e2e8f0" font-size="10.2" font-family="system-ui,sans-serif">${p.lines[0]}</text>
+            <text x="${p.x + 12}" y="138" fill="#cbd5e1" font-size="10.2" font-family="system-ui,sans-serif">${p.lines[1]}</text>
+            <text x="${p.x + 12}" y="158" fill="#cbd5e1" font-size="10.2" font-family="system-ui,sans-serif">${p.lines[2]}</text>
+            <text x="${p.x + 12}" y="178" fill="#94a3b8" font-size="10" font-family="system-ui,sans-serif">${p.lines[3]}</text>
+          `).join('')}
+        </svg>
+        <figcaption>${t('Not sure which one to pick? Start with Option 1 (upload only P1 Wing) — you can always add extra layers later!', '¿Dudas cuál elegir? Empieza por la Opción 1 (subir solo Ala P1): siempre puedes añadir más capas luego.')}</figcaption>
+      </figure>`;
+  }
+
+  function overlayStudioRecolorDiagram(lang) {
+    const t = (en, es) => L(lang, en, es);
+    const modes = [
+      { x: 18,  c: '#94a3b8', title: 'Original', desc1: t('Untouched PNG colors', 'Colores intactos del PNG'), desc2: t('Logos, metallic studs', 'Logos, tachuelas, cromos') },
+      { x: 218, c: '#a78bfa', title: t('🎨 3D Color (Best)', '🎨 Color 3D (Ideal)'), desc1: t('Keeps 3D shading & light', 'Conserva luces y volumen 3D'), desc2: t('Gloves, bevels, dark bars', 'Guantes, biseles, degradados') },
+      { x: 418, c: '#38bdf8', title: t('💧 Alpha Fill', '💧 Tinte Alfa'), desc1: t('Flat solid silhouette tint', 'Color plano uniforme en alfa'), desc2: t('Name shadows, flat strips', 'Sombras planas, líneas limpias') },
+      { x: 618, c: '#f59e0b', title: t('🌈 Hue Shift', '🌈 Tono (Hue)'), desc1: t('Rotates color accent only', 'Rota solo el color acento'), desc2: t('Dark bar + neon stripe', 'Barra negra + raya de color') }
+    ];
+    return `
+      <figure class="tut-diagram">
+        <svg viewBox="0 0 820 176" role="img" aria-label="${t('4 Live Recolor Modes for Custom PNG Pieces', '4 Modos de Recoloreado en Vivo para Piezas PNG')}">
+          <rect width="820" height="176" rx="12" fill="#0b101d" stroke="#24314c" stroke-width="1.5"/>
+          <text x="20" y="27" fill="#f8fafc" font-size="13" font-weight="800" font-family="system-ui,sans-serif">🎨 ${t('Which Recolor Mode Should I Use on Each PNG Piece?', '¿Qué Modo de Recoloreado Conviene Usar en Cada Pieza PNG?')}</text>
+          ${modes.map(m => `
+            <rect x="${m.x}" y="42" width="186" height="84" rx="8" fill="#131c31" stroke="${m.c}" stroke-width="1.5"/>
+            <text x="${m.x + 12}" y="65" fill="#ffffff" font-size="12" font-weight="800" font-family="system-ui,sans-serif">${m.title}</text>
+            <text x="${m.x + 12}" y="88" fill="#e2e8f0" font-size="10.2" font-family="system-ui,sans-serif">${m.desc1}</text>
+            <text x="${m.x + 12}" y="109" fill="${m.c}" font-size="9.8" font-weight="700" font-family="system-ui,sans-serif">→ ${m.desc2}</text>
+          `).join('')}
+          <rect x="18" y="138" width="784" height="26" rx="6" fill="rgba(139,92,246,0.14)" stroke="rgba(167,139,250,0.42)"/>
+          <text x="32" y="155" fill="#ddd6fe" font-size="10.5" font-weight="700" font-family="system-ui,sans-serif">🔗 ${t('Color Link: Bind any piece to P1 Primary, P2 Primary, Surface BG, Center/FT, Own Color — or 🔒 Lock Original Art so Style Studio never tints it!', 'Enlace de Color: Vincula cada pieza a J1 Primario, J2 Primario, Fondo, Centro/FT, Color Propio — o 🔒 Mantener Arte Original para no teñirla nunca.')}</text>
+        </svg>
+        <figcaption>${t('Combine Color 3D on main plates + Lock Original on logos/studs for instant tournament re-theming.', 'Combina Color 3D en tus placas + Mantener Arte Original en logos/tachuelas para cambiar de tema en 1 clic.')}</figcaption>
+      </figure>`;
+  }
+
   window.FGC_TUTORIAL_DIAGRAMS = {
     liveBroadcastTimeline,
     broadcastModesMatrix,
@@ -400,6 +543,9 @@
     audioRoutingDiagram,
     vsModesDiagram,
     bracketsFlowDiagram,
-    resultsFormatsDiagram
+    resultsFormatsDiagram,
+    overlayStudioAnatomyDiagram,
+    overlayStudioWorkflowDiagram,
+    overlayStudioRecolorDiagram
   };
 })();

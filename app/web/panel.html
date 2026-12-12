@@ -6,6 +6,8 @@
 <title>Control Panel — FGC Open Scorebars</title>
 <link rel="icon" type="image/svg+xml" href="assets/brand/fgc-open-scorebars-icon.svg" />
 <link rel="stylesheet" href="css/panel.css" />
+<link rel="stylesheet" href="css/custom-overlays.css" />
+<link rel="stylesheet" href="css/custom-studio.css" />
 </head>
 <body>
 
@@ -26,6 +28,7 @@
       <button type="button" data-ws="brackets">🌿 Brackets</button>
       <button type="button" data-ws="results">🏅 Results</button>
       <button type="button" data-ws="tournaments">🏆 Tournaments <span class="ws-badge" id="trn-ws-badge">Sync</span></button>
+      <button type="button" data-ws="overlay-studio" class="ws-studio-pill">🎨 Overlay Studio</button>
     </nav>
 
     <!-- SYSTEM STATUS & UTILITY TRAY -->
@@ -35,7 +38,7 @@
         <span id="conn-text">Connecting...</span>
         <span class="status-info-ic" aria-hidden="true">ⓘ</span>
       </button>
-      <button type="button" class="ver-pill" id="btn-update-pill" title="Check application version &amp; updates">v2.9.1</button>
+      <button type="button" class="ver-pill" id="btn-update-pill" title="Check application version &amp; updates">v3.0.0</button>
       <div class="lang-switch" id="seg-lang" role="group" aria-label="Language" title="Switch interface language (English / Español)">
         <span class="lang-globe" aria-hidden="true" data-no-i18n>🌐</span>
         <button type="button" data-lang="en" class="active-lang" aria-pressed="true" data-no-i18n>EN</button>
@@ -674,6 +677,13 @@
 
     <!-- TAB 1: VISUAL STYLE STUDIO -->
     <div class="tab-pane active" id="tab-tweaks">
+      <div id="sb-custom-ov-banner" style="display:none;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:9px 12px;margin-bottom:10px;border-radius:9px;background:linear-gradient(135deg,rgba(99,102,241,0.18),rgba(15,20,36,0.94));border:1px solid rgba(167,139,250,0.52);">
+        <div style="display:flex;flex-direction:column;gap:2px;min-width:0;flex:1;">
+          <strong id="sb-custom-ov-banner-title" style="font-size:12px;color:#e9d5ff;">🎨 Custom Overlay Active</strong>
+          <span style="font-size:11px;color:#cbd5e1;line-height:1.35;">Fonts, Colors, Reactive Accents, Scale, Y-Offset &amp; Wing Spread react live below. Click or drag elements in the preview above, or edit artwork in Overlay Studio.</span>
+        </div>
+        <button type="button" id="btn-sb-edit-active-custom" class="primary" style="padding:6px 12px;font-size:11.5px;white-space:nowrap;">✏️ Edit in Overlay Studio</button>
+      </div>
       <div class="studio-module-head">
         <div class="studio-mh-left">
           <span class="studio-mh-badge">✨ STYLE STUDIO</span>
@@ -708,10 +718,13 @@
               <button type="button" data-val="solid">⬛ Solid</button>
               <button type="button" data-val="glass">🧊 Frosted Glass</button>
               <button type="button" data-val="metallic">⚙️ Metallic</button>
+              <button type="button" data-val="transparent" title="100% transparent plates — display floating text, scores &amp; flags directly on top of your own art in OBS">👻 Transparent</button>
               <button type="button" data-val="theme">🎨 Theme BG</button>
             </div>
           </div>
         </div>
+
+        <div id="sb-custom-ov-pieces-bar" class="co-sb-pieces-bar" style="display:none;"></div>
 
         <label id="palette-strip-label">Quick Gradient Palettes (1-click)</label>
         <div class="palette-strip" id="palette-strip"></div>
@@ -756,7 +769,7 @@
 
               <div id="wrap-bgAlpha" style="margin-top:8px;">
                 <div class="slider-head"><span id="lbl-bgAlpha">Background Opacity</span><b id="val-bgAlpha">94%</b></div>
-                <input type="range" id="rng-bgAlpha" min="25" max="100" step="1" value="94" />
+                <input type="range" id="rng-bgAlpha" min="0" max="100" step="1" value="94" />
               </div>
             </div>
 
@@ -2069,6 +2082,7 @@
       </div>
       <div class="filter-tabs" id="theme-filters">
         <button class="active-chip" data-cat="all">All</button>
+        <button data-cat="custom-overlays" id="btn-sb-custom-ov-tab" style="border-color:rgba(167,139,250,0.5);color:#ddd6fe;">🎨 Custom</button>
         <button data-cat="my-presets" id="btn-sb-my-presets-tab" class="my-presets-pill">★ My Presets</button>
         <button data-cat="1v1">👤 1v1</button>
         <button data-cat="2v2">👥 2v2 / Doubles</button>
@@ -2146,7 +2160,7 @@
           </div>
         </div>
         <div class="vs-preview-stage">
-          <iframe id="vs-preview-frame" src="vs.html?preview=1"></iframe>
+          <iframe id="vs-preview-frame" src="about:blank" data-lazy-src="vs.html?preview=1"></iframe>
         </div>
         <!-- LIVE INTERACTIVE ELEMENT INSPECTOR BREADCRUMB -->
         <div class="vs-sel-bar" id="vs-sel-bar">
@@ -3033,7 +3047,7 @@
 
             <div class="vs-pc-render-row">
               <div class="vs-pc-mini-field" style="flex:1.3;min-width:170px;">
-                <label for="vs-pc-game">🎮 Active Game / Pack <button type="button" id="btn-vs-pc-allgames" class="mini-tool-btn" style="margin-left:4px;padding:1px 6px;font-size:9.5px;">240+ Games</button></label>
+                <label for="vs-pc-game">🎮 Active Game / Pack <button type="button" id="btn-vs-pc-allgames" class="mini-tool-btn" style="margin-left:4px;padding:1px 6px;font-size:9.5px;" title="Refresh full community catalog from GitHub">🔄 189+ Games</button></label>
                 <select id="vs-pc-game"></select>
               </div>
               <div class="vs-pc-mini-field" id="vs-pc-pack-wrap" style="flex:1.1;min-width:155px;">
@@ -3525,8 +3539,11 @@
 
             <div class="asset-mgr-controls">
               <div>
-                <label for="vs-game-select">Active Game / Custom Pack <button type="button" id="btn-load-all-games" class="mini-tool-btn" style="margin-left:6px;">Load All 240+ Games</button></label>
-                <select id="vs-game-select"></select>
+                <label for="vs-game-select">Active Game / Custom Pack <button type="button" id="btn-load-all-games" class="mini-tool-btn" style="margin-left:6px;" title="Refresh live community catalog (189+ games) from GitHub">🔄 Refresh Catalog</button></label>
+                <div style="display:flex;gap:5px;align-items:center;">
+                  <input type="text" id="vs-game-filter" placeholder="🔍 Filter game (KOF, Skullgirls, 3rd Strike...)" style="width:155px;flex-shrink:0;padding:5px 8px;font-size:11.5px;height:33px;" />
+                  <select id="vs-game-select" style="flex:1;min-width:0;"></select>
+                </div>
               </div>
               <div id="vs-pack-select-wrap">
                 <label for="vs-pack-select">Render Art Pack</label>
@@ -3755,7 +3772,7 @@
           <button type="button" class="ws-tutorial-btn bk-ctx-tut-btn" data-tutorial-open="brackets" title="Open interactive Brackets Tutorial (Top 8/16/32, Pools, Round Robin, Standings, Entrants, Draft/Live, Style Studio)">📘 TUTORIAL</button>
         </div>
         <div class="vs-preview-stage">
-          <iframe id="brackets-preview-frame" src="brackets.html?preview=1"></iframe>
+          <iframe id="brackets-preview-frame" src="about:blank" data-lazy-src="brackets.html?preview=1"></iframe>
         </div>
         <div class="vs-sel-bar">
           <span class="vs-sel-pill" id="bk-sel-hint">🛡️ Safe Preview Mode: switching views, Top 8/16/32, phases, or pools previews locally — Live OBS only updates when you click 🚀 Publish to OBS</span>
@@ -4616,7 +4633,7 @@
           </div>
         </div>
         <div class="vs-preview-stage" id="res-preview-stage">
-          <iframe id="results-preview-frame" src="results.html?preview=1"></iframe>
+          <iframe id="results-preview-frame" src="about:blank" data-lazy-src="results.html?preview=1"></iframe>
         </div>
         <!-- DIRECT IMAGE FRAMING BAR -->
         <div class="vs-sel-bar" id="res-frame-bar">
@@ -5166,58 +5183,115 @@
 
         <!-- PANE 4: EVENT HEADER, LOGO & GAME PACK -->
         <div class="res-studio-pane" id="respane-header">
-          <div class="studio-grid">
-            <div class="studio-box">
-              <h3>🏷️ Event Title, Entrants &amp; Branding</h3>
-              <div class="row">
-                <div><label for="res-title">Main Title</label><input type="text" id="res-title" placeholder="TOP 8 RESULTS" maxlength="64" /></div>
-                <div><label for="res-subtitle">Subtitle / Event Name</label><input type="text" id="res-subtitle" placeholder="TOURNAMENT FINALS" maxlength="64" /></div>
-              </div>
-              <div class="row" style="margin-top:8px;">
-                <div><label for="res-entrantsCount">Entrants Badge</label><input type="text" id="res-entrantsCount" placeholder="e.g. 128" maxlength="24" /></div>
-                <div><label for="res-footerText">Footer Tag / Handle</label><input type="text" id="res-footerText" placeholder="e.g. #Tournament2026 · @YourOrg" maxlength="64" /></div>
-              </div>
-              <div style="margin-top:8px;">
-                <label for="res-qualifyBadge">1st Place Qualification Pill (Optional · e.g. QUALIFIED FOR CAPCOM CUP)</label>
-                <input type="text" id="res-qualifyBadge" placeholder="Leave blank to hide" maxlength="44" />
-              </div>
-              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;padding:8px;background:#090c14;border:1px solid var(--border);border-radius:7px;">
-                <img id="res-logo-thumb" alt="" style="display:none;width:44px;height:44px;object-fit:contain;border-radius:6px;background:#0d1018;padding:3px;border:1px solid var(--border);cursor:pointer;" title="Click to open Event Logo Studio" />
-                <div style="flex:1;min-width:120px;">
-                  <strong style="font-size:11px;display:block;">Event Logo</strong>
-                  <span id="res-logo-status" style="font-size:10.5px;color:var(--muted);">Auto-syncs with connected tournament logo</span>
+          <div class="studio-box" style="margin-bottom:10px;">
+            <h3>🏷️ Event Title, Entrants &amp; Branding</h3>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start;">
+              <div>
+                <div class="row">
+                  <div><label for="res-title">Main Title</label><input type="text" id="res-title" placeholder="TOP 8 RESULTS" maxlength="64" /></div>
+                  <div><label for="res-subtitle">Subtitle / Event Name</label><input type="text" id="res-subtitle" placeholder="TOURNAMENT FINALS" maxlength="64" /></div>
                 </div>
-                <button type="button" id="btn-res-logo-pick" class="primary" style="padding:4px 9px;font-size:11px;">🎨 Choose Logo</button>
-                <button type="button" id="btn-res-logo-upload">⬆ Upload</button>
-                <button type="button" id="btn-res-logo-clear" style="display:none;" title="Clear override (reverts to auto tournament logo)">✕</button>
-                <input type="file" id="file-res-logo" accept="image/png,image/jpeg,image/webp,image/svg+xml" style="display:none;" />
+                <div class="row" style="margin-top:8px;">
+                  <div><label for="res-entrantsCount">Entrants Badge</label><input type="text" id="res-entrantsCount" placeholder="e.g. 128" maxlength="24" /></div>
+                  <div><label for="res-footerText">Footer Tag / Handle</label><input type="text" id="res-footerText" placeholder="e.g. #Tournament2026 · @YourOrg" maxlength="64" /></div>
+                </div>
+                <div style="margin-top:8px;">
+                  <label for="res-qualifyBadge">1st Place Qualification Pill (Optional · e.g. QUALIFIED FOR CAPCOM CUP)</label>
+                  <input type="text" id="res-qualifyBadge" placeholder="Leave blank to hide" maxlength="44" />
+                </div>
               </div>
-              <div style="margin-top:8px;">
-                <div class="slider-head"><span>Event Logo Scale</span><b id="val-res-logoScale">100%</b></div>
-                <input type="range" id="rng-res-logoScale" min="50" max="180" step="5" value="100" />
+              <div>
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px;background:#090c14;border:1px solid var(--border);border-radius:7px;">
+                  <img id="res-logo-thumb" alt="" style="display:none;width:44px;height:44px;object-fit:contain;border-radius:6px;background:#0d1018;padding:3px;border:1px solid var(--border);cursor:pointer;" title="Click to open Event Logo Studio" />
+                  <div style="flex:1;min-width:120px;">
+                    <strong style="font-size:11px;display:block;">Event Logo</strong>
+                    <span id="res-logo-status" style="font-size:10.5px;color:var(--muted);">Auto-syncs with connected tournament logo</span>
+                  </div>
+                  <button type="button" id="btn-res-logo-pick" class="primary" style="padding:4px 9px;font-size:11px;">🎨 Choose Logo</button>
+                  <button type="button" id="btn-res-logo-upload">⬆ Upload</button>
+                  <button type="button" id="btn-res-logo-clear" style="display:none;" title="Clear override (reverts to auto tournament logo)">✕</button>
+                  <input type="file" id="file-res-logo" accept="image/png,image/jpeg,image/webp,image/svg+xml" style="display:none;" />
+                </div>
+                <div style="margin-top:10px;">
+                  <div class="slider-head"><span>Event Logo Scale</span><b id="val-res-logoScale">100%</b></div>
+                  <input type="range" id="rng-res-logoScale" min="50" max="180" step="5" value="100" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- FULL MULTI-GAME CHARACTER RENDER MANAGER & CUSTOM PACKS (Same Studio Power as VS Splash!) -->
+          <div class="asset-mgr-box" style="margin-top:0;">
+            <div class="asset-mgr-head">
+              <div>
+                <strong style="font-size:12px;color:#c4b5fd;">📦 Multi-Game Character Render Manager &amp; Custom Packs (Offline)</strong>
+                <div style="font-size:11px;color:var(--muted);">Choose the game &amp; art pack used for all Top 8 / Winner 1P renders, auto-download official packs, upload custom PNGs, or manage reusable Custom Packs.</div>
+              </div>
+              <span class="designs-count-pill" id="res-cache-status">Loading catalog...</span>
+            </div>
+
+            <div class="asset-mgr-controls">
+              <div>
+                <label for="res-game-select">Active Game / Custom Pack <button type="button" id="btn-res-load-all-games" class="mini-tool-btn" style="margin-left:6px;" title="Refresh live community catalog (189+ games) from GitHub">🔄 Refresh Catalog</button></label>
+                <div style="display:flex;gap:5px;align-items:center;">
+                  <input type="text" id="res-game-filter" placeholder="🔍 Filter game (KOF, Skullgirls, 3rd Strike...)" style="width:155px;flex-shrink:0;padding:5px 8px;font-size:11.5px;height:33px;" />
+                  <select id="res-game-select" style="flex:1;min-width:0;"></select>
+                </div>
+              </div>
+              <div id="res-pack-select-wrap">
+                <label for="res-pack-select">Render Art Pack</label>
+                <select id="res-pack-select"></select>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:flex-end;">
+                <button type="button" id="btn-res-dl-pack" class="primary" style="height:33px;">⬇ Download Full Pack</button>
+                <button type="button" id="btn-res-upload-custom-char" style="height:33px;" title="Upload a custom PNG/WebP/JPG/SVG for an existing or brand-new character">⬆ Custom PNG</button>
+                <button type="button" id="btn-res-open-bulk-import" class="primary" style="height:33px;background:linear-gradient(135deg,#7c3aed,#4f46e5);border-color:#8b5cf6;" title="Bulk-import a whole folder or multiple character images into a Custom Pack or active game">📁 Import Folder</button>
+                <button type="button" id="btn-res-sync-game" style="height:33px;" title="Sync game &amp; render pack with VS Splash">🔄 Match VS</button>
+                <button type="button" id="btn-res-clear-pack" style="height:33px;" title="Clear local disk cache for this official pack">🗑</button>
               </div>
             </div>
 
-            <div class="studio-box">
-              <h3>🎮 Game &amp; Character Render Pack</h3>
-              <p style="font-size:11px;color:var(--muted);margin-bottom:8px;">
-                Choose the game &amp; art pack used for all 8 character renders on the Results screen (uses the same local offline cache as VS Splash).
-              </p>
-              <div class="row">
-                <div>
-                  <label for="res-game-select">Game Roster</label>
-                  <select id="res-game-select"></select>
+            <!-- LOCAL CUSTOM PACKS STRIP (SHARED WITH VS SPLASH & SCOREBARS) -->
+            <div class="cp-section" id="res-custom-packs-section">
+              <div class="cp-section-head">
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <strong style="font-size:11.5px;color:#e9d5ff;">✨ My Custom Packs</strong>
+                  <span class="designs-count-pill" id="res-custom-packs-count">0 packs</span>
+                  <span style="font-size:10.5px;color:var(--muted);">Reusable in Results, VS Splash 1v1, Matchups 2×2 &amp; Scorebar (100% offline).</span>
                 </div>
-                <div>
-                  <label for="res-pack-select">Render Art Pack</label>
-                  <select id="res-pack-select"></select>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                  <button type="button" id="btn-res-new-custom-pack" class="mini-tool-btn">➕ New Custom Pack</button>
                 </div>
               </div>
-              <div style="display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap;">
-                <button type="button" id="btn-res-sync-game">🔄 Match VS Splash Game</button>
-                <span id="res-roster-status" style="font-size:11px;color:var(--muted);">Ready</span>
-              </div>
+              <div class="cp-cards-grid" id="res-custom-packs-list"></div>
             </div>
+
+            <div class="asset-progress" id="res-dl-progress">
+              <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted);">
+                <span id="res-dl-text">Downloading...</span>
+                <b id="res-dl-pct" style="color:#fff;">0%</b>
+              </div>
+              <div class="asset-progress-track"><div class="asset-progress-fill" id="res-dl-fill"></div></div>
+            </div>
+
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:6px;">
+              <input type="text" id="res-roster-search" placeholder="🔍 Filter game roster &amp; quick-assign to Top 8..." style="max-width:300px;padding:5px 9px;font-size:12px;" />
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                <span style="font-size:10.5px;color:var(--muted);font-weight:700;">Assign to slot:</span>
+                <div class="seg-bar" id="seg-res-assign-slot" style="padding:2px;gap:2px;">
+                  <button type="button" data-slot="0" class="active-chip" style="padding:2px 7px;font-size:10.5px;">#1</button>
+                  <button type="button" data-slot="1" style="padding:2px 7px;font-size:10.5px;">#2</button>
+                  <button type="button" data-slot="2" style="padding:2px 7px;font-size:10.5px;">#3</button>
+                  <button type="button" data-slot="3" style="padding:2px 7px;font-size:10.5px;">#4</button>
+                  <button type="button" data-slot="4" style="padding:2px 7px;font-size:10.5px;">#5</button>
+                  <button type="button" data-slot="5" style="padding:2px 7px;font-size:10.5px;">#6</button>
+                  <button type="button" data-slot="6" style="padding:2px 7px;font-size:10.5px;">#7</button>
+                  <button type="button" data-slot="7" style="padding:2px 7px;font-size:10.5px;">#8</button>
+                </div>
+              </div>
+              <span id="res-pack-source-note" style="font-size:10px;color:var(--muted);">Source: community <code>StreamHelperAssets</code> · cached locally in <code>data/assets/</code></span>
+            </div>
+            <div class="roster-strip" id="res-roster-strip"></div>
           </div>
         </div>
         </div>
@@ -5251,6 +5325,15 @@
         <div class="vs-design-grid" id="res-design-grid"></div>
       </div>
     </aside>
+  </div>
+</div>
+
+<!-- =========================================================================
+     WORKSPACE 6: OVERLAY STUDIO (Custom Scorebar Designer — Easy & Pro Modes)
+     ========================================================================= -->
+<div class="workspace-view" id="ws-overlay-studio">
+  <div class="co-ws-container">
+    <div id="custom-studio-mount"></div>
   </div>
 </div>
 
@@ -5521,7 +5604,7 @@
       <div class="upd-ver-grid">
         <div class="upd-ver-card">
           <small>Installed Version</small>
-          <strong id="upd-cur-ver">v2.9.1</strong>
+          <strong id="upd-cur-ver">v3.0.0</strong>
         </div>
         <div class="upd-ver-card">
           <small>Latest on GitHub</small>
@@ -5997,8 +6080,11 @@
 <script src="js/panel/qr.js"></script>
 <script src="js/core/custom-fonts.js"></script>
 <script src="js/core/audio-engine.js"></script>
+<script src="js/core/custom-overlay-engine.js"></script>
+<script src="js/panel/panel-custom-studio.js"></script>
 <script src="js/panel/i18n.js"></script>
 <script src="js/panel/panel-app.js"></script>
+<script src="js/panel/panel-perf.js"></script>
 <script src="js/panel/panel-team-battle.js"></script>
 <script src="js/panel/panel-presets.js"></script>
 <script src="js/panel/panel-audio.js"></script>

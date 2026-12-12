@@ -737,6 +737,28 @@
           <rect x="538" y="0" width="6" height="40" fill="#000000"/>
         </svg>`,
       centerSvg: ''
+    }),
+
+    /* =========================================================================
+       TEKKEN 8: VOLT DIAMOND — Precision 45° Hollow Metallic Round-Orb Brackets
+       Exact parallelogram (y=38..68) framing all 3 Tekken 8 round orbs with
+       1.5px top/bottom air, flush to hexagon's lower-inner 45° face & lifebar!
+       ========================================================================= */
+    't8-volt-diamond': () => ({
+      stageSvg: '',
+      p1Svg: `
+        <svg class="vd-orb-svg vd-orb-p1" viewBox="0 0 204 30" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+          <polygon points="31,1.2 202,1.2 174.5,28.8 3.5,28.8" fill="none" stroke="rgba(6, 12, 24, 0.78)" stroke-width="3.2" stroke-linejoin="miter"/>
+          <polygon points="31,1.2 202,1.2 174.5,28.8 3.5,28.8" fill="none" stroke="var(--vd-orb-rim, rgba(220, 234, 246, 0.94))" stroke-width="1.5" stroke-linejoin="miter"/>
+          <polygon points="32.2,2.7 198.6,2.7 173.3,27.3 6.9,27.3" fill="none" stroke="rgba(6, 12, 24, 0.62)" stroke-width="1.1" stroke-linejoin="miter"/>
+        </svg>`,
+      p2Svg: `
+        <svg class="vd-orb-svg vd-orb-p2" viewBox="0 0 204 30" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+          <polygon points="173,1.2 2,1.2 29.5,28.8 200.5,28.8" fill="none" stroke="rgba(6, 12, 24, 0.78)" stroke-width="3.2" stroke-linejoin="miter"/>
+          <polygon points="173,1.2 2,1.2 29.5,28.8 200.5,28.8" fill="none" stroke="var(--vd-orb-rim, rgba(220, 234, 246, 0.94))" stroke-width="1.5" stroke-linejoin="miter"/>
+          <polygon points="171.8,2.7 5.4,2.7 30.7,27.3 197.1,27.3" fill="none" stroke="rgba(6, 12, 24, 0.62)" stroke-width="1.1" stroke-linejoin="miter"/>
+        </svg>`,
+      centerSvg: ''
     })
   };
 

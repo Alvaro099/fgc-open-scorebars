@@ -167,6 +167,52 @@
       </div>`;
   }
 
+  function renderMediaGallery(media, lang) {
+    if (!Array.isArray(media) || !media.length) return '';
+    const zoomHint = lang === 'es' ? '🔍 Clic para ampliar' : '🔍 Click to enlarge';
+    return `
+      <div class="tut-media-grid ${media.length === 1 ? 'is-single' : ''}">
+        ${media.map(m => {
+          const cap = pickLoc(m.caption, lang);
+          const bdg = m.badge ? pickLoc(m.badge, lang) : (m.kind === 'gif' ? 'GIF' : '');
+          return `
+            <figure class="tut-media-card" data-tut-zoom-src="${esc(m.src)}" data-tut-zoom-cap="${esc(cap)}" title="${esc(zoomHint)}">
+              <div class="tut-media-frame">
+                ${bdg ? `<span class="tut-media-badge ${m.kind === 'gif' ? 'is-gif' : ''}">${esc(bdg)}</span>` : ''}
+                <img src="${esc(m.src)}" alt="${esc(cap)}" loading="lazy" />
+                <span class="tut-media-zoom-pill">${esc(zoomHint)}</span>
+              </div>
+              ${cap ? `<figcaption>${esc(cap)}</figcaption>` : ''}
+            </figure>`;
+        }).join('')}
+      </div>`;
+  }
+
+  function openMediaLightbox(src, caption) {
+    if (!src) return;
+    let lb = document.getElementById('tut-media-lightbox');
+    if (!lb) {
+      lb = document.createElement('div');
+      lb.id = 'tut-media-lightbox';
+      lb.className = 'tut-lightbox';
+      lb.innerHTML = `
+        <div class="tut-lightbox-inner">
+          <button type="button" class="tut-lightbox-close" aria-label="Close">✕</button>
+          <img id="tut-lb-img" alt="" />
+          <p id="tut-lb-cap"></p>
+        </div>`;
+      lb.addEventListener('click', (e) => {
+        if (e.target === lb || e.target.closest('.tut-lightbox-close')) lb.classList.remove('open');
+      });
+      document.body.appendChild(lb);
+    }
+    const img = lb.querySelector('#tut-lb-img');
+    const cap = lb.querySelector('#tut-lb-cap');
+    if (img) { img.src = src; img.alt = caption || ''; }
+    if (cap) { cap.textContent = caption || ''; cap.style.display = caption ? 'block' : 'none'; }
+    lb.classList.add('open');
+  }
+
   function renderTopicCard(topic, lang, ui) {
     const title = pickLoc(topic.title, lang);
     const badge = topic.badge ? `<span class="tut-topic-badge">${esc(pickLoc(topic.badge, lang))}</span>` : '';
@@ -179,6 +225,7 @@
     const tips = pickLoc(topic.tips, lang);
     const warnings = pickLoc(topic.warnings, lang);
     const diagramHtml = topic.diagram ? renderDiagram(topic.diagram, lang) : '';
+    const mediaHtml = Array.isArray(topic.media) && topic.media.length ? renderMediaGallery(topic.media, lang) : '';
     const urlsHtml = Array.isArray(topic.urls) && topic.urls.length ? renderUrlList(topic.urls, lang, ui) : '';
     const checklistHtml = Array.isArray(topic.checklist) && topic.checklist.length ? renderChecklist(topic.checklist, lang, ui) : '';
 
@@ -196,6 +243,7 @@
           </div>` : ''}
 
         ${diagramHtml}
+        ${mediaHtml}
         ${urlsHtml}
 
         ${Array.isArray(steps) && steps.length ? `
@@ -496,6 +544,12 @@
         setTimeout(() => { copyBtn.textContent = orig; }, 1400);
         return;
       }
+
+      const zoomCard = e.target.closest('[data-tut-zoom-src]');
+      if (zoomCard) {
+        openMediaLightbox(zoomCard.dataset.tutZoomSrc, zoomCard.dataset.tutZoomCap || '');
+        return;
+      }
     });
 
     modal.addEventListener('change', (e) => {
@@ -547,8 +601,10 @@
     });
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && modal.classList.contains('open')) {
-        close();
+      if (e.key === 'Escape') {
+        const lb = document.getElementById('tut-media-lightbox');
+        if (lb && lb.classList.contains('open')) { lb.classList.remove('open'); return; }
+        if (modal.classList.contains('open')) close();
       }
     });
   }

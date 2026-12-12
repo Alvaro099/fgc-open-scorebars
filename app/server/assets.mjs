@@ -12,19 +12,55 @@ import path from 'node:path';
 const RAW_BASE = 'https://raw.githubusercontent.com/joaorb64/StreamHelperAssets/main';
 
 export const FEATURED_GAMES = [
-  { id: 'tekken8', name: 'Tekken 8',                          defaultPack: 'full', packs: ['full', 'vs_renders', 'costume_select'] },
-  { id: 'sf6',     name: 'Street Fighter 6',                  defaultPack: 'full', packs: ['full', 'versus_screen', 'art', 'comic', 'chibi', 'pixel_art'] },
-  { id: 'ggst',    name: 'Guilty Gear -STRIVE-',              defaultPack: 'full', packs: ['full', 'chibi'] },
-  { id: 'riotpl',  name: '2XKO',                              defaultPack: 'full', packs: ['full', 'lol'] },
-  { id: 'ffcotw',  name: 'Fatal Fury: City of the Wolves',    defaultPack: 'full', packs: ['full'] },
-  { id: 'gbvsr',   name: 'Granblue Fantasy Versus: Rising',   defaultPack: 'full', packs: ['full'] },
-  { id: 'dnfduel', name: 'DNF Duel',                          defaultPack: 'full', packs: ['full', 'mobile'] },
-  { id: 'dbfz',    name: 'Dragon Ball FighterZ',              defaultPack: 'full', packs: ['full'] },
-  { id: 'uni2',    name: 'Under Night In-Birth II [Sys:Celes]', defaultPack: 'full', packs: ['full', 'chibi'] },
-  { id: 'umvc3',   name: 'Ultimate Marvel vs. Capcom 3',      defaultPack: 'full', packs: ['full'] },
-  { id: 'mk1',     name: 'Mortal Kombat 1',                   defaultPack: 'full', packs: ['full', 'portrait', 'costume'] },
-  { id: 'altfg',   name: 'Avatar Legends: The Fighting Game', defaultPack: 'full', packs: ['full', 'art', 'support'] },
-  { id: 'ssbu',    name: 'Super Smash Bros. Ultimate',        defaultPack: 'full', packs: ['full', 'vs_renders', 'portrait', 'mural_art'] }
+  // Modern Majors & Headliners
+  { id: 'tekken8',        name: 'Tekken 8',                                 defaultPack: 'full',   packs: ['full', 'vs_renders', 'costume_select'] },
+  { id: 'sf6',            name: 'Street Fighter 6',                         defaultPack: 'full',   packs: ['full', 'versus_screen', 'art', 'comic', 'chibi', 'pixel_art'] },
+  { id: 'ggst',           name: 'Guilty Gear -STRIVE-',                     defaultPack: 'full',   packs: ['full', 'chibi'] },
+  { id: 'riotpl',         name: '2XKO',                                     defaultPack: 'full',   packs: ['full', 'lol'] },
+  { id: 'ffcotw',         name: 'Fatal Fury: City of the Wolves',           defaultPack: 'full',   packs: ['full'] },
+  { id: 'kofxv',          name: 'The King of Fighters XV',                  defaultPack: 'full',   packs: ['full'] },
+  { id: 'gbvsr',          name: 'Granblue Fantasy Versus: Rising',          defaultPack: 'full',   packs: ['full'] },
+  { id: 'uni2',           name: 'Under Night In-Birth II [Sys:Celes]',      defaultPack: 'full',   packs: ['full', 'chibi'] },
+  { id: 'mk1',            name: 'Mortal Kombat 1',                          defaultPack: 'full',   packs: ['full', 'portrait', 'costume'] },
+  { id: 'ssbu',           name: 'Super Smash Bros. Ultimate',               defaultPack: 'full',   packs: ['full', 'vs_renders', 'portrait', 'mural_art'] },
+  { id: 'roa2',           name: 'Rivals of Aether II',                      defaultPack: 'full',   packs: ['full', 'art', 'costume', 'css', 'profile'] },
+  { id: 'mtfs',           name: 'Marvel Tōkon: Fighting Souls',             defaultPack: 'full',   packs: ['full', 'costume', 'stand'] },
+  { id: 'hxhnxi',         name: 'Hunter × Hunter: Nen × Impact',            defaultPack: 'full',   packs: ['full'] },
+  { id: 'invs',           name: 'Invincible VS',                            defaultPack: 'full',   packs: ['full'] },
+  { id: 'vf6',            name: 'Virtua Fighter Crossroads',                defaultPack: 'full',   packs: ['full'] },
+  { id: 'altfg',          name: 'Avatar Legends: The Fighting Game',        defaultPack: 'full',   packs: ['full', 'art', 'support'] },
+  // Beloved FGC Staples, Anime & Tag Fighters
+  { id: 'sg',             name: 'Skullgirls: 2nd Encore+',                  defaultPack: 'full',   packs: ['full'] },
+  { id: 'mbtl',           name: 'Melty Blood: Type Lumina',                 defaultPack: 'full',   packs: ['full', 'full_website', 'tsukihime'] },
+  { id: 'bbcf',           name: 'BlazBlue: Central Fiction',                defaultPack: 'full',   packs: ['full'] },
+  { id: 'bbtag',          name: 'BlazBlue Cross Tag Battle',                defaultPack: 'full',   packs: ['full'] },
+  { id: 'dbfz',           name: 'Dragon Ball FighterZ',                     defaultPack: 'full',   packs: ['full'] },
+  { id: 'umvc3',          name: 'Ultimate Marvel vs. Capcom 3',             defaultPack: 'full',   packs: ['full'] },
+  { id: 'dnfduel',        name: 'DNF Duel',                                 defaultPack: 'full',   packs: ['full', 'mobile'] },
+  { id: 'sc6',            name: 'SoulCalibur VI',                           defaultPack: 'full',   packs: ['full'] },
+  { id: 'samsho2019',     name: 'Samurai Shodown (2019)',                   defaultPack: 'full',   packs: ['full'] },
+  { id: 'killerinstinct', name: 'Killer Instinct (2013)',                   defaultPack: 'full',   packs: ['full'] },
+  { id: 'p4au',           name: 'Persona 4 Arena Ultimax',                  defaultPack: 'full',   packs: ['full', 'top8'] },
+  { id: 'doa6',           name: 'Dead or Alive 6',                          defaultPack: 'full',   packs: ['full'] },
+  { id: 'pbrave',         name: 'Pocket Bravery',                           defaultPack: 'full',   packs: ['full', 'victory', 'defeat'] },
+  { id: 'idols',          name: 'Idol Showdown: Next Fes',                  defaultPack: 'full',   packs: ['full', 'art'] },
+  { id: 'prbftg',         name: 'Power Rangers: Battle for the Grid',       defaultPack: 'full',   packs: ['full'] },
+  { id: 'bh',             name: 'Brawlhalla',                               defaultPack: 'full',   packs: ['full'] },
+  // Legendary Retro & Classic Tournament Titles
+  { id: 'sf3ts',          name: 'Street Fighter III: 3rd Strike',           defaultPack: 'full',   packs: ['full', 'full_new', 'portrait'] },
+  { id: 'mvc2',           name: 'Marvel vs. Capcom 2',                      defaultPack: 'full',   packs: ['full'] },
+  { id: 'ssf2x',          name: 'Super Street Fighter II Turbo',            defaultPack: 'full',   packs: ['full', 'hyper_full', 'remix_sprite'] },
+  { id: 'usfiv',          name: 'Ultra Street Fighter IV',                  defaultPack: 'full',   packs: ['full'] },
+  { id: 'ssbm',           name: 'Super Smash Bros. Melee',                  defaultPack: 'full',   packs: ['full', 'portrait'] },
+  { id: 'kof02um',        name: 'The King of Fighters 2002: Unlimited Match', defaultPack: 'full', packs: ['full', 'full_win'] },
+  { id: 'kof98umfe',      name: 'The King of Fighters \'98 UM Final Edition', defaultPack: 'mobile', packs: ['mobile'] },
+  { id: 'kofxiii',        name: 'The King of Fighters XIII',                defaultPack: 'full',   packs: ['full', 'portrait'] },
+  { id: 'garoumotw',      name: 'Garou: Mark of the Wolves',                defaultPack: 'full',   packs: ['full', 'portrait'] },
+  { id: 'ggxrd2',         name: 'Guilty Gear Xrd REV 2',                    defaultPack: 'full',   packs: ['full'] },
+  { id: 'ggxxacpr',       name: 'Guilty Gear XX Accent Core Plus R',        defaultPack: 'full',   packs: ['full'] },
+  { id: 'vsav',           name: 'Vampire Savior',                           defaultPack: 'full',   packs: ['full', 'full_new', 'portrait'] },
+  { id: 'mbaacc',         name: 'Melty Blood Actress Again Current Code',   defaultPack: 'full',   packs: ['full', 'banner'] },
+  { id: 'tekken7',        name: 'Tekken 7',                                 defaultPack: 'full',   packs: ['full'] }
 ];
 
 const FALLBACK_T8_ROSTER = [
@@ -140,14 +176,14 @@ export function createAssetManager(dataDir) {
     }
   }
 
-  async function getFullRemoteIndex() {
-    if (remoteCatalogCache) return remoteCatalogCache;
+  async function getFullRemoteIndex(forceRefresh = false) {
+    if (remoteCatalogCache && !forceRefresh) return remoteCatalogCache;
     try {
-      const idx = await fetchRemoteJson('assets.json', INDEX_CACHE_FILE, 24 * 3600 * 1000);
+      const idx = await fetchRemoteJson('assets.json', INDEX_CACHE_FILE, forceRefresh ? 0 : 24 * 3600 * 1000);
       remoteCatalogCache = idx;
       return idx;
     } catch {
-      return null;
+      return remoteCatalogCache || readJsonFile(INDEX_CACHE_FILE) || null;
     }
   }
 
@@ -534,12 +570,12 @@ export function createAssetManager(dataDir) {
     };
   }
 
-  async function listGames(includeAll = false) {
-    const idx = await getFullRemoteIndex();
+  async function listGames(includeAll = true, forceRefresh = false) {
+    const idx = await getFullRemoteIndex(forceRefresh);
     const featuredIds = new Set(FEATURED_GAMES.map(g => g.id));
     const customPacks = listCustomPacks();
 
-    const EXCLUDED_PACKS = new Set(['base_files', 'stage_icon', 'variant_icon', 'webm', 'video']);
+    const EXCLUDED_PACKS = new Set(['base_files', 'stage_icon', 'stage_bg', 'variant_icon', 'webm', 'video']);
     const buildGameInfo = (id, fallbackName, fallbackPacks) => {
       const remote = idx?.[id];
       const packsObj = remote?.assets || {};

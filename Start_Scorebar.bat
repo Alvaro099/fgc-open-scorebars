@@ -52,11 +52,12 @@ echo.
 echo  Keep this window open while streaming. Press Ctrl+C to stop.
 echo.
 
-start "" "http://localhost:8787/panel.html"
 set "FGC_LAUNCHER=1"
+set "FGC_OPEN_BROWSER=1"
 
 :run_server
 node app\server\server.mjs
+set "FGC_OPEN_BROWSER=0"
 if %ERRORLEVEL% EQU 42 (
   echo.
   echo  [*] Update applied! Restarting FGC Open Scorebars server...

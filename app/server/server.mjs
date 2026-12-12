@@ -18,6 +18,7 @@ import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
+import zlib from 'node:zlib';
 import { execFile, spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { captureOverlayPng, findChromiumExecutable } from './export-png.mjs';
@@ -71,6 +72,7 @@ import { createAssetManager } from './assets.mjs';
 import { createFlagManager } from './flags-manager.mjs';
 import { createSfxManager, DEFAULT_AUDIO_STATE, normalizeAudioState, mergeAudioState } from './sfx-manager.mjs';
 import { createTeamBattleManager } from './team-battle.mjs';
+import { createCustomOverlayManager, isCustomOverlayId } from './custom-overlays.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -78,7 +80,7 @@ const ROOT_DIR = path.resolve(__dirname, '..', '..');
 const WEB_DIR = path.join(ROOT_DIR, 'app', 'web');
 const ASSETS_STATIC_DIR = path.join(ROOT_DIR, 'assets');
 
-export const APP_VERSION = '2.9.1';
+export const APP_VERSION = '3.0.0';
 const GITHUB_REPO = 'N5K-dev/fgc-open-scorebars';
 const PORT = Number(process.env.PORT || 8787);
 const HOST = process.env.HOST || '0.0.0.0';
@@ -98,6 +100,7 @@ const assets = createAssetManager(DATA_DIR);
 const flagMgr = createFlagManager(__dirname, DATA_DIR);
 const sfxMgr = createSfxManager(DATA_DIR);
 const tbMgr = createTeamBattleManager(DATA_DIR);
+const customOvMgr = createCustomOverlayManager(DATA_DIR);
 
 export const DEFAULT_VS = {
   visible: true,
@@ -414,7 +417,7 @@ export const DEFAULT_RESULTS = {
   layoutOverride: 'theme',   // 'theme' | 'winner-1p' | 'champ-left' | 'podium-top' | 'esports-grid' | 'tower-ladder' | 'top4-quad' | 'podium-3' | 'editorial-rows' | 'skew-neon' | 'crown-graffiti' | 'vertical-podium' | 'poster-rows' | 'comic-panels'
   cardStyle: 'theme',        // 'theme' | 'angled' | 'chamfer' | 'sharp' | 'glass' | 'comic' | 'minimal'
   game: 'tekken8',
-  pack: 'full',
+  pack: 'vs_renders',
   // Event Header & Branding
   title: 'TOP 8 RESULTS',
   subtitle: 'TOURNAMENT FINALS',
@@ -748,7 +751,8 @@ export const DEFAULT_STATE = {
     customColors: false,
     p1Color: '#ff6a1a',
     p2Color: '#7b5cff',
-    centerColor: '#ffd24d'
+    centerColor: '#ffd24d',
+    customPieceColorsJson: ''
   },
   layoutPos: {
     p1WingX: 0, p1WingY: 0,
@@ -1379,6 +1383,52 @@ function scheduleSessionsBroadcast() {
   sessionsBroadcastTimer.unref?.();
 }
 
+// Debounced atomic disk persistence for high-frequency slider updates (RAM + SSE stay 0ms instant!)
+let statePersistTimer = null;
+let statePersistMaxTimer = null;
+let stateDirty = false;
+
+function flushStatePersist() {
+  if (statePersistTimer) { clearTimeout(statePersistTimer); statePersistTimer = null; }
+  if (statePersistMaxTimer) { clearTimeout(statePersistMaxTimer); statePersistMaxTimer = null; }
+  if (!stateDirty) return;
+  stateDirty = false;
+  try { writeJsonAtomic(STATE_FILE, currentState, { keepBackup: true }); } catch { }
+}
+
+function scheduleStatePersist() {
+  stateDirty = true;
+  if (statePersistTimer) clearTimeout(statePersistTimer);
+  statePersistTimer = setTimeout(flushStatePersist, 150);
+  if (!statePersistMaxTimer) {
+    statePersistMaxTimer = setTimeout(flushStatePersist, 600);
+  }
+}
+
+process.on('beforeExit', flushStatePersist);
+process.on('SIGINT', () => { flushStatePersist(); process.exit(0); });
+process.on('SIGTERM', () => { flushStatePersist(); process.exit(0); });
+
+const COMPRESSIBLE_EXT = new Set(['.html', '.js', '.mjs', '.css', '.json', '.svg']);
+const GZIP_CACHE = new Map(); // cacheKey -> Buffer (max 80 entries)
+
+function getGzippedFile(fullPath, cacheKey, cb) {
+  const hit = GZIP_CACHE.get(cacheKey);
+  if (hit) return cb(null, hit);
+  fs.readFile(fullPath, (readErr, raw) => {
+    if (readErr) return cb(readErr);
+    zlib.gzip(raw, { level: 6 }, (gzErr, gzBuf) => {
+      if (gzErr) return cb(gzErr);
+      if (GZIP_CACHE.size >= 80) {
+        const oldestKey = GZIP_CACHE.keys().next().value;
+        if (oldestKey) GZIP_CACHE.delete(oldestKey);
+      }
+      GZIP_CACHE.set(cacheKey, gzBuf);
+      cb(null, gzBuf);
+    });
+  });
+}
+
 function broadcastState() {
   sseWriteAll(`event: state\ndata: ${JSON.stringify(currentState)}\n\n`);
 }
@@ -1422,6 +1472,10 @@ function broadcastTeamBattle() {
   }
 }
 
+function broadcastCustomOverlays() {
+  sseWriteAll(`event: custom-overlays\ndata: ${JSON.stringify(customOvMgr.list())}\n\n`);
+}
+
 // Keep-alive heartbeat so OBS CEF never drops the SSE socket
 setInterval(() => {
   sseWriteAll(': ping\n\n');
@@ -1437,6 +1491,7 @@ const MIME_TYPES = {
   '.png': 'image/png',
   '.jpg': 'image/jpeg',
   '.jpeg': 'image/jpeg',
+  '.gif': 'image/gif',
   '.webp': 'image/webp',
   '.ico': 'image/x-icon',
   '.ttf': 'font/ttf',
@@ -1518,6 +1573,38 @@ function sendJson(res, status, data) {
 function sendBodyError(res, err) {
   const code = Number(err?.status) === 413 ? 413 : 400;
   return sendJson(res, code, { error: err?.message || 'Invalid request payload' });
+}
+
+function readRawBuffer(req, maxBytes = 48 * 1024 * 1024) {
+  return new Promise((resolve, reject) => {
+    const chunks = [];
+    let totalBytes = 0;
+    let settled = false;
+    req.on('data', chunk => {
+      if (settled) return;
+      const buf = Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk);
+      totalBytes += buf.length;
+      if (totalBytes > maxBytes) {
+        settled = true;
+        const err = new Error(`Upload exceeds ${Math.round(maxBytes / 1024 / 1024)} MB limit`);
+        err.status = 413;
+        req.pause();
+        reject(err);
+        return;
+      }
+      chunks.push(buf);
+    });
+    req.on('end', () => {
+      if (settled) return;
+      settled = true;
+      resolve(Buffer.concat(chunks));
+    });
+    req.on('error', (err) => {
+      if (settled) return;
+      settled = true;
+      reject(err);
+    });
+  });
 }
 
 function readBody(req, maxBytes = 512 * 1024) {
@@ -1859,8 +1946,8 @@ export async function applySafeUpdateFromZip(zipFile, targetDir = ROOT_DIR) {
     }
     const ALLOWED_ROOT_FILE = /^([a-zA-Z0-9._-]+\.(html|js|mjs|bat|css|md|json)|LICENSE)$/i;
     const BLOCKED_ROOT_FILE = /^(\.env|package-lock\.json)/i;
-    const ALLOWED_APP_FILE = /^[a-zA-Z0-9._-]+\.(html|js|mjs|css|json|png|jpe?g|webp|svg)$/i;
-    const ALLOWED_ASSET_FILE = /^[a-zA-Z0-9._-]+\.(png|jpe?g|webp|svg)$/i;
+    const ALLOWED_APP_FILE = /^[a-zA-Z0-9._-]+\.(html|js|mjs|css|json|png|jpe?g|webp|svg|gif)$/i;
+    const ALLOWED_ASSET_FILE = /^[a-zA-Z0-9._-]+\.(png|jpe?g|webp|svg|gif)$/i;
 
     let filesUpdated = 0;
     const safeWriteFile = (srcPath, destRel) => {
@@ -2013,6 +2100,7 @@ const server = http.createServer(async (req, res) => {
     res.write(`event: state\ndata: ${JSON.stringify(currentState)}\n\n`);
     res.write(`event: fonts\ndata: ${JSON.stringify(fontsDb)}\n\n`);
     res.write(`event: sfx\ndata: ${JSON.stringify(sfxMgr.listCustomSfx())}\n\n`);
+    res.write(`event: custom-overlays\ndata: ${JSON.stringify(customOvMgr.list())}\n\n`);
     res.write(`event: sessions\ndata: ${JSON.stringify(getSessionsSnapshot())}\n\n`);
     if (client === 'panel') {
       res.write(`event: tournament\ndata: ${JSON.stringify(tournamentSyncStore)}\n\n`);
@@ -2110,7 +2198,7 @@ const server = http.createServer(async (req, res) => {
           };
         }
 
-        writeJsonAtomic(STATE_FILE, currentState, { keepBackup: true });
+        scheduleStatePersist();
         broadcastState();
         if (tbTouched) broadcastTeamBattle();
         const audioEvents = sfxMgr.detectAudioEvents(prevState, currentState, patch);
@@ -2474,7 +2562,7 @@ const server = http.createServer(async (req, res) => {
         const cleanPatch = buildCleanTournamentStateReset(currentState);
         currentState = deepMergeState(currentState, cleanPatch);
         currentState.lastEvent = { type: 'tournament-clear', side: null, ts: Date.now() };
-        writeJsonAtomic(STATE_FILE, currentState, { keepBackup: true });
+        scheduleStatePersist();
         broadcastState();
       }
 
@@ -3406,8 +3494,9 @@ const server = http.createServer(async (req, res) => {
   // --- API: Multi-Game Character Assets & Local Cache (StreamHelperAssets) ---
   if (pathname === '/api/assets/games' && req.method === 'GET') {
     try {
-      const includeAll = urlObj.searchParams.get('all') === '1';
-      return sendJson(res, 200, await assets.listGames(includeAll));
+      const includeAll = urlObj.searchParams.get('all') !== '0';
+      const refresh = urlObj.searchParams.get('refresh') === '1';
+      return sendJson(res, 200, await assets.listGames(includeAll, refresh));
     } catch (err) {
       return sendJson(res, 500, { error: err.message });
     }
@@ -3956,6 +4045,192 @@ const server = http.createServer(async (req, res) => {
     return sfxMgr.serveSfxMedia(req, res, sfxMediaMatch[1]);
   }
 
+  // --- API: Custom Overlays Platform v3.0 (CRUD, Assets, .fgcpack.zip, Photoshop .jsx) ---
+  if (pathname === '/api/custom-overlays' && req.method === 'GET') {
+    try {
+      const scope = urlObj.searchParams.get('scope') || '';
+      return sendJson(res, 200, { ok: true, overlays: customOvMgr.list(scope) });
+    } catch (err) {
+      return sendJson(res, 500, { error: err.message });
+    }
+  }
+
+  if (pathname === '/api/custom-overlays' && req.method === 'POST') {
+    try {
+      const body = await readBody(req, 4 * 1024 * 1024);
+      const ov = customOvMgr.create({
+        name: body.name,
+        template: body.template || 'pro-split',
+        targetGame: body.targetGame || 'tekken8',
+        manifest: body.manifest || null
+      });
+      broadcastCustomOverlays();
+      return sendJson(res, 201, { ok: true, overlay: ov });
+    } catch (err) {
+      return sendBodyError(res, err);
+    }
+  }
+
+  if (pathname === '/api/custom-overlays/import' && req.method === 'POST') {
+    try {
+      const ct = String(req.headers['content-type'] || '').toLowerCase();
+      let zipBuf;
+      if (ct.includes('application/json')) {
+        const body = await readBody(req, 62 * 1024 * 1024);
+        const m = String(body.dataUrl || body.base64 || '').match(/^(?:data:[^;]+;base64,)?(.+)$/i);
+        if (!m) throw new Error('Missing ZIP base64 payload.');
+        zipBuf = Buffer.from(m[1], 'base64');
+      } else {
+        zipBuf = await readRawBuffer(req, 48 * 1024 * 1024);
+      }
+      const out = customOvMgr.importPackZip(zipBuf);
+      broadcastCustomOverlays();
+      return sendJson(res, 201, out);
+    } catch (err) {
+      return sendBodyError(res, err);
+    }
+  }
+
+  if (pathname === '/api/custom-overlays/photoshop-script' && req.method === 'GET') {
+    const jsxPath = path.join(ROOT_DIR, 'docs', 'photoshop', 'Export_to_FGC_Scorebars.jsx');
+    if (!fs.existsSync(jsxPath)) {
+      res.writeHead(404);
+      return res.end('Photoshop script not found');
+    }
+    res.writeHead(200, {
+      'Content-Type': 'application/javascript; charset=utf-8',
+      'Content-Disposition': 'attachment; filename="Export_to_FGC_Scorebars.jsx"',
+      'Access-Control-Allow-Origin': '*'
+    });
+    return fs.createReadStream(jsxPath).pipe(res);
+  }
+
+  const coMatch = pathname.match(/^\/api\/custom-overlays\/([a-zA-Z0-9_-]+)(?:\/([a-z-]+))?$/);
+  if (coMatch) {
+    const coId = coMatch[1];
+    const action = coMatch[2] || '';
+    if (!isCustomOverlayId(coId)) return sendJson(res, 400, { error: 'Invalid custom overlay ID' });
+
+    if (!action && req.method === 'GET') {
+      const ov = customOvMgr.get(coId);
+      if (!ov) return sendJson(res, 404, { error: 'Custom overlay not found' });
+      return sendJson(res, 200, { ok: true, overlay: ov });
+    }
+    if ((action === 'update' || !action) && (req.method === 'POST' || req.method === 'PUT')) {
+      try {
+        const body = await readBody(req, 4 * 1024 * 1024);
+        const ov = customOvMgr.update(coId, body.manifest || body);
+        broadcastCustomOverlays();
+        return sendJson(res, 200, { ok: true, overlay: ov });
+      } catch (err) {
+        return sendBodyError(res, err);
+      }
+    }
+    if (action === 'duplicate' && req.method === 'POST') {
+      try {
+        const body = await readBody(req).catch(() => ({}));
+        const ov = customOvMgr.duplicate(coId, body.name || '');
+        broadcastCustomOverlays();
+        return sendJson(res, 201, { ok: true, overlay: ov });
+      } catch (err) {
+        return sendBodyError(res, err);
+      }
+    }
+    if ((action === 'delete' && req.method === 'POST') || (!action && req.method === 'DELETE')) {
+      try {
+        const out = customOvMgr.remove(coId);
+        if (currentState.theme === coId) {
+          currentState = deepMergeState(currentState, { theme: 't8-native-hud', _cid: '' });
+          writeJsonAtomic(STATE_FILE, currentState, { keepBackup: true });
+          broadcastState();
+        }
+        broadcastCustomOverlays();
+        return sendJson(res, 200, out);
+      } catch (err) {
+        return sendBodyError(res, err);
+      }
+    }
+    if (action === 'upload-asset' && req.method === 'POST') {
+      try {
+        const body = await readBody(req, 26 * 1024 * 1024);
+        const out = customOvMgr.uploadAsset(coId, {
+          filename: body.filename || 'layer.png',
+          dataUrl: body.dataUrl || '',
+          isPreview: Boolean(body.isPreview)
+        });
+        broadcastCustomOverlays();
+        return sendJson(res, 200, out);
+      } catch (err) {
+        return sendBodyError(res, err);
+      }
+    }
+    if (action === 'delete-asset' && req.method === 'POST') {
+      try {
+        const body = await readBody(req);
+        const out = customOvMgr.deleteAsset(coId, body.relPath || '');
+        broadcastCustomOverlays();
+        return sendJson(res, 200, out);
+      } catch (err) {
+        return sendBodyError(res, err);
+      }
+    }
+    if (action === 'export' && req.method === 'GET') {
+      try {
+        const { filename, buffer } = customOvMgr.exportPackZip(coId);
+        res.writeHead(200, {
+          'Content-Type': 'application/zip',
+          'Content-Disposition': `attachment; filename="${filename}"`,
+          'Content-Length': buffer.length,
+          'Access-Control-Allow-Origin': '*'
+        });
+        return res.end(buffer);
+      } catch (err) {
+        return sendJson(res, 404, { error: err.message });
+      }
+    }
+  }
+
+  // --- Custom Overlay Media Serving (/media/custom-overlays/<id>/<relPath> with HTTP 206 Range for WebM!) ---
+  const coMediaMatch = pathname.match(/^\/media\/custom-overlays\/([a-zA-Z0-9_-]+)\/(.+)$/);
+  if (coMediaMatch && req.method === 'GET') {
+    let relDecoded = '';
+    try { relDecoded = decodeURIComponent(coMediaMatch[2]); } catch { res.writeHead(400); return res.end('Bad URL'); }
+    const resolved = customOvMgr.resolveMediaFile(coMediaMatch[1], relDecoded);
+    if (!resolved) {
+      res.writeHead(404);
+      return res.end('Custom overlay media not found');
+    }
+    const stat = fs.statSync(resolved.fp);
+    const hdrs = {
+      'Content-Type': resolved.mime,
+      'Access-Control-Allow-Origin': '*',
+      'Accept-Ranges': 'bytes',
+      'Cache-Control': 'no-cache',
+      'X-Content-Type-Options': 'nosniff'
+    };
+    if (resolved.ext === '.svg') {
+      hdrs['Content-Security-Policy'] = "sandbox; default-src 'none'; style-src 'unsafe-inline'";
+    }
+    const range = req.headers.range;
+    if (range && resolved.ext === '.webm') {
+      const m = range.match(/bytes=(\d*)-(\d*)/);
+      const start = m && m[1] ? Number(m[1]) : 0;
+      const end = m && m[2] ? Math.min(Number(m[2]), stat.size - 1) : (stat.size - 1);
+      if (start >= stat.size || start > end) {
+        res.writeHead(416, { 'Content-Range': `bytes */${stat.size}` });
+        return res.end();
+      }
+      res.writeHead(206, {
+        ...hdrs,
+        'Content-Range': `bytes ${start}-${end}/${stat.size}`,
+        'Content-Length': end - start + 1
+      });
+      return fs.createReadStream(resolved.fp, { start, end }).pipe(res);
+    }
+    res.writeHead(200, { ...hdrs, 'Content-Length': stat.size });
+    return fs.createReadStream(resolved.fp).pipe(res);
+  }
+
   // --- Local Uploaded Media Serving (/media/avatars|branding|custom|vs-art/filename) ---
   const mediaMatch = pathname.match(/^\/media\/(avatars|branding|custom|vs-art)\/(.+)$/);
   if (mediaMatch && req.method === 'GET') {
@@ -4324,7 +4599,7 @@ const server = http.createServer(async (req, res) => {
       if (body?.switchVsToLive && currentState?.vs?.source === 'next') vsAdvPatch.source = 'current';
       if (Object.keys(vsAdvPatch).length) {
         currentState = deepMergeState(currentState, { vs: vsAdvPatch });
-        writeJsonAtomic(STATE_FILE, currentState, { keepBackup: true });
+        scheduleStatePersist();
         broadcastState();
       }
       return sendJson(res, 200, { ok: true, teamBattle: next, state: currentState });
@@ -4600,12 +4875,43 @@ const server = http.createServer(async (req, res) => {
       return res.end('404 Not Found');
     }
     const ext = path.extname(fullPath).toLowerCase();
-    res.writeHead(200, {
+    const etag = `W/"${stats.size}-${Math.floor(stats.mtimeMs)}"`;
+    const cacheCtrl = ext === '.html' || ext === '.js' || ext === '.css' ? 'no-cache' : 'public, max-age=3600';
+    if (req.headers['if-none-match'] === etag) {
+      res.writeHead(304, {
+        'ETag': etag,
+        'Cache-Control': cacheCtrl
+      });
+      return res.end();
+    }
+
+    const baseHeaders = {
       'Content-Type': MIME_TYPES[ext] || 'application/octet-stream',
-      'Cache-Control': ext === '.html' || ext === '.js' || ext === '.css' ? 'no-cache' : 'public, max-age=3600',
+      'Cache-Control': cacheCtrl,
+      'ETag': etag,
       'X-Content-Type-Options': 'nosniff',
       'Referrer-Policy': 'no-referrer'
-    });
+    };
+
+    const acceptEnc = String(req.headers['accept-encoding'] || '');
+    if (COMPRESSIBLE_EXT.has(ext) && stats.size >= 1024 && /\bgzip\b/i.test(acceptEnc)) {
+      const cacheKey = `${fullPath}|${stats.size}|${Math.floor(stats.mtimeMs)}`;
+      return getGzippedFile(fullPath, cacheKey, (gzErr, gzBuf) => {
+        if (gzErr || !gzBuf) {
+          res.writeHead(200, baseHeaders);
+          return fs.createReadStream(fullPath).pipe(res);
+        }
+        res.writeHead(200, {
+          ...baseHeaders,
+          'Content-Encoding': 'gzip',
+          'Vary': 'Accept-Encoding',
+          'Content-Length': gzBuf.length
+        });
+        res.end(gzBuf);
+      });
+    }
+
+    res.writeHead(200, { ...baseHeaders, 'Content-Length': stats.size });
     fs.createReadStream(fullPath).pipe(res);
   });
 });
@@ -4625,6 +4931,20 @@ function startListening() {
       console.log(`  Mobile / Tablet LAN UI:   http://${primaryLan.ip}:${PORT}/panel.html (${primaryLan.name})`);
     }
     console.log('=======================================================\n');
+
+    // Open Control Panel ONLY after server is actually listening (prevents race/double-reload!)
+    if (process.env.FGC_OPEN_BROWSER === '1' && process.env.SCOREBAR_NO_BROWSER !== '1') {
+      const panelUrl = `http://localhost:${PORT}/panel.html`;
+      try {
+        if (process.platform === 'win32') {
+          spawn('cmd', ['/c', 'start', '', panelUrl], { detached: true, stdio: 'ignore', windowsHide: true }).unref();
+        } else if (process.platform === 'darwin') {
+          spawn('open', [panelUrl], { detached: true, stdio: 'ignore' }).unref();
+        } else {
+          spawn('xdg-open', [panelUrl], { detached: true, stdio: 'ignore' }).unref();
+        }
+      } catch { }
+    }
   });
 }
 

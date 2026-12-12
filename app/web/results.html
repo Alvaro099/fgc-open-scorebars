@@ -1167,10 +1167,17 @@
     if (/^https?:\/\//i.test(u) && isHttp) return `/api/avatar-proxy?url=${encodeURIComponent(u)}`;
     return u;
   }
+  function defaultPackForResGame(game) {
+    const g = String(game || 'tekken8');
+    if (/^custom_/i.test(g)) return 'custom';
+    return g === 'tekken8' ? 'vs_renders' : 'full';
+  }
   function buildCharRenderUrl(game, pack, charName) {
     if (!charName || !String(charName).trim() || !isHttp) return '';
     const v = Number(currentState?.vs?.assetVersion || 0);
-    return `/api/assets/render?game=${encodeURIComponent(game || 'tekken8')}&pack=${encodeURIComponent(pack || 'full')}&char=${encodeURIComponent(charName.trim())}${v > 0 ? `&rev=${v}` : ''}`;
+    const g = game || 'tekken8';
+    const p = pack || defaultPackForResGame(g);
+    return `/api/assets/render?game=${encodeURIComponent(g)}&pack=${encodeURIComponent(p)}&char=${encodeURIComponent(charName.trim())}${v > 0 ? `&rev=${v}` : ''}`;
   }
   function speedToDuration(speed0to100, slowSec, fastSec) {
     const s = Math.max(0, Math.min(100, Number(speed0to100 ?? 38)));
@@ -1217,7 +1224,7 @@
     const handle = res.showHandles !== false && pl.handle ? escHtml(pl.handle) : '';
     const avUrl = resolveMediaSrc(pl.avatar);
     const avMode = res.avatarMode || 'badge';
-    const charUrl = avMode === 'avatar-only' ? '' : buildCharRenderUrl(res.game || 'tekken8', res.pack || 'full', pl.character);
+    const charUrl = avMode === 'avatar-only' ? '' : buildCharRenderUrl(res.game || 'tekken8', res.pack || defaultPackForResGame(res.game), pl.character);
     const cls = isSpotlight ? 'res-champ-spotlight res-anim-item' : 'res-card res-anim-item';
     const pz = (Number(pl.charZoom ?? 100) / 100).toFixed(2);
     const px = `${Number(pl.charX ?? 0)}px`;
@@ -1279,7 +1286,7 @@
     const customArtUrl = resolveMediaSrc(res.winnerCustomImage);
     const charUrl = customArtUrl
       ? customArtUrl
-      : (avMode === 'avatar-only' ? '' : buildCharRenderUrl(res.game || 'tekken8', res.pack || 'full', pl?.character));
+      : (avMode === 'avatar-only' ? '' : buildCharRenderUrl(res.game || 'tekken8', res.pack || defaultPackForResGame(res.game), pl?.character));
     const pz = (Number(pl?.charZoom ?? 100) / 100).toFixed(2);
     const px = `${Number(pl?.charX ?? 0)}px`;
     const py = `${Number(pl?.charY ?? 0)}px`;
@@ -1547,7 +1554,7 @@
         const extra = placements.slice(8, 12);
         t12Host.innerHTML = extra.map((pl, j) => {
           const flags = resolveFlags(pl, res).map(f => `<span class="res-flag" style="width:20px;height:13px;">${f.svg}</span>`).join('');
-          const charUrl = buildCharRenderUrl(res.game || 'tekken8', res.pack || 'full', pl.character);
+          const charUrl = buildCharRenderUrl(res.game || 'tekken8', res.pack || defaultPackForResGame(res.game), pl.character);
           const avUrl = resolveMediaSrc(pl.avatar);
           const imgSrc = (res.avatarMode === 'avatar-only' ? avUrl : (charUrl || avUrl)) || '';
           const sd = (res.showSeed !== false && Number(pl.seed) >= 1) ? `<span class="res-seed-pill" style="font-size:10px;padding:0 5px;">#${Number(pl.seed)}</span>` : '';

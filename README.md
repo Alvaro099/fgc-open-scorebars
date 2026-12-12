@@ -59,8 +59,10 @@ Built on pure HTML/CSS/JS and a lightweight native Node.js HTTP/SSE server (~15�
 
 ## Key Highlights
 
+- **🎨 Overlay Studio v3.0 — Visual Custom Scorebar Builder (`custom-overlay-engine.js`, `panel-custom-studio.js`, `custom-overlays.mjs`):**
+  - Import your own PNG/WebP/SVG artwork (from Photoshop, Figma, Illustrator, Canva, or via our 1-click **[Photoshop Auto-Exporter](docs/photoshop/Export_to_FGC_Scorebars.jsx)**) onto a live `1920×1080` WYSIWYG canvas with real game HUD backdrops (`Tekken 8`, `SF6`, `2XKO`, `CotW`, `Smash`, `Avatar`, `MK1`), **Basic 3-Step Wizard** & **Pro Layer Mode**, **Alpha Hole-Punch** for curved flag cutouts, **3 Live Recolor Modes** (Auto-Tint, Duotone, Tint), **Per-Piece Live Colors** in Marcadores, cohesive **Wing/Center Group Dragging**, **`💾 Save to Custom`** live baking into `manifest.json`, and 1-click portable **`.fgcpack.zip`** export/import.
 - **Multi-Game HUD-Calibrated Scorebars (`index.html`, `sf6-themes.js`, `game-presets.js`):**
-  - **92 built-in designs across 7 games:** **Tekken 8** (33 designs, including **🥊 PBRD Kazuya Fists**), **Street Fighter 6** (24 designs), **Super Smash Bros. Ultimate** (10 designs — Singles 1v1 & Doubles 2v2), **2XKO** (7 designs — 1v1/2v2 Duo + 2 Champions + Fuse), **Fatal Fury: City of the Wolves** (7 designs — including 5 unique CotW originals: *South Town Comic Pop*, *Neo Geo MVS 1991*, *Lone Wolf Flame*, *Howard Tower Luxury* & *S.P.G. Daylight Glass*), **Avatar Legends** (5 designs), and **Mortal Kombat 1** (5 designs).
+  - **93 built-in designs across 7 games:** **Tekken 8** (34 designs, including **⚡ T8 Volt Diamond** & **🥊 PBRD Kazuya Fists**), **Street Fighter 6** (24 designs), **Super Smash Bros. Ultimate** (10 designs — Singles 1v1 & Doubles 2v2), **2XKO** (7 designs — 1v1/2v2 Duo + 2 Champions + Fuse), **Fatal Fury: City of the Wolves** (7 designs — including 5 unique CotW originals: *South Town Comic Pop*, *Neo Geo MVS 1991*, *Lone Wolf Flame*, *Howard Tower Luxury* & *S.P.G. Daylight Glass*), **Avatar Legends** (5 designs), and **Mortal Kombat 1** (5 designs).
 - **Real-Time Team Battle Mode (`team-battle.mjs`, `team-battle-vs-engine.js`, `panel-team-battle.js`):**
   - Built for Country vs Country, Region vs Region, Club, and Crew Battles across **Scorebars** and **VS Splash** with **100% real-time OBS sync**: direct `+1 / −1` Team Score buttons, 6 broadcast plaques + 9-zone placement & mouse drag, **50/50 animated Team Flag Backdrops**, Team Match Point, Players DB 1-click picker, and exact 1:1 `1920×1080` PNG export.
 - **VS Match Splash & Matchups 2×2 Board (`vs.html` & `vs-designs.js`):**
@@ -89,7 +91,7 @@ Built on pure HTML/CSS/JS and a lightweight native Node.js HTTP/SSE server (~15�
 
 ## Quick Start
 
-> 📘 **¿Vas a retransmitir un torneo completo?** Lee la **[Guía Completa de Retransmisión y Torneo (Paso a Paso)](docs/GUIA_TORNEO_COMPLETO.md)** — también disponible de forma interactiva pulsando **`📘 Guía`** dentro del propio panel de control.
+> 📘 **¿Vas a retransmitir un torneo completo o crear tu propio diseño?** Consulta la **[Guía Completa de Retransmisión y Torneo](docs/GUIA_TORNEO_COMPLETO.md)** y la **[Guía de Overlay Studio v3.0 (Overlays Custom)](docs/GUIA_CUSTOM_OVERLAYS.md)** — también disponibles de forma interactiva pulsando **`📘 Guía`** dentro del propio panel de control.
 
 > **Clean fresh install out of the box:** this repository contains **no preloaded API tokens, no personal players, and no match history**. On first launch, `server.mjs` automatically creates a fresh local `data/` directory on your machine (gitignored).
 
@@ -174,6 +176,9 @@ Available whenever the Control Panel window or OBS Dock has focus:
 Created with love for the Fighting Game Community by **Nordi5ke** ([N5K-dev](https://github.com/N5K-dev)).
 
 **FGC Open Scorebars is and will always remain 100% free & open-source** — zero paywalls, zero subscriptions, and zero locked features. If this tool helped power your local, weekly, major, or stream and you would like to leave an optional tip to support future updates, feel free to buy a coffee on Ko-fi!
+
+### Questions, Feature Requests & Feedback
+Got a question, idea, or bug to report? Feel free to open an issue directly on **[GitHub Issues](../../issues)** or reach out on **[X / Twitter (@Nordi5ke)](https://x.com/Nordi5ke)**. I maintain this in my spare time so it may take me a bit to reply, but I always read everything and take every suggestion into consideration.
 
 [![X / Twitter](https://img.shields.io/badge/X-@Nordi5ke-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/Nordi5ke)
 [![YouTube](https://img.shields.io/badge/YouTube-@nordi5ke-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/@nordi5ke)
