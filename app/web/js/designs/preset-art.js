@@ -259,198 +259,482 @@
     }),
 
     /* =========================================================================
-       AVATAR #1: FOUR NATIONS NATIVE FILIGREE (1:1 Cel-Shaded Game Engine Match!)
-       Replicates Avatar Legends' EXACT black ink + gold double bevel + Chinese
-       key-pattern corner fretwork (回) & clears WINS 3 + Diamond Timer 41!
-       Stage bridge sits cleanly BEHIND .sb-center (z-index 3 vs 10) with zero
-       overlap on round text regardless of label length.
+       AVATAR #1: CUATRO NACIONES · FILIGRANA IMPERIAL (1:1 ATLA Cel-Shaded HUD!)
+       Hand-inked #0a0806 contours, double antique-gold bevels, authentic Chinese
+       Huíwén (回) corner fretwork, and micro Four Nations elemental medallions
+       strictly inside y=3..21 (100% clear of WINS text & 41 diamond timer!).
        ========================================================================= */
     'avatar-four-nations': () => ({
       stageSvg: `
         <svg viewBox="0 0 1920 140" width="1920" height="140" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
           <defs>
             <linearGradient id="avfn-gold" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#fef9c3"/>
-              <stop offset="50%" stop-color="#eab308"/>
-              <stop offset="100%" stop-color="#a16207"/>
+              <stop offset="0%" stop-color="#fff4c2"/>
+              <stop offset="48%" stop-color="#e5b336"/>
+              <stop offset="100%" stop-color="#8c5e10"/>
+            </linearGradient>
+            <linearGradient id="avfn-lacq" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#291f16"/>
+              <stop offset="100%" stop-color="#0d0a07"/>
             </linearGradient>
           </defs>
-          <!-- Continuous cel-shaded black+gold bridge rail at y=12 docking seamlessly BEHIND .sb-center (z-index: 3 vs 10) -->
-          <line x1="764" y1="12" x2="1156" y2="12" stroke="#0b0907" stroke-width="5.6" stroke-linecap="butt"/>
-          <line x1="764" y1="12" x2="1156" y2="12" stroke="url(#avfn-gold)" stroke-width="2.4" stroke-linecap="butt"/>
-          <line x1="764" y1="11.1" x2="1156" y2="11.1" stroke="#fef9c3" stroke-width="0.7" stroke-opacity="0.75"/>
-          <!-- Ornamental diamond junctions anchored cleanly against the P1 & P2 score plaques -->
-          <polygon points="764,12 769,8 774,12 769,16" fill="url(#avfn-gold)" stroke="#0b0907" stroke-width="1.3"/>
-          <polygon points="1156,12 1151,8 1146,12 1151,16" fill="url(#avfn-gold)" stroke="#0b0907" stroke-width="1.3"/>
-          <!-- Chinese Key-Pattern Scrolls (回) positioned in guaranteed-clear outer bridge shoulders (x=778..792 & 1128..1142) -->
-          <path d="M 779 12 L 779 5 L 791 5 L 791 9 L 785 9 L 785 7" fill="none" stroke="#0b0907" stroke-width="3.6" stroke-linecap="square" stroke-linejoin="miter"/>
-          <path d="M 779 12 L 779 5 L 791 5 L 791 9 L 785 9 L 785 7" fill="none" stroke="#fef08a" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter"/>
-          <path d="M 1141 12 L 1141 5 L 1129 5 L 1129 9 L 1135 9 L 1135 7" fill="none" stroke="#0b0907" stroke-width="3.6" stroke-linecap="square" stroke-linejoin="miter"/>
-          <path d="M 1141 12 L 1141 5 L 1129 5 L 1129 9 L 1135 9 L 1135 7" fill="none" stroke="#fef08a" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter"/>
+          <!-- Continuous cel-shaded lacquered beam docking seamlessly behind .sb-center (y=7..17) -->
+          <rect x="764" y="8" width="392" height="8" fill="url(#avfn-lacq)" stroke="#090705" stroke-width="2"/>
+          <line x1="764" y1="10" x2="1156" y2="10" stroke="url(#avfn-gold)" stroke-width="2.1"/>
+          <line x1="764" y1="14.5" x2="1156" y2="14.5" stroke="#b3821c" stroke-width="1" stroke-opacity="0.8"/>
+          <!-- Ornamental diamond rivets anchoring against P1 (x=764) & P2 (x=1156) -->
+          <polygon points="764,12 770,6.5 776,12 770,17.5" fill="url(#avfn-gold)" stroke="#090705" stroke-width="1.4"/>
+          <polygon points="1156,12 1150,6.5 1144,12 1150,17.5" fill="url(#avfn-gold)" stroke="#090705" stroke-width="1.4"/>
+          <!-- Authentic Chinese Huíwén (回) Key-Pattern Scrolls on outer clear shoulders -->
+          <path d="M 780 15 L 780 5 L 795 5 L 795 11 L 787 11 L 787 8 L 791 8" fill="none" stroke="#090705" stroke-width="3.4" stroke-linecap="square" stroke-linejoin="miter"/>
+          <path d="M 780 15 L 780 5 L 795 5 L 795 11 L 787 11 L 787 8 L 791 8" fill="none" stroke="#f7d87c" stroke-width="1.4" stroke-linecap="square" stroke-linejoin="miter"/>
+          <path d="M 1140 15 L 1140 5 L 1125 5 L 1125 11 L 1133 11 L 1133 8 L 1129 8" fill="none" stroke="#090705" stroke-width="3.4" stroke-linecap="square" stroke-linejoin="miter"/>
+          <path d="M 1140 15 L 1140 5 L 1125 5 L 1125 11 L 1133 11 L 1133 8 L 1129 8" fill="none" stroke="#f7d87c" stroke-width="1.4" stroke-linecap="square" stroke-linejoin="miter"/>
+          <!-- Four Nations Micro-Medallions (Left: Fire Flame + Earth Coin | Right: Water Wave + Air Swirl) -->
+          <g transform="translate(812, 12)">
+            <circle r="7.5" fill="#1a120c" stroke="#090705" stroke-width="2"/>
+            <circle r="6.4" fill="none" stroke="url(#avfn-gold)" stroke-width="1.1"/>
+            <path d="M 0 -4.2 C 1.8 -1.5, 3.2 0.2, 2.2 2.4 C 1.4 3.8, -1.4 3.8, -2.2 2.4 C -3.2 0.2, -1.5 -1.4, 0 -4.2 Z" fill="#ef4444"/>
+            <path d="M 0 -1.2 C 0.9 0.4, 1.3 1.4, 0.7 2.4 C 0.2 3, -0.5 2.9, -0.8 2.2 C -1.2 1.2, -0.6 0.2, 0 -1.2 Z" fill="#fde047"/>
+          </g>
+          <g transform="translate(831, 12)">
+            <circle r="6.8" fill="#122118" stroke="#090705" stroke-width="1.8"/>
+            <circle r="5.6" fill="none" stroke="#34d399" stroke-width="1.1"/>
+            <rect x="-2.1" y="-2.1" width="4.2" height="4.2" fill="none" stroke="#a7f3d0" stroke-width="1.1"/>
+          </g>
+          <g transform="translate(1108, 12)">
+            <circle r="7.5" fill="#0d1726" stroke="#090705" stroke-width="2"/>
+            <circle r="6.4" fill="none" stroke="url(#avfn-gold)" stroke-width="1.1"/>
+            <path d="M -3.5 0.5 Q 0 -2.2 3.5 0.5 M -3.2 2.6 Q 0 0.4 3.2 2.6" fill="none" stroke="#38bdf8" stroke-width="1.3" stroke-linecap="round"/>
+            <path d="M -2.2 -2.6 A 2.6 2.6 0 1 0 2.2 -2.6 A 2 2 0 1 1 -2.2 -2.6 Z" fill="#e0f2fe"/>
+          </g>
+          <g transform="translate(1089, 12)">
+            <circle r="6.8" fill="#23180d" stroke="#090705" stroke-width="1.8"/>
+            <circle r="5.6" fill="none" stroke="#f59e0b" stroke-width="1.1"/>
+            <path d="M -2.8 0.6 C -2.8 -2.2, 1.4 -2.8, 2.2 -0.6 C 2.8 1.2, 0.2 2.6, -1.1 1.3 C -1.8 0.5, -0.7 -0.8, 0.4 -0.3" fill="none" stroke="#fef08a" stroke-width="1.15" stroke-linecap="round"/>
+          </g>
         </svg>`,
       p1Svg: `
-        <svg viewBox="0 0 560 40" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-          <!-- Double Cel-Shaded Black+Gold Frame & Chinese Fretwork Corner -->
-          <path d="M 14 2 L 548 2 L 558 12 L 558 38 L 12 38 L 2 28 L 2 14 Z" fill="none" stroke="#fde047" stroke-width="1.6" stroke-opacity="0.85"/>
-          <path d="M 8 8 L 20 8 L 20 14 L 14 14 L 14 11" fill="none" stroke="#fef08a" stroke-width="1.5"/>
-          <path d="M 8 32 L 20 32 L 20 26 L 14 26 L 14 29" fill="none" stroke="#fef08a" stroke-width="1.5"/>
+        <svg viewBox="0 0 544 40" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <pattern id="avfn-silk-l" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <line x1="0" y1="0" x2="0" y2="12" stroke="#f5d47a" stroke-width="0.6" stroke-opacity="0.06"/>
+            </pattern>
+            <linearGradient id="avfn-rim-l" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#fff4c2"/>
+              <stop offset="35%" stop-color="#e5b336"/>
+              <stop offset="100%" stop-color="#9e6d16"/>
+            </linearGradient>
+          </defs>
+          <path d="M 14 2 L 534 2 L 542 10 L 542 38 L 10 38 L 2 30 L 2 14 Z" fill="url(#avfn-silk-l)"/>
+          <!-- Cel-Shaded Black+Gold Inner Double Bevel -->
+          <path d="M 14 2.2 L 534 2.2 L 541.8 10 L 541.8 37.8 L 10 37.8 L 2.2 30 L 2.2 14 Z" fill="none" stroke="url(#avfn-rim-l)" stroke-width="1.6" stroke-opacity="0.92"/>
+          <path d="M 16 4.8 L 531 4.8" stroke="#fff6d6" stroke-width="0.6" stroke-opacity="0.35"/>
+          <!-- Authentic Huíwén (回) Corner Fretwork on Outer Left -->
+          <path d="M 7 13 L 7 7 L 19 7 L 19 13 L 13 13 L 13 10" fill="none" stroke="#fbe8a6" stroke-width="1.4" stroke-linecap="square"/>
+          <path d="M 7 27 L 7 33 L 19 33 L 19 27 L 13 27 L 13 30" fill="none" stroke="#fbe8a6" stroke-width="1.4" stroke-linecap="square"/>
+          <!-- Subtle Outer Corner Gold Stud -->
+          <polygon points="3.5,20 7.5,16.5 11.5,20 7.5,23.5" fill="#e5b336" stroke="#090705" stroke-width="0.9"/>
         </svg>`,
       p2Svg: `
-        <svg viewBox="0 0 560 40" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M 546 2 L 12 2 L 2 12 L 2 38 L 548 38 L 558 28 L 558 14 Z" fill="none" stroke="#fde047" stroke-width="1.6" stroke-opacity="0.85"/>
-          <path d="M 552 8 L 540 8 L 540 14 L 546 14 L 546 11" fill="none" stroke="#fef08a" stroke-width="1.5"/>
-          <path d="M 552 32 L 540 32 L 540 26 L 546 26 L 546 29" fill="none" stroke="#fef08a" stroke-width="1.5"/>
+        <svg viewBox="0 0 544 40" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <pattern id="avfn-silk-r" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+              <line x1="0" y1="0" x2="0" y2="12" stroke="#f5d47a" stroke-width="0.6" stroke-opacity="0.06"/>
+            </pattern>
+            <linearGradient id="avfn-rim-r" x1="1" y1="0" x2="0" y2="0">
+              <stop offset="0%" stop-color="#fff4c2"/>
+              <stop offset="35%" stop-color="#e5b336"/>
+              <stop offset="100%" stop-color="#9e6d16"/>
+            </linearGradient>
+          </defs>
+          <path d="M 530 2 L 10 2 L 2 10 L 2 38 L 534 38 L 542 30 L 542 14 Z" fill="url(#avfn-silk-r)"/>
+          <path d="M 530 2.2 L 10 2.2 L 2.2 10 L 2.2 37.8 L 534 37.8 L 541.8 30 L 541.8 14 Z" fill="none" stroke="url(#avfn-rim-r)" stroke-width="1.6" stroke-opacity="0.92"/>
+          <path d="M 528 4.8 L 13 4.8" stroke="#fff6d6" stroke-width="0.6" stroke-opacity="0.35"/>
+          <path d="M 537 13 L 537 7 L 525 7 L 525 13 L 531 13 L 531 10" fill="none" stroke="#fbe8a6" stroke-width="1.4" stroke-linecap="square"/>
+          <path d="M 537 27 L 537 33 L 525 33 L 525 27 L 531 27 L 531 30" fill="none" stroke="#fbe8a6" stroke-width="1.4" stroke-linecap="square"/>
+          <polygon points="540.5,20 536.5,16.5 532.5,20 536.5,23.5" fill="#e5b336" stroke="#090705" stroke-width="0.9"/>
         </svg>`,
       centerSvg: ''
     }),
 
     /* =========================================================================
        AVATAR #2: AGNI KAI (Asymmetric Fire Nation Flame Crest vs. Water Tribe Wave!)
+       Cel-shaded Fire Nation triple-flame emblem & serrated imperial ridge on P1
+       clashing against Northern Water Tribe crescent-moon & wave scrollwork on P2.
        ========================================================================= */
     'avatar-fire-vs-water': () => ({
       stageSvg: `
         <svg viewBox="0 0 1920 140" width="1920" height="140" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
           <defs>
             <linearGradient id="avak-fire" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stop-color="#dc2626"/>
-              <stop offset="55%" stop-color="#f97316"/>
+              <stop offset="0%" stop-color="#b91c1c"/>
+              <stop offset="48%" stop-color="#f97316"/>
               <stop offset="100%" stop-color="#fef08a"/>
             </linearGradient>
             <linearGradient id="avak-water" x1="1" y1="0" x2="0" y2="0">
-              <stop offset="0%" stop-color="#1d4ed8"/>
-              <stop offset="55%" stop-color="#0ea5e9"/>
-              <stop offset="100%" stop-color="#a5f3fc"/>
+              <stop offset="0%" stop-color="#1e40af"/>
+              <stop offset="48%" stop-color="#0ea5e9"/>
+              <stop offset="100%" stop-color="#e0f2fe"/>
             </linearGradient>
           </defs>
-          <!-- P1 Flickering Flame Tongue & P2 Flowing Ocean Wave docking cleanly BEHIND .sb-center (strictly y=6..20) -->
-          <path d="M 764 11 Q 798 5 836 10 L 960 11 L 960 16 L 836 16 Q 798 15 764 20 Z" fill="url(#avak-fire)" opacity="0.92"/>
-          <path d="M 1156 11 Q 1122 5 1084 10 L 960 11 L 960 16 L 1084 16 Q 1122 15 1156 20 Z" fill="url(#avak-water)" opacity="0.92"/>
-          <circle cx="792" cy="7" r="2.1" fill="#fef08a" opacity="0.88"/>
-          <circle cx="1128" cy="7" r="2.1" fill="#e0f2fe" opacity="0.88"/>
+          <!-- P1 Cel-Shaded Sweeping Fire Nation Flame Ribbon (y=5..20) -->
+          <path d="M 764 11 Q 786 3 808 8 Q 832 12 860 9 L 960 10 L 960 16 L 856 16 Q 824 18 796 15 Q 778 14 764 20 Z"
+                fill="url(#avak-fire)" stroke="#1a0604" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M 774 11 Q 796 7 826 11 L 870 11" fill="none" stroke="#fef9c3" stroke-width="1" stroke-opacity="0.72"/>
+          <!-- Fire Nation Triple-Flame Shoulder Crest (x=786, y=12) -->
+          <g transform="translate(786, 12)">
+            <circle r="7.2" fill="#2c0905" stroke="#1a0604" stroke-width="1.8"/>
+            <circle r="6.1" fill="none" stroke="#f59e0b" stroke-width="1.1"/>
+            <path d="M 0 -4.6 C 1.2 -2, 3.6 -1.4, 2.8 1.8 C 2.2 3.8, -2.2 3.8, -2.8 1.8 C -3.6 -1.4, -1.2 -2, 0 -4.6 Z" fill="#f97316"/>
+            <path d="M 0 -1.8 C 0.8 0, 1.5 1.1, 0.8 2.4 C 0.2 3.1, -0.6 3, -0.9 2.2 C -1.3 1, -0.6 0, 0 -1.8 Z" fill="#fef08a"/>
+          </g>
+          <!-- P2 Cel-Shaded Flowing Water Tribe Ocean Wave Ribbon (y=5..20) -->
+          <path d="M 1156 11 Q 1134 3 1112 8 Q 1088 12 1060 9 L 960 10 L 960 16 L 1064 16 Q 1096 18 1124 15 Q 1142 14 1156 20 Z"
+                fill="url(#avak-water)" stroke="#051326" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M 1146 11 Q 1124 7 1094 11 L 1050 11" fill="none" stroke="#e0f2fe" stroke-width="1" stroke-opacity="0.78"/>
+          <!-- Water Tribe Crescent & Waves Shoulder Crest (x=1134, y=12) -->
+          <g transform="translate(1134, 12)">
+            <circle r="7.2" fill="#061d36" stroke="#051326" stroke-width="1.8"/>
+            <circle r="6.1" fill="none" stroke="#7dd3fc" stroke-width="1.1"/>
+            <path d="M -2.5 -2.6 A 2.8 2.8 0 1 0 2.5 -2.6 A 2.1 2.1 0 1 1 -2.5 -2.6 Z" fill="#f0f9ff"/>
+            <path d="M -3.8 1 Q 0 -1.4 3.8 1 M -3.2 3 Q 0 1.1 3.2 3" fill="none" stroke="#38bdf8" stroke-width="1.25" stroke-linecap="round"/>
+          </g>
+          <!-- Floating Ember & Mist Sparks in Clear Shoulders -->
+          <polygon points="815,5 818,8 815,11 812,8" fill="#fef08a" opacity="0.88"/>
+          <circle cx="1105" cy="8" r="2.2" fill="#e0f2fe" opacity="0.9"/>
         </svg>`,
       p1Svg: `
-        <svg viewBox="0 0 560 40" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-          <!-- Fire Nation Jagged Crown Ridge -->
-          <path d="M 2 34 L 18 4 L 38 12 L 54 2 L 558 3" fill="none" stroke="#fb923c" stroke-width="2" stroke-opacity="0.9"/>
-          <polygon points="10,20 22,8 28,20 22,32" fill="#f97316" opacity="0.65"/>
+        <svg viewBox="0 0 544 40" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="avak-p1rim" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#fef08a"/>
+              <stop offset="40%" stop-color="#f59e0b"/>
+              <stop offset="100%" stop-color="#dc2626"/>
+            </linearGradient>
+          </defs>
+          <!-- Fire Nation Imperial Armor Ridge + Angled Cel Bevel -->
+          <path d="M 16 1.5 L 542 1.5 L 533 38.5 L 2 38.5 Z" fill="none" stroke="url(#avak-p1rim)" stroke-width="1.6" stroke-opacity="0.9"/>
+          <!-- Forged Fire-Crown Corner Spear on Outer Left -->
+          <path d="M 5 35 L 18 4 L 30 4 L 22 20 L 34 11 L 46 3" fill="none" stroke="#fcd34d" stroke-width="1.6" stroke-linejoin="round" stroke-opacity="0.88"/>
+          <polygon points="10,21 17,12 22,21 17,30" fill="#f97316" fill-opacity="0.72" stroke="#fef08a" stroke-width="0.9"/>
+          <path d="M 38 35.5 L 526 35.5" stroke="#ef4444" stroke-width="1" stroke-opacity="0.55"/>
         </svg>`,
       p2Svg: `
-        <svg viewBox="0 0 560 40" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-          <!-- Water Tribe Flowing Wave Crest -->
-          <path d="M 558 34 Q 546 6 520 8 Q 500 10 486 4 L 2 4" fill="none" stroke="#38bdf8" stroke-width="2" stroke-opacity="0.9"/>
-          <path d="M 544 20 A 10 10 0 1 1 530 12 A 7 7 0 1 0 544 20 Z" fill="#bae6fd" opacity="0.75"/>
+        <svg viewBox="0 0 544 40" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="avak-p2rim" x1="1" y1="0" x2="0" y2="0">
+              <stop offset="0%" stop-color="#e0f2fe"/>
+              <stop offset="45%" stop-color="#38bdf8"/>
+              <stop offset="100%" stop-color="#0284c7"/>
+            </linearGradient>
+          </defs>
+          <!-- Northern Water Tribe Flowing Wave-Curved Inner Rim -->
+          <path d="M 6 2 L 524 2 C 536 2, 542 10, 542 20 C 542 30, 536 38, 524 38 L 6 38" fill="none" stroke="url(#avak-p2rim)" stroke-width="1.6" stroke-opacity="0.92"/>
+          <!-- Carved Ice-Wave Swirl & Crescent Moon Accent on Outer Right -->
+          <path d="M 534 11 C 522 10, 514 15, 504 12 C 496 9.5, 488 6, 476 6" fill="none" stroke="#bae6fd" stroke-width="1.35" stroke-linecap="round" stroke-opacity="0.82"/>
+          <path d="M 533 29 C 522 30, 513 26, 502 29" fill="none" stroke="#38bdf8" stroke-width="1.2" stroke-linecap="round" stroke-opacity="0.72"/>
+          <path d="M 532 16 A 6.2 6.2 0 1 0 532 24.5 A 4.8 4.8 0 1 1 532 16 Z" fill="#e0f2fe" opacity="0.88"/>
         </svg>`,
       centerSvg: ''
     }),
 
     /* =========================================================================
-       AVATAR #3: RAAVA SPIRIT STATE (Floating Luminous Lotus & Spirit Ribbons!)
+       AVATAR #3: ESTADO AVATAR · TEMPLO DEL AIRE (Aang's Luminous Arrow & Spirit Lotus!)
+       Deep temple twilight stone illuminated by Aang's iconic sky-blue Airbender
+       arrow chevrons, spirit-lotus filigree, and flowing luminous wind ribbons.
        ========================================================================= */
     'avatar-avatar-state': () => ({
       stageSvg: `
         <svg viewBox="0 0 1920 140" width="1920" height="140" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
           <defs>
             <linearGradient id="avsp-l" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.95"/>
-              <stop offset="100%" stop-color="#e0f2fe" stop-opacity="0.45"/>
+              <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.96"/>
+              <stop offset="65%" stop-color="#e0f2fe" stop-opacity="0.85"/>
+              <stop offset="100%" stop-color="#7dd3fc" stop-opacity="0.4"/>
             </linearGradient>
             <linearGradient id="avsp-r" x1="1" y1="0" x2="0" y2="0">
-              <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.95"/>
-              <stop offset="100%" stop-color="#fef9c3" stop-opacity="0.45"/>
+              <stop offset="0%" stop-color="#f5c542" stop-opacity="0.96"/>
+              <stop offset="65%" stop-color="#fef9c3" stop-opacity="0.85"/>
+              <stop offset="100%" stop-color="#fde047" stop-opacity="0.4"/>
             </linearGradient>
           </defs>
-          <!-- Flowing Luminous Raava Spirit Trails arching cleanly at y=8..19 BEHIND .sb-center -->
-          <path d="M 764 16 C 804 7, 846 11, 960 12" fill="none" stroke="url(#avsp-l)" stroke-width="2.4" stroke-linecap="round"/>
-          <path d="M 764 21 C 802 14, 844 16, 960 16" fill="none" stroke="#7dd3fc" stroke-width="1" stroke-opacity="0.62"/>
-          <path d="M 1156 16 C 1116 7, 1074 11, 960 12" fill="none" stroke="url(#avsp-r)" stroke-width="2.4" stroke-linecap="round"/>
-          <path d="M 1156 21 C 1118 14, 1076 16, 960 16" fill="none" stroke="#fde68a" stroke-width="1" stroke-opacity="0.62"/>
-          <circle cx="790" cy="9" r="2.2" fill="#e0f2fe" opacity="0.88"/>
-          <circle cx="1130" cy="9" r="2.2" fill="#fef9c3" opacity="0.88"/>
+          <!-- Flowing Spirit-Air Energy Ribbons arching cleanly at y=6..19 behind .sb-center -->
+          <path d="M 764 14 C 796 6, 840 10, 960 11" fill="none" stroke="#041224" stroke-width="4.4" stroke-linecap="round"/>
+          <path d="M 764 14 C 796 6, 840 10, 960 11" fill="none" stroke="url(#avsp-l)" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M 764 19 C 800 13, 842 16, 960 16" fill="none" stroke="#7dd3fc" stroke-width="1" stroke-opacity="0.65"/>
+          <path d="M 1156 14 C 1124 6, 1080 10, 960 11" fill="none" stroke="#1a1204" stroke-width="4.4" stroke-linecap="round"/>
+          <path d="M 1156 14 C 1124 6, 1080 10, 960 11" fill="none" stroke="url(#avsp-r)" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M 1156 19 C 1120 13, 1078 16, 960 16" fill="none" stroke="#fde68a" stroke-width="1" stroke-opacity="0.65"/>
+          <!-- Iconic Aang Airbender Arrow Chevrons in Clear Shoulders (pointing toward center!) -->
+          <g transform="translate(788, 12)">
+            <path d="M -12 -3 L -1 -3 L -1 -6.5 L 11 0 L -1 6.5 L -1 3 L -12 3 Z" fill="#e0f2fe" stroke="#082f49" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M -9 -1.2 L 1 -1.2 L 6.5 0 L 1 1.2 L -9 1.2 Z" fill="#38bdf8" opacity="0.72"/>
+          </g>
+          <g transform="translate(1132, 12)">
+            <path d="M 12 -3 L 1 -3 L 1 -6.5 L -11 0 L 1 6.5 L 1 3 L 12 3 Z" fill="#fef9c3" stroke="#451a03" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M 9 -1.2 L -1 -1.2 L -6.5 0 L -1 1.2 L 9 1.2 Z" fill="#f59e0b" opacity="0.72"/>
+          </g>
+          <!-- Tiny White Lotus Petals framing outer edge of center -->
+          <polygon points="818,12 823,8 828,12 823,16" fill="#e0f2fe" stroke="#0c4a6e" stroke-width="0.9"/>
+          <polygon points="1102,12 1097,8 1092,12 1097,16" fill="#fef9c3" stroke="#78350f" stroke-width="0.9"/>
         </svg>`,
       p1Svg: `
-        <svg viewBox="0 0 560 40" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M 18 3 C 6 12, 6 28, 18 37 L 546 37 C 556 28, 556 12, 546 3 Z" fill="none" stroke="#7dd3fc" stroke-width="1.5" stroke-opacity="0.8"/>
-          <circle cx="14" cy="20" r="3" fill="#e0f2fe"/>
+        <svg viewBox="0 0 544 40" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="avsp-p1f" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#e0f2fe"/>
+              <stop offset="40%" stop-color="#38bdf8"/>
+              <stop offset="100%" stop-color="#0284c7"/>
+            </linearGradient>
+          </defs>
+          <!-- Temple Sanctuary Lotus-Arch Frame -->
+          <path d="M 18 2.2 C 6 10, 6 30, 18 37.8 L 530 37.8 C 540 30, 540 10, 530 2.2 Z" fill="none" stroke="url(#avsp-p1f)" stroke-width="1.5" stroke-opacity="0.88"/>
+          <!-- Glowing Airbender Arrow Inlay on Outer Left Tip -->
+          <path d="M 3 20 L 15 12 L 15 16.5 L 25 16.5 L 25 23.5 L 15 23.5 L 15 28 Z" fill="#e0f2fe" fill-opacity="0.88" stroke="#082f49" stroke-width="1"/>
+          <!-- Delicate Temple Wind-Cloud Etching -->
+          <path d="M 32 6 Q 58 4 82 6.5 M 32 34 Q 58 36 82 33.5" fill="none" stroke="#7dd3fc" stroke-width="0.9" stroke-opacity="0.48"/>
         </svg>`,
       p2Svg: `
-        <svg viewBox="0 0 560 40" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M 14 3 C 4 12, 4 28, 14 37 L 542 37 C 554 28, 554 12, 542 3 Z" fill="none" stroke="#fde047" stroke-width="1.5" stroke-opacity="0.8"/>
-          <circle cx="546" cy="20" r="3" fill="#fef9c3"/>
+        <svg viewBox="0 0 544 40" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="avsp-p2f" x1="1" y1="0" x2="0" y2="0">
+              <stop offset="0%" stop-color="#fef9c3"/>
+              <stop offset="40%" stop-color="#f5c542"/>
+              <stop offset="100%" stop-color="#b45309"/>
+            </linearGradient>
+          </defs>
+          <path d="M 14 2.2 C 4 10, 4 30, 14 37.8 L 526 37.8 C 538 30, 538 10, 526 2.2 Z" fill="none" stroke="url(#avsp-p2f)" stroke-width="1.5" stroke-opacity="0.88"/>
+          <!-- Glowing Spirit-Gold Arrow Inlay on Outer Right Tip -->
+          <path d="M 541 20 L 529 12 L 529 16.5 L 519 16.5 L 519 23.5 L 529 23.5 L 529 28 Z" fill="#fef9c3" fill-opacity="0.88" stroke="#451a03" stroke-width="1"/>
+          <path d="M 512 6 Q 486 4 462 6.5 M 512 34 Q 486 36 462 33.5" fill="none" stroke="#fde68a" stroke-width="0.9" stroke-opacity="0.48"/>
         </svg>`,
       centerSvg: ''
     }),
 
     /* =========================================================================
-       AVATAR #4: BA SING SE CARVED JADE (Stone Slab + Earth Kingdom Coin Motif!)
+       AVATAR #4: REINO TIERRA · MONEDA DE BA SING SE (Carved Jade & Basalt!)
+       Chiseled Ba Sing Se stone monoliths, subtle jade mineral veining, stepped
+       bronze brackets, and authentic Earth Kingdom circular square-holed coins.
        ========================================================================= */
     'avatar-earth-kingdom': () => ({
       stageSvg: `
         <svg viewBox="0 0 1920 140" width="1920" height="140" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
-          <!-- Carved Imperial Jade Stone Beams docking seamlessly BEHIND .sb-center (y=8..17) -->
-          <polygon points="764,9 960,9 960,17 764,17" fill="#0b2117" stroke="#10b981" stroke-width="1.5"/>
-          <polygon points="1156,9 960,9 960,17 1156,17" fill="#211709" stroke="#f59e0b" stroke-width="1.5"/>
-          <rect x="780" y="11" width="10" height="4" fill="#34d399"/>
-          <rect x="1130" y="11" width="10" height="4" fill="#fbbf24"/>
+          <defs>
+            <linearGradient id="avek-jade" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#194230"/>
+              <stop offset="100%" stop-color="#091a12"/>
+            </linearGradient>
+            <linearGradient id="avek-bronze" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#3b2b10"/>
+              <stop offset="100%" stop-color="#171006"/>
+            </linearGradient>
+          </defs>
+          <!-- Carved Ba Sing Se Stone Lintel Beam docking seamlessly behind .sb-center (y=7..17) -->
+          <polygon points="764,8 960,8 960,17 764,17" fill="url(#avek-jade)" stroke="#050e0a" stroke-width="2"/>
+          <polygon points="1156,8 960,8 960,17 1156,17" fill="url(#avek-bronze)" stroke="#0e0a04" stroke-width="2"/>
+          <line x1="764" y1="10" x2="960" y2="10" stroke="#34d399" stroke-width="1.3" stroke-opacity="0.85"/>
+          <line x1="960" y1="10" x2="1156" y2="10" stroke="#f5b83d" stroke-width="1.3" stroke-opacity="0.85"/>
+          <!-- Carved Earth Kingdom Circular Coin Emblems (Circle + Square Center Hole) in Clear Shoulders -->
+          <g transform="translate(788, 12.5)">
+            <circle r="7.5" fill="#0e2c1f" stroke="#050e0a" stroke-width="1.8"/>
+            <circle r="6.3" fill="none" stroke="#34d399" stroke-width="1.4"/>
+            <rect x="-2.4" y="-2.4" width="4.8" height="4.8" fill="#050e0a" stroke="#a7f3d0" stroke-width="1.1"/>
+          </g>
+          <g transform="translate(1132, 12.5)">
+            <circle r="7.5" fill="#2a1e0a" stroke="#0e0a04" stroke-width="1.8"/>
+            <circle r="6.3" fill="none" stroke="#f5b83d" stroke-width="1.4"/>
+            <rect x="-2.4" y="-2.4" width="4.8" height="4.8" fill="#0e0a04" stroke="#fde68a" stroke-width="1.1"/>
+          </g>
+          <!-- Stepped Stone Keystones -->
+          <rect x="804" y="10.5" width="12" height="4" fill="#10b981" stroke="#050e0a" stroke-width="0.9"/>
+          <rect x="1104" y="10.5" width="12" height="4" fill="#d99b26" stroke="#0e0a04" stroke-width="0.9"/>
         </svg>`,
       p1Svg: `
-        <svg viewBox="0 0 560 40" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-          <!-- Stepped Stone Monolith Corners & Rivets -->
-          <path d="M 10 2 L 552 2 L 558 8 L 558 32 L 552 38 L 10 38 L 2 30 L 2 10 Z" fill="none" stroke="#34d399" stroke-width="1.8" stroke-opacity="0.82"/>
-          <rect x="7" y="16" width="6" height="8" fill="#10b981" stroke="#a7f3d0" stroke-width="0.8"/>
+        <svg viewBox="0 0 544 40" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <pattern id="avek-vein-l" width="48" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 0 14 L 18 10 L 34 18 L 48 14 M 8 32 L 26 26 L 44 33" fill="none" stroke="#6ee7b7" stroke-width="0.7" stroke-opacity="0.08"/>
+            </pattern>
+          </defs>
+          <path d="M 10 2 L 534 2 L 542 10 L 542 30 L 534 38 L 10 38 L 2 30 L 2 10 Z" fill="url(#avek-vein-l)"/>
+          <!-- Stepped Chiseled Basalt & Jade Frame -->
+          <path d="M 10 2.2 L 534 2.2 L 541.8 10 L 541.8 30 L 534 37.8 L 10 37.8 L 2.2 30 L 2.2 10 Z" fill="none" stroke="#34d399" stroke-width="1.7" stroke-opacity="0.88"/>
+          <path d="M 12 5 L 531 5" stroke="#a7f3d0" stroke-width="0.7" stroke-opacity="0.38"/>
+          <!-- Outer Earth Kingdom Stone Coin Inlay -->
+          <g transform="translate(11, 20)">
+            <circle r="5.5" fill="#091f15" stroke="#34d399" stroke-width="1.3"/>
+            <rect x="-1.9" y="-1.9" width="3.8" height="3.8" fill="none" stroke="#a7f3d0" stroke-width="1"/>
+          </g>
         </svg>`,
       p2Svg: `
-        <svg viewBox="0 0 560 40" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M 8 2 L 550 2 L 558 10 L 558 30 L 550 38 L 8 38 L 2 32 L 2 8 Z" fill="none" stroke="#fbbf24" stroke-width="1.8" stroke-opacity="0.82"/>
-          <rect x="547" y="16" width="6" height="8" fill="#f59e0b" stroke="#fde68a" stroke-width="0.8"/>
+        <svg viewBox="0 0 544 40" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <pattern id="avek-vein-r" width="48" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 0 14 L 18 18 L 34 10 L 48 14 M 6 32 L 24 27 L 42 33" fill="none" stroke="#fde68a" stroke-width="0.7" stroke-opacity="0.08"/>
+            </pattern>
+          </defs>
+          <path d="M 10 2 L 534 2 L 542 10 L 542 30 L 534 38 L 10 38 L 2 30 L 2 10 Z" fill="url(#avek-vein-r)"/>
+          <path d="M 10 2.2 L 534 2.2 L 541.8 10 L 541.8 30 L 534 37.8 L 10 37.8 L 2.2 30 L 2.2 10 Z" fill="none" stroke="#e5a932" stroke-width="1.7" stroke-opacity="0.88"/>
+          <path d="M 13 5 L 532 5" stroke="#fef08a" stroke-width="0.7" stroke-opacity="0.38"/>
+          <g transform="translate(533, 20)">
+            <circle r="5.5" fill="#211707" stroke="#f5b83d" stroke-width="1.3"/>
+            <rect x="-1.9" y="-1.9" width="3.8" height="3.8" fill="none" stroke="#fde68a" stroke-width="1"/>
+          </g>
         </svg>`,
       centerSvg: ''
     }),
 
     /* =========================================================================
-       AVATAR #5: AIR NOMAD BAMBOO SCROLL (Unrolled Ancient Scroll + Glued 3D Wood Rollers!)
+       AVATAR #5: PERGAMINO NÓMADA DEL AIRE (ATLA Episode Title Scroll!)
+       Unrolled aged rice-paper scroll with turned lacquered rosewood rollers,
+       antique brass finial caps, silk cord ties, fine paper grain & Air Nomad
+       triple-spiral cloud filigree bridging cleanly behind .sb-center.
        ========================================================================= */
     'avatar-air-temple-light': () => ({
       stageSvg: `
         <svg viewBox="0 0 1920 140" width="1920" height="140" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
-          <!-- Air Nomad Swirl Cloud Filigree bridging cleanly BEHIND .sb-center with signature curls in clear outer shoulders -->
-          <line x1="764" y1="13" x2="960" y2="13" stroke="#ea580c" stroke-width="2" stroke-linecap="round"/>
-          <line x1="960" y1="13" x2="1156" y2="13" stroke="#0284c7" stroke-width="2" stroke-linecap="round"/>
-          <path d="M 776 13 Q 782 5 790 6 Q 796 7 795 12 Q 794 15 789 14 Q 786 13 788 10" fill="none" stroke="#ea580c" stroke-width="1.8" stroke-linecap="round"/>
-          <path d="M 1144 13 Q 1138 5 1130 6 Q 1124 7 1125 12 Q 1126 15 1131 14 Q 1134 13 1132 10" fill="none" stroke="#0284c7" stroke-width="1.8" stroke-linecap="round"/>
+          <!-- Silk-Cord & Air Nomad Swirling Wind Filigree bridging behind .sb-center (y=4..20) -->
+          <line x1="764" y1="12.5" x2="960" y2="12.5" stroke="#2c1608" stroke-width="3.4"/>
+          <line x1="764" y1="12.5" x2="960" y2="12.5" stroke="#d95b16" stroke-width="1.7"/>
+          <line x1="960" y1="12.5" x2="1156" y2="12.5" stroke="#0d2236" stroke-width="3.4"/>
+          <line x1="960" y1="12.5" x2="1156" y2="12.5" stroke="#0284c7" stroke-width="1.7"/>
+          <!-- Authentic Air Nomad Swirl Cloud Curls in Clear Outer Shoulders -->
+          <path d="M 772 12.5 C 776 5, 786 4.5, 792 8.5 C 796 11.5, 793 16, 788 15.2 C 784.5 14.5, 785 10.5, 788.5 10.5"
+                fill="none" stroke="#2c1608" stroke-width="3.1" stroke-linecap="round"/>
+          <path d="M 772 12.5 C 776 5, 786 4.5, 792 8.5 C 796 11.5, 793 16, 788 15.2 C 784.5 14.5, 785 10.5, 788.5 10.5"
+                fill="none" stroke="#f59e0b" stroke-width="1.45" stroke-linecap="round"/>
+          <path d="M 1148 12.5 C 1144 5, 1134 4.5, 1128 8.5 C 1124 11.5, 1127 16, 1132 15.2 C 1135.5 14.5, 1135 10.5, 1131.5 10.5"
+                fill="none" stroke="#0d2236" stroke-width="3.1" stroke-linecap="round"/>
+          <path d="M 1148 12.5 C 1144 5, 1134 4.5, 1128 8.5 C 1124 11.5, 1127 16, 1132 15.2 C 1135.5 14.5, 1135 10.5, 1131.5 10.5"
+                fill="none" stroke="#38bdf8" stroke-width="1.45" stroke-linecap="round"/>
+          <!-- Air Nomad Spiral Medallions (x=812 & x=1108) -->
+          <g transform="translate(812, 12.5)">
+            <circle r="6.8" fill="#faf0d7" stroke="#3b1d0c" stroke-width="1.6"/>
+            <path d="M -3 0.8 C -3 -2.2, 1.5 -3, 2.5 -0.6 C 3.2 1.4, 0.2 2.8, -1.2 1.4 C -2 0.6, -0.7 -0.8, 0.5 -0.3" fill="none" stroke="#c2410c" stroke-width="1.35" stroke-linecap="round"/>
+          </g>
+          <g transform="translate(1108, 12.5)">
+            <circle r="6.8" fill="#faf0d7" stroke="#132e47" stroke-width="1.6"/>
+            <path d="M 3 0.8 C 3 -2.2, -1.5 -3, -2.5 -0.6 C -3.2 1.4, -0.2 2.8, 1.2 1.4 C 2 0.6, 0.7 -0.8, -0.5 -0.3" fill="none" stroke="#0369a1" stroke-width="1.35" stroke-linecap="round"/>
+          </g>
         </svg>`,
       p1Svg: `
         <svg viewBox="0 0 544 40" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" overflow="visible">
           <defs>
             <linearGradient id="avas-w1" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stop-color="#451a03"/>
-              <stop offset="45%" stop-color="#92400e"/>
-              <stop offset="75%" stop-color="#b45309"/>
-              <stop offset="100%" stop-color="#290f02"/>
+              <stop offset="0%" stop-color="#2b1206"/>
+              <stop offset="32%" stop-color="#7c3412"/>
+              <stop offset="62%" stop-color="#b45309"/>
+              <stop offset="85%" stop-color="#5c240a"/>
+              <stop offset="100%" stop-color="#1f0c04"/>
             </linearGradient>
+            <linearGradient id="avas-brass1" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#8c5e10"/>
+              <stop offset="45%" stop-color="#fef08a"/>
+              <stop offset="100%" stop-color="#78490a"/>
+            </linearGradient>
+            <pattern id="avas-paper1" width="32" height="10" patternUnits="userSpaceOnUse">
+              <line x1="0" y1="3" x2="32" y2="3" stroke="#8c541d" stroke-width="0.5" stroke-opacity="0.09"/>
+              <line x1="0" y1="8" x2="32" y2="8" stroke="#5c2d12" stroke-width="0.4" stroke-opacity="0.06"/>
+            </pattern>
           </defs>
-          <!-- 3D Lacquered Wooden Scroll Roller GLUED directly to outer left edge of P1 parchment! -->
-          <rect x="-10" y="-3" width="13" height="46" rx="5" fill="url(#avas-w1)" stroke="#fef08a" stroke-width="1.2"/>
-          <rect x="-8" y="-6" width="9" height="5" rx="2" fill="#eab308"/>
-          <rect x="-8" y="41" width="9" height="5" rx="2" fill="#eab308"/>
-          <line x1="6" y1="4" x2="538" y2="4" stroke="#b45309" stroke-opacity="0.45" stroke-width="1"/>
-          <line x1="6" y1="36" x2="538" y2="36" stroke="#b45309" stroke-opacity="0.45" stroke-width="1"/>
+          <!-- Subtle Aged Rice-Paper Grain & Inner Sumi-e Scroll Rules -->
+          <rect x="3" y="3" width="538" height="34" fill="url(#avas-paper1)"/>
+          <line x1="5" y1="4" x2="539" y2="4" stroke="#9a4e1a" stroke-opacity="0.52" stroke-width="1"/>
+          <line x1="5" y1="36" x2="539" y2="36" stroke="#9a4e1a" stroke-opacity="0.52" stroke-width="1"/>
+          <!-- Subtle Corner Ink Bracket -->
+          <path d="M 8 8 L 16 8 M 8 32 L 16 32" stroke="#c2410c" stroke-width="1.2" stroke-opacity="0.55"/>
+          <!-- 3D Lacquered Rosewood Scroll Roller + Turned Brass Finials (glued to outer P1 edge) -->
+          <rect x="-11" y="-3" width="13.5" height="46" rx="4.5" fill="url(#avas-w1)" stroke="#1c0b03" stroke-width="1.4"/>
+          <line x1="-6.5" y1="-1" x2="-6.5" y2="41" stroke="#fde68a" stroke-opacity="0.32" stroke-width="1"/>
+          <rect x="-8.5" y="-6.5" width="8.5" height="4.5" rx="1.8" fill="url(#avas-brass1)" stroke="#1c0b03" stroke-width="1.1"/>
+          <rect x="-8.5" y="42" width="8.5" height="4.5" rx="1.8" fill="url(#avas-brass1)" stroke="#1c0b03" stroke-width="1.1"/>
+          <!-- Vermilion Silk Binding Ring -->
+          <rect x="-11.5" y="16" width="14.5" height="8" rx="1.5" fill="#b91c1c" stroke="#1c0b03" stroke-width="1"/>
+          <line x1="-11" y1="20" x2="2.5" y2="20" stroke="#fef08a" stroke-width="0.9" stroke-opacity="0.8"/>
         </svg>`,
       p2Svg: `
         <svg viewBox="0 0 544 40" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" overflow="visible">
           <defs>
             <linearGradient id="avas-w2" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stop-color="#290f02"/>
-              <stop offset="30%" stop-color="#b45309"/>
-              <stop offset="65%" stop-color="#92400e"/>
-              <stop offset="100%" stop-color="#451a03"/>
+              <stop offset="0%" stop-color="#1f0c04"/>
+              <stop offset="15%" stop-color="#5c240a"/>
+              <stop offset="38%" stop-color="#b45309"/>
+              <stop offset="68%" stop-color="#7c3412"/>
+              <stop offset="100%" stop-color="#2b1206"/>
             </linearGradient>
+            <linearGradient id="avas-brass2" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#78490a"/>
+              <stop offset="55%" stop-color="#fef08a"/>
+              <stop offset="100%" stop-color="#8c5e10"/>
+            </linearGradient>
+            <pattern id="avas-paper2" width="32" height="10" patternUnits="userSpaceOnUse">
+              <line x1="0" y1="3" x2="32" y2="3" stroke="#8c541d" stroke-width="0.5" stroke-opacity="0.09"/>
+              <line x1="0" y1="8" x2="32" y2="8" stroke="#5c2d12" stroke-width="0.4" stroke-opacity="0.06"/>
+            </pattern>
           </defs>
-          <!-- 3D Lacquered Wooden Scroll Roller GLUED directly to outer right edge of P2 parchment! -->
-          <rect x="541" y="-3" width="13" height="46" rx="5" fill="url(#avas-w2)" stroke="#fef08a" stroke-width="1.2"/>
-          <rect x="543" y="-6" width="9" height="5" rx="2" fill="#eab308"/>
-          <rect x="543" y="41" width="9" height="5" rx="2" fill="#eab308"/>
-          <line x1="6" y1="4" x2="538" y2="4" stroke="#0369a1" stroke-opacity="0.45" stroke-width="1"/>
-          <line x1="6" y1="36" x2="538" y2="36" stroke="#0369a1" stroke-opacity="0.45" stroke-width="1"/>
+          <rect x="3" y="3" width="538" height="34" fill="url(#avas-paper2)"/>
+          <line x1="5" y1="4" x2="539" y2="4" stroke="#0c5a8a" stroke-opacity="0.48" stroke-width="1"/>
+          <line x1="5" y1="36" x2="539" y2="36" stroke="#0c5a8a" stroke-opacity="0.48" stroke-width="1"/>
+          <path d="M 536 8 L 528 8 M 536 32 L 528 32" stroke="#0369a1" stroke-width="1.2" stroke-opacity="0.55"/>
+          <!-- 3D Lacquered Rosewood Scroll Roller + Turned Brass Finials (glued to outer P2 edge) -->
+          <rect x="541.5" y="-3" width="13.5" height="46" rx="4.5" fill="url(#avas-w2)" stroke="#1c0b03" stroke-width="1.4"/>
+          <line x1="550.5" y1="-1" x2="550.5" y2="41" stroke="#fde68a" stroke-opacity="0.32" stroke-width="1"/>
+          <rect x="544" y="-6.5" width="8.5" height="4.5" rx="1.8" fill="url(#avas-brass2)" stroke="#1c0b03" stroke-width="1.1"/>
+          <rect x="544" y="42" width="8.5" height="4.5" rx="1.8" fill="url(#avas-brass2)" stroke="#1c0b03" stroke-width="1.1"/>
+          <!-- Indigo Silk Binding Ring -->
+          <rect x="541" y="16" width="14.5" height="8" rx="1.5" fill="#1d4ed8" stroke="#0c192c" stroke-width="1"/>
+          <line x1="541.5" y1="20" x2="555" y2="20" stroke="#e0f2fe" stroke-width="0.9" stroke-opacity="0.8"/>
+        </svg>`,
+      centerSvg: ''
+    }),
+
+    /* =========================================================================
+       VALQUIRIA AVATAR #1: OBSIDIAN CREST (Zero-overlap 1920x1080 Valquiria Rail + Armor Bevels)
+       ========================================================================= */
+    'valq-avatar-crest': () => ({
+      stageSvg: `
+        <svg viewBox="0 0 1920 140" width="1920" height="140" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+          <!-- Razor Valquiria top rail strictly inside y=10..15 behind .sb-center (100% clear of WINS & 41 timer!) -->
+          <line x1="764" y1="12" x2="1156" y2="12" stroke="#FF0050" stroke-width="2.2"/>
+          <line x1="764" y1="15" x2="1156" y2="15" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="1"/>
+          <polygon points="768,12 782,6 792,12 782,18" fill="#FF0050"/>
+          <polygon points="1152,12 1138,6 1128,12 1138,18" fill="#FF0050"/>
+        </svg>`,
+      p1Svg: `
+        <svg viewBox="0 0 544 40" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M 12 1.5 L 535 1.5 L 542.5 9 L 542.5 38.5 L 9 38.5 L 1.5 31 L 1.5 12 Z" fill="none" stroke="#FF0050" stroke-width="1.4" stroke-opacity="0.72"/>
+          <polygon points="0,12 12,0 24,0 12,12" fill="#FF0050" fill-opacity="0.9"/>
+        </svg>`,
+      p2Svg: `
+        <svg viewBox="0 0 544 40" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M 9 1.5 L 532 1.5 L 542.5 12 L 542.5 31 L 535 38.5 L 1.5 38.5 L 1.5 9 Z" fill="none" stroke="#FF0050" stroke-width="1.4" stroke-opacity="0.72"/>
+          <polygon points="544,12 532,0 520,0 532,12" fill="#FF0050" fill-opacity="0.9"/>
+        </svg>`,
+      centerSvg: ''
+    }),
+
+    /* =========================================================================
+       VALQUIRIA AVATAR #2: INK & CRIMSON (Editorial White Broadcast Frame — Zero Overlap!)
+       ========================================================================= */
+    'valq-avatar-white': () => ({
+      stageSvg: `
+        <svg viewBox="0 0 1920 140" width="1920" height="140" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+          <!-- Crisp #000000 + #FF0050 top hairline rail clearing WINS & 41 diamond timer -->
+          <line x1="764" y1="12" x2="1156" y2="12" stroke="#000000" stroke-width="2.4"/>
+          <line x1="764" y1="14.5" x2="1156" y2="14.5" stroke="#FF0050" stroke-width="1.4"/>
+          <rect x="770" y="9" width="12" height="6" fill="#FF0050"/>
+          <rect x="1138" y="9" width="12" height="6" fill="#000000"/>
+        </svg>`,
+      p1Svg: `
+        <svg viewBox="0 0 544 40" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M 1 1 L 543 1 L 543 39 L 1 39 Z" fill="none" stroke="#000000" stroke-width="2"/>
+          <rect x="0" y="0" width="6" height="40" fill="#FF0050"/>
+        </svg>`,
+      p2Svg: `
+        <svg viewBox="0 0 544 40" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M 1 1 L 543 1 L 543 39 L 1 39 Z" fill="none" stroke="#000000" stroke-width="2"/>
+          <rect x="538" y="0" width="6" height="40" fill="#000000"/>
         </svg>`,
       centerSvg: ''
     })

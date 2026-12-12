@@ -121,7 +121,7 @@ export const DEFAULT_VS = {
   matchupCardRadius: -1,       // -1 = auto (12px), else 0..28px
   matchupShellOpacity: 72,     // 0..100% shell panel backdrop opacity over VS Design stage
   source: 'current',           // 'current' | 'next' | 'custom'
-  design: 'arcade-pop',        // 42 built-in broadcast designs from vs-designs.js
+  design: 'valq-vs-semanales', // 5 official Valquiria VS designs from vs-designs.js
   game: 'tekken8',
   pack: 'full',
   avatarMode: 'hero-fallback', // 'badge' | 'hero-fallback' | 'portrait-hero' | 'off'
@@ -410,7 +410,7 @@ export const DEFAULT_RESULTS = {
   winnerBadge: 'TOURNAMENT CHAMPION',
   winnerTagline: '',         // Optional subtitle / achievement line (e.g. '3-0 GRAND FINALS · UNDEFEATED')
   winnerCustomImage: '',     // Optional custom image override (/media/vs-art/...) for the spotlighted player
-  design: 'res-evo-gold',
+  design: 'valq-res-champ-crimson',
   layoutOverride: 'theme',   // 'theme' | 'winner-1p' | 'champ-left' | 'podium-top' | 'esports-grid' | 'tower-ladder' | 'top4-quad' | 'podium-3' | 'editorial-rows' | 'skew-neon' | 'crown-graffiti' | 'vertical-podium' | 'poster-rows' | 'comic-panels'
   cardStyle: 'theme',        // 'theme' | 'angled' | 'chamfer' | 'sharp' | 'glass' | 'comic' | 'minimal'
   game: 'tekken8',
@@ -518,7 +518,7 @@ export const DEFAULT_TOP8 = {
 export const DEFAULT_BRACKETS = {
   visible: true,
   mode: 'top8-de',                  // 'top8-de' | 'pools-groups' | 'pool-tree' | 'top16-table'
-  design: 'bk-cpt-combo-breaker',
+  design: 'valq-bk-crimson-broadcast',
   title: 'FGC OPEN CHAMPIONSHIP — TOP 8',
   subtitle: 'DOUBLE ELIMINATION FINALS',
   badgeText: '',
@@ -620,7 +620,7 @@ export const DEFAULT_STATE = {
   visible: true,
   introNonce: 0,
   scorebarMode: 'normal', // 'normal' | 'team-battle'
-  theme: 't8-native-hud',
+  theme: 'valq-tk8-blade',
   round: 'ROUND 1',
   format: 'FT3',
   tournament: '',

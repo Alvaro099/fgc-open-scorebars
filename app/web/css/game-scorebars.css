@@ -1618,17 +1618,22 @@ body.bg-mk1 #hud-guides-mk1 {
 }
 
 @keyframes subtleEmberPulse {
-  0%, 100% { filter: drop-shadow(0 0 8px rgba(249, 115, 22, 0.35)); }
-  50% { filter: drop-shadow(0 0 15px rgba(251, 146, 60, 0.65)); }
+  0%, 100% { box-shadow: 0 4px 14px rgba(0, 0, 0, 0.78), 0 2px 10px rgba(220, 38, 38, 0.28); }
+  50% { box-shadow: 0 4px 16px rgba(0, 0, 0, 0.82), 0 2px 16px rgba(249, 115, 22, 0.52); }
 }
 
 @keyframes subtleSpiritFloat {
-  0%, 100% { filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.4)); }
-  50% { filter: drop-shadow(0 0 18px rgba(125, 211, 252, 0.72)); }
+  0%, 100% { box-shadow: 0 4px 16px rgba(0, 0, 0, 0.76), 0 2px 12px rgba(56, 189, 248, 0.28), inset 0 1px 0 rgba(224, 242, 254, 0.24); }
+  50% { box-shadow: 0 4px 18px rgba(0, 0, 0, 0.8), 0 2px 18px rgba(125, 211, 252, 0.52), inset 0 1px 0 rgba(224, 242, 254, 0.42); }
+}
+
+@keyframes subtleSpiritGold {
+  0%, 100% { box-shadow: 0 4px 16px rgba(0, 0, 0, 0.76), 0 2px 12px rgba(245, 197, 66, 0.26), inset 0 1px 0 rgba(254, 249, 195, 0.22); }
+  50% { box-shadow: 0 4px 18px rgba(0, 0, 0, 0.8), 0 2px 18px rgba(251, 191, 36, 0.48), inset 0 1px 0 rgba(254, 249, 195, 0.38); }
 }
 
 /* ============================================================================
-   4B. AVATAR LEGENDS: THE FIGHTING GAME — 5 ARCHITECTURALLY UNIQUE PRESETS!
+   4B. AVATAR LEGENDS: THE FIGHTING GAME — 5 ARCHITECTURALLY UNIQUE ATLA PRESETS!
    Exact 1920x1080 Safe Zones (verified with 1px ruler):
      • Portraits: x=0..216 & 1704..1920 | HP Bars: y=54..96 | Spirit/Chi: y=100..160
      • In-game WINS text: x=784..876 & 1044..1136, y=28..48 -> 100% CLEAR!
@@ -1637,7 +1642,7 @@ body.bg-mk1 #hud-guides-mk1 {
 #scorebar-root[data-game="avatar"] {
   --bar-h: 40px;
   --blade-slant: 0px;
-  --safe-outer-pad: 18px;
+  --safe-outer-pad: 20px;
 }
 
 #scorebar-root[data-game="avatar"] .sb-wing {
@@ -1658,19 +1663,35 @@ body.bg-mk1 #hud-guides-mk1 {
 #scorebar-root[data-game="avatar"] .wing-plate {
   height: var(--bar-h, 40px) !important;
   padding: 0 !important;
-  background: var(--gp-bg-p1, linear-gradient(180deg, #1d1813 0%, #0d0b08 100%));
-  border-bottom: 2.5px solid var(--gp-p1, #dc2626);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.75);
+  background: var(--gp-bg-p1, linear-gradient(180deg, #221a12 0%, #0c0907 100%));
+  border-bottom: 2.5px solid var(--gp-p1, #d97706);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.76);
 }
 
 #scorebar-root[data-game="avatar"] .sb-wing.p2 .wing-plate {
-  background: var(--gp-bg-p2, linear-gradient(180deg, #1d1813 0%, #0d0b08 100%));
+  background: var(--gp-bg-p2, linear-gradient(180deg, #1b1815 0%, #0a0908 100%));
   border-bottom: 2.5px solid var(--gp-p2, #2563eb);
 }
 
 #scorebar-root[data-game="avatar"] .player-info {
   gap: 6px !important;
-  padding: 0 10px !important;
+  padding: 0 11px !important;
+}
+
+#scorebar-root[data-game="avatar"] .sb-wing.p1 .flags-group.hidden-el ~ .player-info {
+  padding-left: 24px !important;
+}
+
+#scorebar-root[data-game="avatar"] .sb-wing.p2 .flags-group.hidden-el ~ .player-info {
+  padding-right: 24px !important;
+}
+
+#scorebar-root[data-game="avatar"] .sb-wing.p1 .flags-group {
+  margin-left: 10px;
+}
+
+#scorebar-root[data-game="avatar"] .sb-wing.p2 .flags-group {
+  margin-right: 10px;
 }
 
 #scorebar-root[data-game="avatar"] .name-block {
@@ -1684,16 +1705,16 @@ body.bg-mk1 #hud-guides-mk1 {
 
 #scorebar-root[data-game="avatar"] .player-name {
   font-family: var(--gp-font, 'Cinzel', 'Barlow Condensed', serif);
-  font-size: calc(18.5px * var(--font-scale, 1));
+  font-size: calc(18px * var(--font-scale, 1));
   font-weight: 800;
-  color: var(--gp-tx, #faf5eb);
+  color: var(--gp-tx, #faf3e3);
   letter-spacing: 0.04em;
 }
 
 #scorebar-root[data-game="avatar"] .sponsor-tag {
-  font-size: calc(13.5px * var(--font-scale, 1));
+  font-size: calc(13px * var(--font-scale, 1));
   font-weight: 800;
-  color: var(--gp-sp1, #fbbf24);
+  color: var(--gp-sp1, #f5c754);
 }
 
 #scorebar-root[data-game="avatar"] .sb-wing.p2 .sponsor-tag {
@@ -1704,15 +1725,16 @@ body.bg-mk1 #hud-guides-mk1 {
   width: 46px !important;
   min-width: 46px !important;
   height: 100% !important;
-  background: var(--gp-sc1, linear-gradient(180deg, #dc2626, #991b1b));
-  color: var(--gp-sct1, #ffffff);
-  font-size: 23px !important;
+  background: var(--gp-sc1, linear-gradient(180deg, #d1281d, #8e140c));
+  color: var(--gp-sct1, #fffdf7);
+  font-size: 22px !important;
   font-weight: 900;
+  font-variant-numeric: tabular-nums;
 }
 
 #scorebar-root[data-game="avatar"] .sb-wing.p2 .score-box {
-  background: var(--gp-sc2, linear-gradient(180deg, #3b82f6, #1e40af));
-  color: var(--gp-sct2, #ffffff);
+  background: var(--gp-sc2, linear-gradient(180deg, #2563eb, #153b87));
+  color: var(--gp-sct2, #fffdf7);
 }
 
 #scorebar-root[data-game="avatar"] .variant-chip {
@@ -1734,7 +1756,7 @@ body.bg-mk1 #hud-guides-mk1 {
   padding: 1px 6px !important;
   border-radius: 3px;
   background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(250, 204, 21, 0.3);
+  border: 1px solid rgba(250, 204, 21, 0.32);
   color: #f8fafc;
 }
 
@@ -1751,8 +1773,8 @@ body.bg-mk1 #hud-guides-mk1 {
   min-width: 176px !important;
   max-width: 312px !important;
   padding: 0 20px !important;
-  background: var(--gp-cbg, linear-gradient(180deg, #1a1510, #0b0907)) !important;
-  border-bottom: 2px solid var(--gp-cborder, #eab308) !important;
+  background: var(--gp-cbg, linear-gradient(180deg, #211911, #0d0a07)) !important;
+  border-bottom: 2px solid var(--gp-cborder, #e5b336) !important;
   box-shadow: 0 3px 12px rgba(0, 0, 0, 0.78) !important;
 }
 
@@ -1769,81 +1791,106 @@ body.bg-mk1 #hud-guides-mk1 {
   font-family: var(--gp-font, 'Cinzel', 'Barlow Condensed', serif);
   font-size: 11.5px !important;
   font-weight: 900;
-  color: var(--gp-ct, #fde047) !important;
+  color: var(--gp-ct, #fbe8a6) !important;
   letter-spacing: 0.08em;
 }
 
 #scorebar-root[data-game="avatar"] .format-pill {
   font-size: 9.5px !important;
   padding: 1px 5px !important;
-  background: rgba(250, 204, 21, 0.22) !important;
-  border: 1px solid rgba(250, 204, 21, 0.45);
+  background: rgba(229, 179, 54, 0.22) !important;
+  border: 1px solid rgba(245, 200, 80, 0.48);
   color: #fef08a !important;
   font-weight: 800;
 }
 
+/* Match Point strictly in y=41..54 so it NEVER touches the HP bar (y=54..96)! */
 #scorebar-root[data-game="avatar"] .mp-tag {
-  top: 45px !important;
-  height: 15px !important;
+  top: 41px !important;
+  height: 13px !important;
+  line-height: 13px !important;
   font-size: 8.5px !important;
   padding: 0 10px !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.68) !important;
 }
 
-/* --- AVATAR VARIANT 1: Native Filigree Scroll (Exact Cel-Shaded Black+Gold Game Engine Match!) --- */
+/* --- AVATAR VARIANT 1: Cuatro Naciones · Filigrana Imperial (1:1 ATLA Cel-Shaded HUD!) --- */
 #scorebar-root[data-theme="avatar-four-nations"] .sb-wing.p1 .wing-plate {
   clip-path: polygon(14px 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px), 0 14px);
-  border: 2px solid #0b0907;
-  box-shadow: 0 0 0 2px #0b0907, inset 0 0 0 1.5px rgba(234, 179, 8, 0.72), 0 5px 16px rgba(0, 0, 0, 0.8);
+  border: 2px solid #090705;
+  border-bottom: 2.5px solid #e5b336;
+  box-shadow: 0 0 0 2px #090705, inset 0 0 0 1.5px rgba(229, 179, 54, 0.68), 0 5px 16px rgba(0, 0, 0, 0.82);
 }
 
 #scorebar-root[data-theme="avatar-four-nations"] .sb-wing.p2 .wing-plate {
   clip-path: polygon(10px 0, calc(100% - 14px) 0, 100% 14px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
-  border: 2px solid #0b0907;
-  box-shadow: 0 0 0 2px #0b0907, inset 0 0 0 1.5px rgba(234, 179, 8, 0.72), 0 5px 16px rgba(0, 0, 0, 0.8);
+  border: 2px solid #090705;
+  border-bottom: 2.5px solid #e5b336;
+  box-shadow: 0 0 0 2px #090705, inset 0 0 0 1.5px rgba(229, 179, 54, 0.68), 0 5px 16px rgba(0, 0, 0, 0.82);
 }
 
 #scorebar-root[data-theme="avatar-four-nations"] .score-box {
-  clip-path: polygon(8px 0, 100% 0, 100% 100%, 8px 100%, 0 50%);
+  clip-path: polygon(9px 0, 100% 0, 100% 100%, 9px 100%, 0 50%);
   width: 52px !important;
   min-width: 52px !important;
-  border-left: 2px solid #fde047;
+  border-left: 2px solid #f7d87c;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.72);
 }
 
 #scorebar-root[data-theme="avatar-four-nations"] .sb-wing.p2 .score-box {
-  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 50%, calc(100% - 8px) 100%, 0 100%);
+  clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 50%, calc(100% - 9px) 100%, 0 100%);
   border-left: none;
-  border-right: 2px solid #fde047;
+  border-right: 2px solid #f7d87c;
 }
 
 #scorebar-root[data-theme="avatar-four-nations"] .sb-center {
-  padding: 0 22px !important;
-  border-left: 2px solid var(--gp-cborder, #eab308);
-  border-right: 2px solid var(--gp-cborder, #eab308);
-  border-top: 2px solid #0b0907;
+  padding: 0 24px !important;
+  border-left: 2px solid var(--gp-cborder, #e5b336);
+  border-right: 2px solid var(--gp-cborder, #e5b336);
+  border-top: 2px solid #090705;
   border-radius: 0 0 8px 8px;
-  box-shadow: 0 0 0 2px #0b0907, inset 0 1px 0 rgba(254, 240, 138, 0.34), 0 4px 14px rgba(0, 0, 0, 0.85) !important;
+  box-shadow: 0 0 0 2px #090705, inset 0 1px 0 rgba(255, 244, 194, 0.38), 0 4px 14px rgba(0, 0, 0, 0.86) !important;
 }
 
-/* --- AVATAR VARIANT 2: Agni Kai (ASYMMETRIC Jagged Fire Nation Blade vs. Curved Water Tribe Wave!) --- */
+#scorebar-root[data-theme="avatar-four-nations"]:not(.custom-colors) .variant-chip {
+  background: #23180c !important;
+  border-color: rgba(229, 179, 54, 0.68) !important;
+  color: #fce9a8 !important;
+}
+
+#scorebar-root[data-theme="avatar-four-nations"]:not(.custom-colors) .sb-wing.p2 .variant-chip {
+  background: #0d182b !important;
+  border-color: rgba(125, 211, 252, 0.62) !important;
+  color: #dbeafe !important;
+}
+
+#scorebar-root[data-theme="avatar-four-nations"]:not(.custom-colors) .mp-tag {
+  background: linear-gradient(90deg, #b91c1c, #d97706) !important;
+  color: #fffdf7 !important;
+}
+
+/* --- AVATAR VARIANT 2: Agni Kai (Asymmetric Fire Nation Crown vs. Northern Water Tribe Wave!) --- */
 #scorebar-root[data-theme="avatar-fire-vs-water"] .sb-wing.p1 .wing-plate {
-  clip-path: polygon(18px 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
-  border-top: 2px solid #fb923c;
+  clip-path: polygon(16px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+  border-top: 2px solid #f59e0b;
   border-bottom: 2.5px solid #dc2626;
-  animation: subtleEmberPulse 3.2s ease-in-out infinite;
+  animation: subtleEmberPulse 3.6s ease-in-out infinite;
 }
 
 #scorebar-root[data-theme="avatar-fire-vs-water"] .sb-wing.p1 .score-box {
-  clip-path: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
+  clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
   width: 56px !important;
   min-width: 56px !important;
+  border-left: 1.5px solid rgba(254, 240, 138, 0.65);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.72);
 }
 
 #scorebar-root[data-theme="avatar-fire-vs-water"] .sb-wing.p2 .wing-plate {
   clip-path: none !important;
-  border-radius: 6px 22px 22px 6px !important;
-  border: 1.5px solid rgba(56, 189, 248, 0.72);
+  border-radius: 6px 20px 20px 6px !important;
+  border: 1.5px solid rgba(56, 189, 248, 0.76);
   border-bottom: 2.5px solid #0284c7;
-  box-shadow: 0 4px 18px rgba(2, 132, 199, 0.42);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.76), 0 2px 12px rgba(2, 132, 199, 0.34);
 }
 
 #scorebar-root[data-theme="avatar-fire-vs-water"] .sb-wing.p2 .score-box {
@@ -1854,32 +1901,68 @@ body.bg-mk1 #hud-guides-mk1 {
   margin-left: 5px;
   border-radius: 50% !important;
   clip-path: none !important;
-  border: 2px solid #bae6fd;
-  box-shadow: 0 0 12px rgba(56, 189, 248, 0.65);
-  font-size: 20px !important;
+  border: 2px solid #e0f2fe;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  font-size: 19px !important;
+  text-shadow: 0 1px 3px rgba(4, 22, 40, 0.72);
 }
 
 #scorebar-root[data-theme="avatar-fire-vs-water"] .sb-center {
-  border-radius: 0 0 14px 14px !important;
+  border-radius: 0 0 12px 12px !important;
   clip-path: none !important;
-  border: 1px solid rgba(255, 255, 255, 0.25);
+  border: 1.5px solid rgba(245, 158, 11, 0.55);
   border-top: none;
 }
 
-/* --- AVATAR VARIANT 3: Raava Spirit Portal (Floating Glass Petals + Glowing Spirit Orb Scores!) --- */
+#scorebar-root[data-theme="avatar-fire-vs-water"]:not(.custom-colors) .sb-wing.p1 .variant-chip {
+  background: #2f0c07 !important;
+  border-color: rgba(245, 158, 11, 0.72) !important;
+  color: #fed7aa !important;
+}
+
+#scorebar-root[data-theme="avatar-fire-vs-water"]:not(.custom-colors) .sb-wing.p2 .variant-chip {
+  background: #072038 !important;
+  border-color: rgba(125, 211, 252, 0.72) !important;
+  color: #e0f2fe !important;
+}
+
+#scorebar-root[data-theme="avatar-fire-vs-water"]:not(.custom-colors) .format-pill {
+  background: rgba(245, 158, 11, 0.24) !important;
+  border-color: rgba(254, 240, 138, 0.55) !important;
+  color: #fff6e0 !important;
+}
+
+#scorebar-root[data-theme="avatar-fire-vs-water"]:not(.custom-colors) .sb-wing.p1 .mp-tag {
+  background: #dc2626 !important;
+  color: #fffaf0 !important;
+}
+
+#scorebar-root[data-theme="avatar-fire-vs-water"]:not(.custom-colors) .sb-wing.p2 .mp-tag {
+  background: #0284c7 !important;
+  color: #ffffff !important;
+}
+
+/* --- AVATAR VARIANT 3: Estado Avatar · Templo del Aire (Aang Airbender Arrow & Spirit Lotus!) --- */
 #scorebar-root[data-theme="avatar-avatar-state"] .wing-plate {
-  border-radius: 22px !important;
+  border-radius: 20px !important;
   clip-path: none !important;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1.5px solid rgba(125, 211, 252, 0.58) !important;
-  box-shadow: 0 0 22px rgba(56, 189, 248, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.25);
-  animation: subtleSpiritFloat 3.6s ease-in-out infinite;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1.5px solid rgba(125, 211, 252, 0.72) !important;
+  animation: subtleSpiritFloat 4s ease-in-out infinite;
 }
 
 #scorebar-root[data-theme="avatar-avatar-state"] .sb-wing.p2 .wing-plate {
-  border-color: rgba(253, 224, 71, 0.58) !important;
-  box-shadow: 0 0 22px rgba(251, 191, 36, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  border-color: rgba(245, 197, 66, 0.72) !important;
+  animation: subtleSpiritGold 4s ease-in-out infinite;
+}
+
+#scorebar-root[data-theme="avatar-avatar-state"] .sb-wing.p1 .flags-group.hidden-el ~ .player-info {
+  padding-left: 30px !important;
+}
+
+#scorebar-root[data-theme="avatar-avatar-state"] .sb-wing.p2 .flags-group.hidden-el ~ .player-info {
+  padding-right: 30px !important;
 }
 
 #scorebar-root[data-theme="avatar-avatar-state"] .score-box {
@@ -1887,79 +1970,144 @@ body.bg-mk1 #hud-guides-mk1 {
   min-width: 34px !important;
   height: 34px !important;
   align-self: center;
-  margin: 0 4px;
+  margin: 0 5px;
   border-radius: 50% !important;
   border: 2px solid #e0f2fe;
-  box-shadow: 0 0 14px rgba(125, 211, 252, 0.85);
-  font-size: 20px !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.55), 0 0 10px rgba(125, 211, 252, 0.45);
+  font-size: 19px !important;
+  text-shadow: none !important;
 }
 
 #scorebar-root[data-theme="avatar-avatar-state"] .sb-wing.p2 .score-box {
   border-color: #fef9c3;
-  box-shadow: 0 0 14px rgba(253, 224, 71, 0.85);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.55), 0 0 10px rgba(245, 197, 66, 0.45);
 }
 
 #scorebar-root[data-theme="avatar-avatar-state"] .sb-center {
-  border-radius: 0 0 16px 16px !important;
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(125, 211, 252, 0.65);
+  border-radius: 0 0 14px 14px !important;
+  border: 1.5px solid rgba(125, 211, 252, 0.72);
   border-top: none;
 }
 
-/* --- AVATAR VARIANT 4: Ba Sing Se Carved Jade Monolith + Iconic Earth Kingdom Circular Jade Coin Score! --- */
+#scorebar-root[data-theme="avatar-avatar-state"]:not(.custom-colors) .sb-wing.p1 .variant-chip {
+  background: #09223c !important;
+  border-color: rgba(125, 211, 252, 0.68) !important;
+  color: #e0f2fe !important;
+}
+
+#scorebar-root[data-theme="avatar-avatar-state"]:not(.custom-colors) .sb-wing.p2 .variant-chip {
+  background: #281d0a !important;
+  border-color: rgba(245, 197, 66, 0.68) !important;
+  color: #fef08a !important;
+}
+
+#scorebar-root[data-theme="avatar-avatar-state"]:not(.custom-colors) .format-pill {
+  background: rgba(56, 189, 248, 0.24) !important;
+  border-color: rgba(186, 230, 253, 0.55) !important;
+  color: #e0f2fe !important;
+}
+
+#scorebar-root[data-theme="avatar-avatar-state"]:not(.custom-colors) .sb-wing.p1 .mp-tag {
+  background: #0284c7 !important;
+  color: #f0f9ff !important;
+}
+
+#scorebar-root[data-theme="avatar-avatar-state"]:not(.custom-colors) .sb-wing.p2 .mp-tag {
+  background: #d97706 !important;
+  color: #fffdf7 !important;
+}
+
+/* --- AVATAR VARIANT 4: Reino Tierra · Moneda de Ba Sing Se (Carved Jade Monolith!) --- */
 #scorebar-root[data-theme="avatar-earth-kingdom"] .wing-plate {
   clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px), 0 10px);
-  border: 2px solid #064e3b;
-  box-shadow: inset 0 2px 0 rgba(52, 211, 153, 0.35), 0 5px 16px rgba(0, 0, 0, 0.82);
+  border: 2px solid #052e20;
+  border-bottom: 2.5px solid #10b981;
+  box-shadow: inset 0 2px 0 rgba(110, 231, 183, 0.28), 0 5px 16px rgba(0, 0, 0, 0.84);
 }
 
 #scorebar-root[data-theme="avatar-earth-kingdom"] .sb-wing.p2 .wing-plate {
-  border-color: #78350f;
-  box-shadow: inset 0 2px 0 rgba(251, 191, 36, 0.35), 0 5px 16px rgba(0, 0, 0, 0.82);
+  border-color: #3d2506;
+  border-bottom-color: #d99b26;
+  box-shadow: inset 0 2px 0 rgba(253, 230, 138, 0.28), 0 5px 16px rgba(0, 0, 0, 0.84);
 }
 
-/* Iconic Earth Kingdom Circular Jade Coin with Inner Carved Square Frame! */
+/* Iconic Earth Kingdom Circular Jade Coin (clean inner bevel ring so digits stay razor-sharp!) */
 #scorebar-root[data-theme="avatar-earth-kingdom"] .score-box {
-  width: 36px !important;
-  min-width: 36px !important;
-  height: 36px !important;
+  width: 35px !important;
+  min-width: 35px !important;
+  height: 35px !important;
   align-self: center;
   margin: 0 5px;
   border-radius: 50% !important;
   border: 2.5px solid #a7f3d0;
-  box-shadow: inset 0 0 0 2px rgba(4, 26, 16, 0.65), 0 0 10px rgba(16, 185, 129, 0.55);
-  font-size: 20px !important;
+  box-shadow: inset 0 0 0 2px rgba(4, 24, 15, 0.62), 0 2px 8px rgba(0, 0, 0, 0.58);
+  font-size: 19px !important;
+  text-shadow: none !important;
 }
 
 #scorebar-root[data-theme="avatar-earth-kingdom"] .score-box::before {
   content: '';
   position: absolute;
-  inset: 5px;
-  border: 1.5px solid rgba(255, 255, 255, 0.42);
+  inset: 4px;
+  border: 1px solid rgba(4, 24, 15, 0.34);
+  border-radius: 2px;
   pointer-events: none;
 }
 
 #scorebar-root[data-theme="avatar-earth-kingdom"] .sb-wing.p2 .score-box {
   border-color: #fde68a;
-  box-shadow: inset 0 0 0 2px rgba(26, 16, 4, 0.65), 0 0 10px rgba(245, 158, 11, 0.55);
+  box-shadow: inset 0 0 0 2px rgba(28, 17, 3, 0.62), 0 2px 8px rgba(0, 0, 0, 0.58);
+}
+
+#scorebar-root[data-theme="avatar-earth-kingdom"] .sb-wing.p2 .score-box::before {
+  border-color: rgba(28, 17, 3, 0.34);
 }
 
 #scorebar-root[data-theme="avatar-earth-kingdom"] .sb-center {
-  clip-path: polygon(0 0, 100% 0, calc(100% - 8px) 100%, 8px 100%) !important;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 100%, 10px 100%) !important;
+  border-bottom: 2px solid #d99b26 !important;
 }
 
-/* --- AVATAR VARIANT 5: Air Nomad Unrolled Parchment Scroll + 3D Wood Rollers + Wax-Seal Stamps! --- */
+#scorebar-root[data-theme="avatar-earth-kingdom"]:not(.custom-colors) .sb-wing.p1 .variant-chip {
+  background: #0a291b !important;
+  border-color: rgba(52, 211, 153, 0.68) !important;
+  color: #a7f3d0 !important;
+}
+
+#scorebar-root[data-theme="avatar-earth-kingdom"]:not(.custom-colors) .sb-wing.p2 .variant-chip {
+  background: #2b1f09 !important;
+  border-color: rgba(245, 184, 61, 0.68) !important;
+  color: #fde68a !important;
+}
+
+#scorebar-root[data-theme="avatar-earth-kingdom"]:not(.custom-colors) .format-pill {
+  background: rgba(16, 185, 129, 0.24) !important;
+  border-color: rgba(110, 231, 183, 0.55) !important;
+  color: #d1fae5 !important;
+}
+
+#scorebar-root[data-theme="avatar-earth-kingdom"]:not(.custom-colors) .sb-wing.p1 .mp-tag {
+  background: #059669 !important;
+  color: #ffffff !important;
+}
+
+#scorebar-root[data-theme="avatar-earth-kingdom"]:not(.custom-colors) .sb-wing.p2 .mp-tag {
+  background: #b45309 !important;
+  color: #fffdf7 !important;
+}
+
+/* --- AVATAR VARIANT 5: Pergamino Nómada del Aire (ATLA Book Scroll + Rosewood Rollers + Hanko Seals!) --- */
 #scorebar-root[data-theme="avatar-air-temple-light"] .wing-plate {
-  border-radius: 3px !important;
+  border-radius: 2px !important;
   clip-path: none !important;
-  border-top: 2px solid #78350f;
-  border-bottom: 2.5px solid #b45309;
-  box-shadow: inset 0 0 14px rgba(180, 83, 9, 0.22), 0 4px 14px rgba(0, 0, 0, 0.65);
+  border-top: 2px solid #5c2d12;
+  border-bottom: 2.5px solid #9a4e1a;
+  box-shadow: inset 0 0 12px rgba(139, 74, 24, 0.24), 0 4px 14px rgba(0, 0, 0, 0.62);
 }
 
 #scorebar-root[data-theme="avatar-air-temple-light"] .sb-wing.p2 .wing-plate {
-  border-bottom-color: #0369a1;
+  border-top-color: #1b3d5c;
+  border-bottom-color: #0c5a8a;
 }
 
 #scorebar-root[data-theme="avatar-air-temple-light"] .score-box {
@@ -1969,26 +2117,57 @@ body.bg-mk1 #hud-guides-mk1 {
   align-self: center;
   margin: 0 6px;
   border-radius: 50% !important;
-  border: 2px solid #fef3c7;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45), inset 0 0 0 2px rgba(0, 0, 0, 0.2);
-  font-size: 20px !important;
+  border: 2px solid #fdf6e3;
+  box-shadow: 0 2px 6px rgba(28, 18, 10, 0.45), inset 0 0 0 1.5px rgba(28, 18, 10, 0.24);
+  font-size: 19px !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
 }
 
-#scorebar-root[data-theme="avatar-air-temple-light"]:not(.custom-colors) .player-name { text-shadow: none !important; }
+#scorebar-root[data-theme="avatar-air-temple-light"] .sb-center {
+  border-radius: 0 0 6px 6px !important;
+  border-left: 1.5px solid #d4a23a;
+  border-right: 1.5px solid #d4a23a;
+  border-bottom: 2px solid #d4a23a !important;
+}
+
+#scorebar-root[data-theme="avatar-air-temple-light"]:not(.custom-colors) .player-name,
+#scorebar-root[data-theme="avatar-air-temple-light"]:not(.custom-colors) .sponsor-tag {
+  text-shadow: none !important;
+}
+
 #scorebar-root[data-theme="avatar-air-temple-light"]:not(.custom-colors) .seed-chip,
 #scorebar-root[data-theme="avatar-air-temple-light"]:not(.custom-colors) .char-pill {
-  background: rgba(28, 20, 14, 0.1) !important;
-  border-color: rgba(180, 83, 9, 0.38) !important;
-  color: #1c140e !important;
+  background: rgba(44, 24, 12, 0.11) !important;
+  border-color: rgba(140, 79, 31, 0.45) !important;
+  color: #1c120a !important;
 }
+
 #scorebar-root[data-theme="avatar-air-temple-light"]:not(.custom-colors) .variant-chip {
-  background: rgba(45, 24, 12, 0.9) !important;
-  border-color: rgba(234, 88, 12, 0.68) !important;
+  background: #2c170b !important;
+  border-color: rgba(217, 91, 22, 0.72) !important;
   color: #fed7aa !important;
 }
+
 #scorebar-root[data-theme="avatar-air-temple-light"]:not(.custom-colors) .sb-wing.p2 .variant-chip {
-  border-color: rgba(2, 132, 199, 0.72) !important;
-  color: #bae6fd !important;
+  background: #0d2236 !important;
+  border-color: rgba(14, 165, 233, 0.72) !important;
+  color: #e0f2fe !important;
+}
+
+#scorebar-root[data-theme="avatar-air-temple-light"]:not(.custom-colors) .sb-wing.p1 .mp-tag {
+  background: #b91c1c !important;
+  color: #fffdf7 !important;
+}
+
+#scorebar-root[data-theme="avatar-air-temple-light"]:not(.custom-colors) .sb-wing.p2 .mp-tag {
+  background: #1d4ed8 !important;
+  color: #fffdf7 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #scorebar-root[data-game="avatar"] .wing-plate {
+    animation: none !important;
+  }
 }
 
 /* Custom Colors compatibility for Avatar Legends */
@@ -4480,4 +4659,261 @@ body.sb-resizing * {
 @keyframes centerPlatePulse {
   0%, 100% { filter: drop-shadow(0 0 5px color-mix(in srgb, var(--cp-glow-col, #ffd24d) 38%, transparent)); }
   50% { filter: drop-shadow(0 0 16px color-mix(in srgb, var(--cp-glow-col, #ffd24d) 85%, transparent)); }
+}
+
+/* ============================================================================
+   VALQUIRIA ESPORTS — UNIFIED BRAND SCOREBAR ENGINE & AVATAR LEGENDS FIXES
+   Strict 4-Color Palette: #FF0050 · #FFFFFF · #282828 · #000000
+   ============================================================================ */
+
+/* 1. Valquiria Tekken 8 & Universal FGC Token Binding */
+#scorebar-root[data-theme^="valq-tk8-"],
+#scorebar-root[data-theme^="valq-fgc-"] {
+  --bg-main: var(--gp-bg-p1, #000000);
+  --bg-secondary: var(--gp-cbg, #000000);
+  --text-main: var(--gp-tx, #FFFFFF);
+  --font-display: var(--gp-font, 'Montserrat', sans-serif);
+  --font-score: var(--gp-font, 'Bebas Neue', sans-serif);
+  --p1-accent: var(--gp-p1, #FF0050);
+  --p2-accent: var(--gp-p2, #FF0050);
+  --center-accent: var(--gp-cborder, #FF0050);
+  --score-bg-p1: var(--gp-sc1, #FF0050);
+  --score-bg-p2: var(--gp-sc2, #FF0050);
+  --score-text: var(--gp-sct1, #FFFFFF);
+  --sponsor-color: var(--gp-sp1, #FF0050);
+}
+
+#scorebar-root[data-theme^="valq-tk8-"] .sb-wing.p2 .wing-plate,
+#scorebar-root[data-theme^="valq-fgc-"] .sb-wing.p2 .wing-plate {
+  background: var(--gp-bg-p2, var(--gp-bg-p1, #000000));
+}
+
+#scorebar-root[data-theme^="valq-tk8-"] .sb-wing.p1 .score-box,
+#scorebar-root[data-theme^="valq-fgc-"] .sb-wing.p1 .score-box {
+  color: var(--gp-sct1, #FFFFFF);
+}
+
+#scorebar-root[data-theme^="valq-tk8-"] .sb-wing.p2 .score-box,
+#scorebar-root[data-theme^="valq-fgc-"] .sb-wing.p2 .score-box {
+  color: var(--gp-sct2, var(--gp-sct1, #FFFFFF));
+}
+
+#scorebar-root[data-theme^="valq-tk8-"] .sb-wing.p2 .sponsor-tag,
+#scorebar-root[data-theme^="valq-fgc-"] .sb-wing.p2 .sponsor-tag {
+  color: var(--gp-sp2, var(--gp-sp1, #FF0050));
+}
+
+#scorebar-root[data-theme^="valq-tk8-"] .sb-center,
+#scorebar-root[data-theme^="valq-fgc-"] .sb-center {
+  background: var(--gp-cbg, #000000);
+  color: var(--gp-ct, #FFFFFF);
+  border-bottom: 2px solid var(--gp-cborder, #FF0050);
+}
+
+#scorebar-root[data-theme^="valq-tk8-"] .format-pill,
+#scorebar-root[data-theme^="valq-fgc-"] .format-pill {
+  background: #FF0050;
+  color: #FFFFFF;
+}
+
+#scorebar-root[data-theme="valq-fgc-mono"] .format-pill {
+  background: #000000;
+  color: #FFFFFF;
+}
+
+/* 2. Crisp Light-Plate Typography (Zero Muddy Drop-Shadow on Pure #FFFFFF Plates!) */
+#scorebar-root[data-gp-light="1"] .player-name,
+#scorebar-root[data-gp-light="1"] .sponsor-tag,
+#scorebar-root[data-gp-light="1"] .seed-chip,
+#scorebar-root[data-gp-light="1"] .char-pill,
+#scorebar-root[data-gp-light="1"] .variant-chip,
+#scorebar-root[data-gp-light="1"] .handle-tag,
+#scorebar-root[data-sf6-light="1"] .player-name,
+#scorebar-root[data-sf6-light="1"] .sponsor-tag,
+#scorebar-root[data-sf6-light="1"] .seed-chip,
+#scorebar-root[data-sf6-light="1"] .char-pill,
+#scorebar-root[data-sf6-light="1"] .variant-chip,
+#scorebar-root[data-sf6-light="1"] .handle-tag {
+  text-shadow: none !important;
+}
+
+#scorebar-root[data-gp-light="1"] .handle-tag,
+#scorebar-root[data-sf6-light="1"] .handle-tag {
+  color: #282828 !important;
+}
+
+#scorebar-root[data-gp-light="1"] .char-pill,
+#scorebar-root[data-sf6-light="1"] .char-pill {
+  background: rgba(0, 0, 0, 0.08) !important;
+  border-color: rgba(0, 0, 0, 0.24) !important;
+  color: #000000 !important;
+}
+
+#scorebar-root[data-gp-light="1"] .seed-chip,
+#scorebar-root[data-sf6-light="1"] .seed-chip {
+  background: #000000 !important;
+  color: #FFFFFF !important;
+}
+
+#scorebar-root[data-theme="valq-2xko-white"] .variant-chip,
+#scorebar-root[data-theme="valq-cotw-white"] .variant-chip,
+#scorebar-root[data-theme="valq-mk1-white"] .variant-chip {
+  background: rgba(255, 0, 80, 0.12) !important;
+  border-color: #FF0050 !important;
+  color: #B8003A !important;
+}
+
+#scorebar-root[data-theme="valq-2xko-crimson"] .variant-chip,
+#scorebar-root[data-theme="valq-cotw-crimson"] .variant-chip,
+#scorebar-root[data-theme="valq-mk1-blood"] .variant-chip {
+  background: rgba(255, 0, 80, 0.18) !important;
+  border-color: rgba(255, 0, 80, 0.65) !important;
+  color: #FFFFFF !important;
+}
+
+/* 3. AVATAR LEGENDS — FIXED VALQUIRIA SCOREBARS (100% Safe-Zone & Contrast Calibrated!) */
+#scorebar-root[data-game="avatar"][data-theme^="valq-"] .mp-tag {
+  top: 41px !important;
+  height: 13px !important;
+  font-size: 8.5px !important;
+  line-height: 13px !important;
+  padding: 0 9px !important;
+  background: #FF0050 !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.65) !important;
+}
+
+#scorebar-root[data-game="avatar"][data-theme^="valq-"] .format-pill {
+  background: #FF0050 !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  color: #FFFFFF !important;
+  font-weight: 800;
+}
+
+#scorebar-root[data-game="avatar"][data-theme="valq-avatar-crest"] .sb-wing.p1 .wing-plate {
+  clip-path: polygon(12px 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px), 0 12px);
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  border-bottom: 2.5px solid #FF0050;
+  box-shadow: 0 5px 16px rgba(0, 0, 0, 0.82);
+}
+
+#scorebar-root[data-game="avatar"][data-theme="valq-avatar-crest"] .sb-wing.p2 .wing-plate {
+  clip-path: polygon(8px 0, calc(100% - 12px) 0, 100% 12px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  border-bottom: 2.5px solid #FF0050;
+  box-shadow: 0 5px 16px rgba(0, 0, 0, 0.82);
+}
+
+#scorebar-root[data-game="avatar"][data-theme="valq-avatar-crest"] .score-box {
+  clip-path: polygon(7px 0, 100% 0, 100% 100%, 7px 100%, 0 50%);
+  width: 50px !important;
+  min-width: 50px !important;
+  font-variant-numeric: tabular-nums;
+}
+
+#scorebar-root[data-game="avatar"][data-theme="valq-avatar-crest"] .sb-wing.p2 .score-box {
+  clip-path: polygon(0 0, calc(100% - 7px) 0, 100% 50%, calc(100% - 7px) 100%, 0 100%);
+}
+
+#scorebar-root[data-game="avatar"][data-theme="valq-avatar-crest"] .variant-chip,
+#scorebar-root[data-game="avatar"][data-theme="valq-avatar-crest"] .sb-wing.p2 .variant-chip {
+  background: rgba(255, 0, 80, 0.18) !important;
+  border-color: rgba(255, 0, 80, 0.65) !important;
+  color: #FFFFFF !important;
+}
+
+#scorebar-root[data-game="avatar"][data-theme="valq-avatar-crest"] .char-pill {
+  background: rgba(255, 255, 255, 0.1) !important;
+  border-color: rgba(255, 255, 255, 0.24) !important;
+  color: #FFFFFF !important;
+}
+
+#scorebar-root[data-game="avatar"][data-theme="valq-avatar-crest"] .sb-center {
+  border-bottom: 2px solid #FF0050 !important;
+  border-radius: 0 0 6px 6px;
+}
+
+#scorebar-root[data-game="avatar"][data-theme="valq-avatar-white"] .wing-plate {
+  clip-path: none !important;
+  border-top: 2px solid #000000;
+  border-bottom: 3px solid #FF0050;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.42);
+}
+
+#scorebar-root[data-game="avatar"][data-theme="valq-avatar-white"] .sb-wing.p2 .wing-plate {
+  border-bottom-color: #000000;
+}
+
+#scorebar-root[data-game="avatar"][data-theme="valq-avatar-white"] .player-name {
+  font-family: var(--gp-font, 'Bebas Neue', sans-serif);
+  font-size: calc(21px * var(--font-scale, 1));
+  letter-spacing: 0.05em;
+  color: #000000 !important;
+}
+
+#scorebar-root[data-game="avatar"][data-theme="valq-avatar-white"] .score-box {
+  width: 48px !important;
+  min-width: 48px !important;
+  font-variant-numeric: tabular-nums;
+}
+
+#scorebar-root[data-game="avatar"][data-theme="valq-avatar-white"] .variant-chip,
+#scorebar-root[data-game="avatar"][data-theme="valq-avatar-white"] .sb-wing.p2 .variant-chip {
+  background: rgba(255, 0, 80, 0.12) !important;
+  border-color: #FF0050 !important;
+  color: #B8003A !important;
+}
+
+#scorebar-root[data-game="avatar"][data-theme="valq-avatar-white"] .sb-wing.p2 .variant-chip {
+  background: rgba(0, 0, 0, 0.08) !important;
+  border-color: #282828 !important;
+  color: #000000 !important;
+}
+
+#scorebar-root[data-game="avatar"][data-theme="valq-avatar-white"] .sb-center {
+  background: #000000 !important;
+  border-bottom: 2px solid #FF0050 !important;
+}
+
+/* 4. Valquiria SSBU Native Overlay Overrides (#smash-root) */
+#smash-root[data-theme="valq-ssbu-singles"] .sm-bar {
+  background: linear-gradient(135deg, #240812, #000000 68%);
+  border-bottom-color: #FF0050;
+}
+
+#smash-root[data-theme="valq-ssbu-singles"] .sm-side.p2 .sm-bar {
+  background: linear-gradient(225deg, #282828, #000000 68%);
+  border-bottom-color: #FFFFFF;
+}
+
+#smash-root[data-theme="valq-ssbu-singles"] .sm-side.p2 .sm-score-box {
+  background: #FFFFFF;
+  color: #000000;
+  text-shadow: none;
+}
+
+#smash-root[data-theme="valq-ssbu-white"] .sm-info-box {
+  background: #FFFFFF;
+  border-color: #000000;
+  border-top: 3px solid #FF0050;
+  border-left: 1.5px solid #000000;
+}
+
+#smash-root[data-theme="valq-ssbu-white"] .sm-bar {
+  background: linear-gradient(180deg, #FFFFFF, #F2F2F5);
+  border-color: rgba(0, 0, 0, 0.22);
+}
+
+#smash-root[data-theme="valq-ssbu-white"] .sm-side.p1 .sm-score-box {
+  background: #FF0050;
+  color: #FFFFFF;
+}
+
+#smash-root[data-theme="valq-ssbu-white"] .sm-side.p2 .sm-score-box {
+  background: #000000;
+  color: #FFFFFF;
+}
+
+#smash-root[data-theme="valq-ssbu-white"] .sm-center-logo {
+  border-color: #FF0050;
 }

@@ -5132,6 +5132,8 @@
       }
 
       const FONT_STACKS = {
+        'Akira Expanded': `'Akira Expanded', 'Montserrat', 'Arial Black', sans-serif`,
+        'Uni Sans': `'Uni Sans', 'Montserrat', 'Segoe UI', sans-serif`,
         'Barlow Condensed': `'Barlow Condensed', 'Bahnschrift', sans-serif`,
         'Chakra Petch': `'Chakra Petch', 'Bahnschrift', sans-serif`,
         'Cinzel': `'Cinzel', Georgia, serif`,
@@ -5994,7 +5996,7 @@
         window.FGC_AUDIO?.syncState(state);
 
         // 1. Theme, Layout, Shape, Integrated Flags & Style Studio Engine
-        const themeId = THEME_CONFIG[state.theme] ? state.theme : 't8-twt-2026-official';
+        const themeId = THEME_CONFIG[state.theme] ? state.theme : 'valq-tk8-blade';
         const cfg = THEME_CONFIG[themeId];
         const st = state.style || {};
         const tw = state.tweaks || {};
@@ -6029,6 +6031,7 @@
 
         if (gameTheme && !isSmash) {
           const pv = gameTheme.pv || {};
+          els.root.dataset.gpLight = (pv.isLight || pv.light) ? '1' : '0';
           els.root.style.setProperty('--gp-bg-p1', pv.bg1 || pv.bg || '#111520');
           els.root.style.setProperty('--gp-bg-p2', pv.bg2 || pv.bg1 || pv.bg || '#111520');
           els.root.style.setProperty('--gp-p1', pv.p1 || '#ccff00');
@@ -6060,6 +6063,7 @@
           els.root.style.setProperty('--art-p2', pv.p2 || '#38bdf8');
           els.root.style.setProperty('--art-accent', pv.cborder || pv.p1 || '#eab308');
         } else {
+          delete els.root.dataset.gpLight;
           for (const v of ['--p1-accent', '--p2-accent', '--p1-glow', '--p2-glow', '--center-accent', '--score-bg-p1', '--score-bg-p2', '--score-text', '--sponsor-color']) {
             els.root.style.removeProperty(v);
           }
@@ -6068,6 +6072,7 @@
         if (sf6Theme) {
           const pv = sf6Theme.pv;
           els.root.dataset.sf6 = '1';
+          els.root.dataset.sf6Light = (pv.isLight || pv.light) ? '1' : '0';
           els.root.dataset.sf6Glass = pv.glass ? '1' : '0';
           els.root.dataset.sf6FullBorder = pv.fullBorder ? '1' : '0';
           els.root.dataset.sf6Italic = sf6Theme.cfg.italic ? '1' : '0';
@@ -6091,6 +6096,7 @@
           els.root.style.setProperty('--sf6-font', FONT_STACKS[sf6Theme.cfg.font] || FONT_STACKS['Barlow Condensed']);
         } else {
           delete els.root.dataset.sf6;
+          delete els.root.dataset.sf6Light;
           delete els.root.dataset.sf6Glass;
           delete els.root.dataset.sf6FullBorder;
           delete els.root.dataset.sf6Italic;
@@ -6134,6 +6140,7 @@
 
         // Mirrored Score Number Slant (\ on P1, / on P2) so score digits match slanted score plaques symmetrically!
         const SLANTED_THEMES = new Set([
+          'valq-tk8-blade', 'valq-sf6-drive', 'valq-2xko-crimson', 'valq-cotw-crimson',
           't8-native-hud', 't8-twt-2026-official', 't8-twt-finals-pro', 't8-blade-cyber-gold', 't8-blade-heat-neon',
           't8-heat-ignited', 't8-twt-official', 't8-iron-fist-gold', 't8-devil-gene', 't8-g-corp-tactical',
           't8-evo-grand-finals', 't8-jin-flame', 't8-kazuya-crimson', 't8-urban-square-neon', 'fgc-hyper-flame'
@@ -6473,6 +6480,7 @@
           const smMpStyle = st.mpStyle || 'under-wing';
           const smFlagStyle = (st.flagStyle && st.flagStyle !== 'theme') ? st.flagStyle : 'classic';
 
+          els.smashRoot.dataset.theme = themeId;
           els.smashRoot.dataset.variant = smVariant;
           els.smashRoot.dataset.style = smStyle;
           els.smashRoot.dataset.doubles = isSmDoubles ? 'on' : 'off';
@@ -6755,7 +6763,7 @@
         // 6. PRESET-ADAPTIVE EVENT BAR + COMMENTATORS + ZERO-OVERLAP STACKING ENGINE
         // Derive active preset visual tokens (bg, p1, p2, accent, text, shape, font) automatically!
         const rootCs = getComputedStyle(els.root);
-        const activeThemeId = state.theme || 't8-native-hud';
+        const activeThemeId = state.theme || 'valq-tk8-blade';
         const sf6T = SF6_THEME_MAP[activeThemeId] || null;
         const isLightTheme = smIsLight || Boolean(!useCustom && gameTheme?.pv?.isLight) || ['t8-kazama-sanctuary', 'fgc-clean-major'].includes(activeThemeId);
         const brandP1 = isSmash ? smP1Col : (useCustom ? (st.p1Color1 || '#ff512f') : (gameTheme?.pv?.p1 || sf6T?.pv?.p1 || rootCs.getPropertyValue('--p1-accent').trim() || '#ff512f'));

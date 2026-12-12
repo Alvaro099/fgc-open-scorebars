@@ -2215,6 +2215,15 @@
       color: #ffe600;
     }
 
+    #bks-stage[data-design^="valq-"] .bks-ticker-pill,
+    #bks-stage[data-design^="valq-"] .bks-pr-pill.is-winners,
+    #bks-stage[data-design^="valq-"] .bks-pr-pill.is-losers,
+    #bks-stage[data-design^="valq-"] .bks-rc-status.is-winners,
+    #bks-stage[data-design^="valq-"] .bks-rc-status.is-losers,
+    #bks-stage[data-design^="valq-"] .bks-rc-place {
+      color: #ffffff;
+    }
+
     /* ENTRY CHOREOGRAPHIES */
     #bks-stage.playing.anim-columns .bks-col,
     #bks-stage.playing.anim-columns .bks-pool-card,
@@ -2356,6 +2365,8 @@
         wireColor: 'rgba(255,255,255,0.72)', tickerBg: '#070912', tickerText: '#facc15'
       };
       const FONT_STACKS = {
+        'Akira Expanded': `'Akira Expanded', 'Montserrat', 'Arial Black', sans-serif`,
+        'Uni Sans': `'Uni Sans', 'Montserrat', 'Segoe UI', sans-serif`,
         'Barlow Condensed': `'Barlow Condensed', 'Bahnschrift', sans-serif`,
         'Chakra Petch': `'Chakra Petch', 'Bahnschrift', sans-serif`,
         'Orbitron': `'Orbitron', 'Chakra Petch', sans-serif`,

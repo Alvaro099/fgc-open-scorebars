@@ -19,6 +19,58 @@
 
   const SF6_THEMES = [
     /* =========================================================================
+       VALQUIRIA ESPORTS — 2 OFFICIAL STREET FIGHTER 6 SCOREBAR DESIGNS
+       Brand Palette: #FF0050 (Crimson) · #FFFFFF (White) · #282828 (Charcoal) · #000000 (Black)
+       Calibrated to exact SF6 1920x1080 Safe Zones (ZERO overlap with Round Wins / [M]/[C] / 99 timer)
+       ========================================================================= */
+    {
+      id: 'valq-sf6-drive',
+      name: '★ Valquiria SF6 · Drive Crimson',
+      cat: 'sf6',
+      gameProfile: 'sf6',
+      gameTag: 'SF6',
+      layout: 'SF6 Drive',
+      cfg: { layout: 'sf6-drive', scorePos: 'inner', flagStyle: 'blade-twt', centerStyle: 'trapezoid', outerBlade: 'on', slant: 20, shape: 'blade-slant', font: 'Bebas Neue', italic: false },
+      colors: ['#FF0050', '#282828', '#FFFFFF'],
+      pv: {
+        lay: 'sf6-drive', sh: 'blade', fs: 'blade', cs: 'trap', edge: true,
+        bg1: 'linear-gradient(180deg, rgba(28,12,18,0.96), rgba(0,0,0,0.98))',
+        bg2: 'linear-gradient(180deg, rgba(40,40,40,0.96), rgba(0,0,0,0.98))',
+        p1: '#FF0050', p2: '#FFFFFF',
+        sc1: 'linear-gradient(135deg, #FF0050, #B8003A)',
+        sc2: 'linear-gradient(135deg, #FFFFFF, #D8D8DE)',
+        sct: '#FFFFFF', sct2: '#000000',
+        cbg: '#000000', cborder: '#FF0050', ct: '#FFFFFF',
+        tx: '#FFFFFF', sp1: '#FF0050', sp2: '#FFFFFF'
+      },
+      desc: 'Pixel-verified SF6 Drive safe-zone clearance (zero overlap with Round Wins, [M]/[C] or 99 timer): #FF0050 crimson P1 vs pure #FFFFFF P2.'
+    },
+    {
+      id: 'valq-sf6-studio',
+      name: 'Valquiria SF6 · Studio SFL',
+      cat: 'sf6',
+      gameProfile: 'sf6',
+      gameTag: 'SF6',
+      layout: 'SF6 SFL',
+      cfg: { layout: 'sf6-sfl', scorePos: 'outer', flagStyle: 'bezel', centerStyle: 'flat', outerBlade: 'off', slant: 10, shape: 'flat', font: 'Montserrat', italic: false },
+      colors: ['#FFFFFF', '#FF0050', '#282828'],
+      pv: {
+        lay: 'sf6-sfl', sh: 'flat', fs: 'bezel', cs: 'flat', edge: false, outer: true, light: true, isLight: true,
+        bg: '#FFFFFF',
+        p1: '#FF0050', p2: '#FF0050',
+        sc1: '#FF0050',
+        sc2: '#FF0050',
+        sct: '#FFFFFF',
+        cbg: '#000000', cborder: '#FF0050', ct: '#FFFFFF',
+        tx: '#000000', sp1: '#FF0050', sp2: '#FF0050'
+      },
+      desc: 'Ultra-slim 31px SF6 top broadcast strip floating cleanly above Round Wins: stark #FFFFFF studio plates with #FF0050 outer scores and #000000 center.'
+    }
+
+    /* =========================================================================
+       NATIVE SF6 THEMES (24 DESIGNS — COMMENTED OUT & HIDDEN PER VALQUIRIA SUITE)
+       ========================================================================= */
+    /* =========================================================================
        A. OFFICIAL SF6 BROADCAST & DRIVE SYSTEM (6 DESIGNS)
        ========================================================================= */
     // {

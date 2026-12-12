@@ -2046,14 +2046,14 @@
 <aside class="card designs-sidebar" id="designs-sidebar">
   <div class="designs-panel-body" id="designs-panel-body">
     <div class="designs-head">
-      <h2>🎨 Scorebar Designs <span class="designs-count-pill" id="theme-count">56</span></h2>
+      <h2>🎨 Scorebar Designs <span class="designs-count-pill" id="theme-count">16</span></h2>
       <div style="display:flex;gap:4px;align-items:center;">
         <button type="button" id="btn-sb-quick-save" class="sidebar-save-btn" title="Save current Scorebar style &amp; layout to ★ My Presets">💾 Save</button>
         <button type="button" id="btn-close-sidebar" style="padding:3px 7px;font-size:11px;" title="Collapse sidebar (moves Designs to a tab)">✕</button>
       </div>
     </div>
     <div class="designs-tools">
-      <input type="text" id="theme-search" placeholder="🔍 Search designs (TK8, SF6, 2XKO, CotW, Smash, Avatar, MK1, 2v2...)" style="padding:5px 9px;font-size:12px;" />
+      <input type="text" id="theme-search" placeholder="🔍 Search Valquiria designs (TK8, SF6, 2XKO, CotW, Smash, Avatar, MK1, FGC...)" style="padding:5px 9px;font-size:12px;" />
       <div class="designs-game-row">
         <select id="theme-game-filter" aria-label="Filter scorebars by game">
           <option value="all">🎮 All Games</option>
@@ -2072,9 +2072,11 @@
         <button data-cat="my-presets" id="btn-sb-my-presets-tab" class="my-presets-pill">★ My Presets</button>
         <button data-cat="1v1">👤 1v1</button>
         <button data-cat="2v2">👥 2v2 / Doubles</button>
+        <!-- Native scorebar categories hidden per Valquiria suite:
         <button data-cat="blade">⚡ Blades</button>
         <button data-cat="char">Characters</button>
         <button data-cat="minimal">Minimal</button>
+        -->
       </div>
     </div>
     <div class="designs-scroll">
@@ -3572,22 +3574,25 @@
       </section>
     </div>
 
-    <!-- RIGHT SIDEBAR: 48 DISTINCT VS SPLASH DESIGNS (Search + Categories + ★ My Presets!) -->
+    <!-- RIGHT SIDEBAR: 5 VALQUIRIA VS SPLASH DESIGNS (+ ★ My Presets!) -->
     <aside class="card vs-designs-sidebar">
       <div class="designs-head">
-        <h2>⚔️ VS Splash Designs <span class="designs-count-pill" id="vs-design-count">48</span></h2>
+        <h2>⚔️ VS Splash Designs <span class="designs-count-pill" id="vs-design-count">5</span></h2>
         <button type="button" id="btn-vs-quick-save" class="sidebar-save-btn" title="Save current VS Splash (1v1 or Matchups 2×2) to ★ My Presets">💾 Save</button>
       </div>
       <div class="designs-tools">
-        <input type="text" id="vs-design-search" placeholder="🔍 Search 48 VS designs (Guilty Gear, UNI, Coliseum, EVO, Tekken, Anime...)" style="padding:5px 9px;font-size:12px;" />
+        <input type="text" id="vs-design-search" placeholder="🔍 Search Valquiria VS designs (Semanales, Crimson, White, Graphite, Noir...)" style="padding:5px 9px;font-size:12px;" />
         <div class="filter-tabs" id="vs-design-filters">
           <button type="button" class="active-chip" data-vcat="all">All</button>
           <button type="button" data-vcat="my-presets" id="btn-vs-my-presets-tab" class="my-presets-pill">★ My Presets</button>
+          <button type="button" data-vcat="valquiria">⚡ Valquiria</button>
+          <!-- Native VS categories hidden:
           <button type="button" data-vcat="arcade">🕹 Arcade</button>
           <button type="button" data-vcat="tekken">🥊 Tekken</button>
           <button type="button" data-vcat="esports">📺 Esports</button>
           <button type="button" data-vcat="anime">⚡ Anime</button>
           <button type="button" data-vcat="minimal">✨ Minimal</button>
+          -->
         </div>
       </div>
       <div class="vs-designs-scroll">
@@ -4302,21 +4307,24 @@
       </section>
     </div>
 
-    <!-- RIGHT SIDEBAR: 12 ULTRA-DISTINCT BRACKETS & POOLS DESIGNS (+ ★ My Presets!) -->
+    <!-- RIGHT SIDEBAR: 5 VALQUIRIA BRACKETS & POOLS DESIGNS (+ ★ My Presets!) -->
     <aside class="card vs-designs-sidebar">
       <div class="designs-head">
-        <h2>🌿 Brackets Designs <span class="designs-count-pill" id="bk-design-count">12</span></h2>
+        <h2>🌿 Brackets Designs <span class="designs-count-pill" id="bk-design-count">5</span></h2>
         <button type="button" id="btn-bk-quick-save" class="sidebar-save-btn" title="Save current Brackets &amp; Pools style to ★ My Presets">💾 Save</button>
       </div>
       <div class="designs-tools">
-        <input type="text" id="bk-design-search" placeholder="🔍 Search 12 designs (CPT, EVO, TWT, EWC, Glass, SF6, CRT...)" style="padding:5px 9px;font-size:12px;" />
+        <input type="text" id="bk-design-search" placeholder="🔍 Search Valquiria bracket designs (Crimson, White, Art, Graphite, Noir...)" style="padding:5px 9px;font-size:12px;" />
         <div class="filter-tabs" id="bk-design-filters">
           <button type="button" class="active-chip" data-bcat="all">All</button>
           <button type="button" data-bcat="my-presets" id="btn-bk-my-presets-tab" class="my-presets-pill">★ My Presets</button>
+          <button type="button" data-bcat="valquiria">⚡ Valquiria</button>
+          <!-- Native Brackets categories hidden:
           <button type="button" data-bcat="major">🏆 Majors</button>
           <button type="button" data-bcat="esports">📺 Esports</button>
           <button type="button" data-bcat="anime">⚡ Anime</button>
           <button type="button" data-bcat="clean">✨ Clean &amp; OBS</button>
+          -->
         </div>
       </div>
       <div class="vs-designs-scroll">
@@ -5216,17 +5224,19 @@
       </section>
     </div>
 
-    <!-- RIGHT SIDEBAR: 38 DISTINCT TOURNAMENT RESULTS & WINNER 1P DESIGNS (+ ★ My Presets!) -->
+    <!-- RIGHT SIDEBAR: 5 VALQUIRIA TOURNAMENT RESULTS DESIGNS (+ ★ My Presets!) -->
     <aside class="card vs-designs-sidebar">
       <div class="designs-head">
-        <h2>🏅 Results Designs <span class="designs-count-pill" id="res-design-count">38</span></h2>
+        <h2>🏅 Results Designs <span class="designs-count-pill" id="res-design-count">5</span></h2>
         <button type="button" id="btn-res-quick-save" class="sidebar-save-btn" title="Save current Results style &amp; layout to ★ My Presets">💾 Save</button>
       </div>
       <div class="designs-tools">
-        <input type="text" id="res-design-search" placeholder="🔍 Search 38 designs (Winner 1P, EVO, SF6, TWT, Editorial, 4:5, 1:1, 9:16...)" style="padding:5px 9px;font-size:12px;" />
+        <input type="text" id="res-design-search" placeholder="🔍 Search Valquiria results designs (Crimson, White, Graphite, Towers, Podium...)" style="padding:5px 9px;font-size:12px;" />
         <div class="filter-tabs" id="res-design-filters">
           <button type="button" class="active-chip" data-rcat="all">All</button>
           <button type="button" data-rcat="my-presets" id="btn-res-my-presets-tab" class="my-presets-pill">★ My Presets</button>
+          <button type="button" data-rcat="valquiria">⚡ Valquiria</button>
+          <!-- Native Results categories hidden:
           <button type="button" data-rcat="winner">👑 Winner 1P</button>
           <button type="button" data-rcat="major">🏆 Majors</button>
           <button type="button" data-rcat="sf6">🥊 SF6</button>
@@ -5234,6 +5244,7 @@
           <button type="button" data-rcat="anime">⚡ Anime</button>
           <button type="button" data-rcat="minimal">✨ Minimal</button>
           <button type="button" data-rcat="vertical">📱 Social</button>
+          -->
         </div>
       </div>
       <div class="vs-designs-scroll">

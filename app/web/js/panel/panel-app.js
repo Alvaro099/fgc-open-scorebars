@@ -3,6 +3,9 @@
      CATALOGS: 33 T8/FGC + 24 SF6 DESIGNS, 12+ CUSTOM PC FONTS, 114 FLAGS
      ========================================================================= */
   const THEMES = [
+    /* =========================================================================
+       NATIVE T8/FGC THEMES (33 DESIGNS — COMMENTED OUT & HIDDEN PER VALQUIRIA SUITE)
+       =========================================================================
     { id: 't8-native-hud',        name: '★ Tekken 8 Native HUD',     cat: 'blade',   layout: 'Native HUD',   colors: ['#ffae19','#18121a','#ef4444'],
       pv: { lay:'blade', sh:'blade', fs:'blade', cs:'trap',  edge:true,  bg:'linear-gradient(180deg,rgba(22,19,28,0.92),rgba(12,10,16,0.96))', p1:'#ff9d1c', p2:'#ff9d1c', sc1:'linear-gradient(145deg,#fff8c7,#ffbe26 32%,#e84800)', sc2:'linear-gradient(215deg,#fff8c7,#ffbe26 32%,#e84800)', sct:'#160602', cbg:'#161018', ct:'#fff', tx:'#fff', sp1:'#ffc845', sp2:'#ffc845' },
       desc: 'Matches Tekken 8 in-game healthbar aesthetics 1:1: chrome-silver bevels, molten gold-orange energy, smoked glass, and UE5 italic typography.' },
@@ -102,12 +105,17 @@
     { id: 't8-arcade-1997',       name: 'Tekken 3 Arcade 1997',      cat: 'minimal', layout: 'Crown 36px',   colors: ['#1d4ed8','#fde047','#b91c1c'],
       pv: { lay:'crown', sh:'flat',  fs:'classic',cs:'flat', edge:false, bg:'linear-gradient(180deg,#1d4ed8,#0f172a)', p1:'#fbbf24', p2:'#fbbf24', sc1:'#fde047', sc2:'#fde047', sct:'#111', cbg:'#991b1b', ct:'#fde047', tx:'#fff', sp1:'#fde047', sp2:'#fde047', fullBorder:true },
       desc: 'Retro 1997 Namco arcade homage in metallic royal blue and gold bevels.' },
+    */
     ...(window.FGC_SF6_THEMES || []),
     ...(window.FGC_GAME_THEMES || [])
   ];
 
   const FONT_OPTIONS = [
     ['theme', '— Active Theme Font —'],
+    ['Akira Expanded', 'Akira Expanded (Valquiria Display)'],
+    ['Montserrat', 'Montserrat (Valquiria Brand)'],
+    ['Bebas Neue', 'Bebas Neue (Valquiria Condensed)'],
+    ['Uni Sans', 'Uni Sans (Valquiria Subtitles)'],
     ['Barlow Condensed', 'Barlow Condensed (Broadcast Pro)'],
     ['Chakra Petch', 'Chakra Petch (Cyber Tekken)'],
     ['Orbitron', 'Orbitron (Futuristic Sci-Fi)'],
@@ -115,11 +123,9 @@
     ['Rajdhani', 'Rajdhani (Tactical HUD)'],
     ['Russo One', 'Russo One (Heavy Block)'],
     ['Oswald', 'Oswald (TV Esports)'],
-    ['Bebas Neue', 'Bebas Neue (Tall Bold)'],
     ['Anton', 'Anton (Heavy Street)'],
     ['Exo 2', 'Exo 2 (Modern Dynamic)'],
-    ['Black Ops One', 'Black Ops One (Military Stencil)'],
-    ['Montserrat', 'Montserrat (Clean Minimal)']
+    ['Black Ops One', 'Black Ops One (Military Stencil)']
   ];
 
   const PALETTES_BY_MODE = {
@@ -257,7 +263,7 @@
     matchupCardRadius: -1,
     matchupShellOpacity: 72,
     source: 'current',
-    design: 'arcade-pop',
+    design: 'valq-vs-semanales',
     game: 'tekken8',
     pack: 'full',
     avatarMode: 'hero-fallback',
@@ -440,7 +446,7 @@
     winnerBadge: 'TOURNAMENT CHAMPION',
     winnerTagline: '',
     winnerCustomImage: '',
-    design: 'res-evo-gold',
+    design: 'valq-res-champ-crimson',
     layoutOverride: 'theme',
     cardStyle: 'theme',
     cardBorderStyle: 'solid',
@@ -545,7 +551,7 @@
   const DEFAULT_BRACKETS = {
     visible: true,
     mode: 'top8-de',
-    design: 'bk-cpt-combo-breaker',
+    design: 'valq-bk-crimson-broadcast',
     title: '',
     subtitle: '',
     badgeText: '',
@@ -775,7 +781,7 @@
 
   let state = {
     visible: true,
-    theme: 't8-native-hud',
+    theme: 'valq-tk8-blade',
     round: 'ROUND 1',
     format: 'FT3',
     showFormat: true,
@@ -1688,7 +1694,7 @@
       return vsDesignCat === 'all' || d.cat === vsDesignCat;
     });
     if ($('vs-design-count')) $('vs-design-count').textContent = list.length;
-    const curId = state.vs?.design || 'arcade-pop';
+    const curId = state.vs?.design || 'valq-vs-semanales';
     $('vs-design-grid').innerHTML = list.map(d => `
       <button type="button" class="vs-design-card ${curId === d.id ? 'active' : ''}" data-vs-design="${d.id}">
         <div class="vs-design-swatch" style="background:${d.swatch || d.bgLeft}">${d.emblem === 'none' ? '' : 'VS'}</div>
@@ -1722,17 +1728,19 @@
 
   const VS_FONT_OPTIONS = [
     ['theme', '— Active Design —'],
+    ['Akira Expanded', 'Akira Expanded (Valquiria Display)'],
+    ['Montserrat', 'Montserrat (Valquiria Brand)'],
+    ['Bebas Neue', 'Bebas Neue (Valquiria Condensed)'],
+    ['Uni Sans', 'Uni Sans (Valquiria Subtitles)'],
     ['Russo One', 'Russo One (Heavy Arcade)'],
     ['Barlow Condensed', 'Barlow Condensed (Broadcast)'],
     ['Chakra Petch', 'Chakra Petch (Cyber T8)'],
     ['Orbitron', 'Orbitron (Sci-Fi HUD)'],
     ['Teko', 'Teko (Tall Fighter)'],
     ['Anton', 'Anton (Manga Impact)'],
-    ['Bebas Neue', 'Bebas Neue (Arena Poster)'],
     ['Oswald', 'Oswald (Clean TV)'],
     ['Exo 2', 'Exo 2 (Modern Sport)'],
-    ['Black Ops One', 'Black Ops One (Cage)'],
-    ['Montserrat', 'Montserrat (Minimalist)']
+    ['Black Ops One', 'Black Ops One (Cage)']
   ];
 
   function refreshAllFontSelects() {
@@ -14979,6 +14987,17 @@
     setActiveWorkspace,
     getCurrentCats: () => ({ sb: currentCat, vs: vsDesignCat, bk: bkDesignCat, res: resDesignCat })
   };
+
+  /* Sync dynamic sticky header offset (--hdr-h) so pinned previews & sidebars never clip */
+  const hdrEl = document.querySelector('header');
+  if (hdrEl) {
+    const syncHdrH = () => {
+      document.documentElement.style.setProperty('--hdr-h', `${Math.ceil(hdrEl.getBoundingClientRect().height)}px`);
+    };
+    syncHdrH();
+    if (typeof ResizeObserver !== 'undefined') new ResizeObserver(syncHdrH).observe(hdrEl);
+    window.addEventListener('resize', syncHdrH, { passive: true });
+  }
 
   setTimeout(() => checkForUpdates(false), 900);
 })();

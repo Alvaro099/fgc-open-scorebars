@@ -7,13 +7,14 @@
   'use strict';
 
   const VS_CATEGORIES = [
-    { id: 'all',       label: 'All (43)' },
-    { id: 'arcade',   label: '🕹 Arcade' },
-    { id: 'tekken',   label: '🥊 Tekken & Majors' },
-    { id: 'esports',  label: '📺 Esports Pro' },
-    { id: 'anime',    label: '⚡ Anime & Cyber' },
-    { id: 'minimal',  label: '✨ Minimal & Glass' },
+    { id: 'all',       label: 'All (5)' },
     { id: 'valquiria', label: '⚡ Valquiria E-Sports' }
+    // Native categories hidden:
+    // { id: 'arcade',   label: '🕹 Arcade' },
+    // { id: 'tekken',   label: '🥊 Tekken & Majors' },
+    // { id: 'esports',  label: '📺 Esports Pro' },
+    // { id: 'anime',    label: '⚡ Anime & Cyber' },
+    // { id: 'minimal',  label: '✨ Minimal & Glass' },
   ];
 
   /**
@@ -597,20 +598,77 @@
     //   swatch: 'linear-gradient(120deg, #52525b 48%, #dc2626 50%, #09090b 52%)'
     // },
     // =========================================================================
-    // 6. VALQUIRIA E-SPORTS (1 DESIGN)
+    // 6. VALQUIRIA E-SPORTS — 5 OFFICIAL VS SPLASH DESIGNS
+    // Brand Palette: #FF0050 · #FFFFFF · #282828 · #000000
     // =========================================================================
+    // Legacy draft hidden:
+    // {
+    //   id: 'valquiria-bg', name: '⚡ Valquiria Semanales', cat: 'valquiria', tier: 'EPIC', ...
+    // },
     {
-      id: 'valquiria-bg', name: '⚡ Valquiria Semanales', cat: 'valquiria', tier: 'EPIC',
-      desc: 'Dark esports broadcast layout inspired by Valquiria E-Sports — deep black background with vivid crimson-pink accents, the official Valquiria art, and clean white panels.',
+      id: 'valq-vs-semanales', name: '★ Valquiria Semanales', cat: 'valquiria', tier: 'EPIC',
+      desc: 'Flagship Valquiria Esports splash over official key art with pulsing #FF0050 divider, obsidian T8 blades, and full crimson header ribbon.',
       split: 'vertical', frame: 'minimal-line', divider: 'solid-glow', divAnim: 'pulse', divW: 6, divTilt: 0,
       emblem: 'slash-bolt', embAnim: 'pulse', plate: 't8-blade', plateBottom: 158, header: 'full-ribbon',
       pat: 'none', patOp: 0, wmOp: 0, ambient: 'energy-sparks', font: 'Montserrat', lightBg: false,
-      bgLeft:  'url(assets/valquifondo.jpg) center/cover no-repeat',
-      bgRight: 'url(assets/valquifondo.jpg) center/cover no-repeat',
-      p1: '#e8004e', p2: '#ff1a5e', accent: '#e8004e', divColor: '#e8004e',
-      plateBg: 'rgba(13, 4, 8, 0.90)', plateText: '#ffffff',
-      headerBg: '#e8004e', headerText: '#ffffff', frameColor: '#e8004e', frameAccent: '#ff1a5e',
-      swatch: 'linear-gradient(125deg, #0d0d0d, #2a0a0f 50%, #e8004e)'
+      bgLeft:  'linear-gradient(180deg, rgba(0,0,0,0.42), rgba(0,0,0,0.72)), url(assets/valquifondo.jpg) center/cover no-repeat',
+      bgRight: 'linear-gradient(180deg, rgba(0,0,0,0.42), rgba(0,0,0,0.72)), url(assets/valquifondo.jpg) center/cover no-repeat',
+      p1: '#FF0050', p2: '#FFFFFF', accent: '#FF0050', divColor: '#FF0050',
+      plateBg: 'rgba(0, 0, 0, 0.94)', plateText: '#FFFFFF',
+      headerBg: '#FF0050', headerText: '#FFFFFF', frameColor: '#FF0050', frameAccent: '#FFFFFF',
+      swatch: 'linear-gradient(125deg, #000000 0%, #282828 48%, #FF0050 100%)'
+    },
+    {
+      id: 'valq-vs-crimson-rift', name: 'Valquiria Crimson Rift', cat: 'valquiria', tier: 'EPIC',
+      desc: 'Diagonal clash inspired by the Valquiria brand split: vivid #FF0050 left vs pure #000000 right, winged Valkyrie VS crest, and scrolling white chevrons.',
+      split: 'diag-left', frame: 'cinematic-bars', divider: 'chevron-stream', divAnim: 'scroll-down', divW: 26, divTilt: -8,
+      emblem: 'winged', embAnim: 'pulse', plate: 't8-blade', plateBottom: 164, header: 'trapezoid',
+      pat: 'diagonal', patOp: 14, wmOp: 10, ambient: 'energy-sparks', font: 'Bebas Neue', lightBg: false,
+      bgLeft:  'radial-gradient(circle at 38% 42%, #FF0050 0%, #B8003A 62%, #28000E 100%)',
+      bgRight: 'radial-gradient(circle at 62% 42%, #282828 0%, #0D0D10 62%, #000000 100%)',
+      p1: '#FFFFFF', p2: '#FF0050', accent: '#FF0050', divColor: '#FFFFFF',
+      plateBg: '#000000', plateText: '#FFFFFF',
+      headerBg: '#000000', headerText: '#FFFFFF', frameColor: '#000000', frameAccent: '#FF0050',
+      swatch: 'linear-gradient(120deg, #FF0050 47%, #FFFFFF 47%, #FFFFFF 53%, #000000 53%)'
+    },
+    {
+      id: 'valq-vs-editorial-white', name: 'Valquiria Editorial White', cat: 'valquiria', tier: 'PRO',
+      desc: 'High-contrast pure #FFFFFF broadcast canvas from the Valquiria brand manual with vertical scrolling VS crimson ticker and stark #000000 ink plates.',
+      split: 'vertical', frame: 'minimal-line', divider: 'ticker-vs', divAnim: 'scroll-up', divW: 32, divTilt: 0,
+      emblem: 'monolith', embAnim: 'none', plate: 'arcade-box', plateBottom: 162, header: 'trapezoid',
+      pat: 'diagonal', patOp: 8, wmOp: 8, ambient: 'none', font: 'Montserrat', lightBg: true,
+      bgLeft:  'linear-gradient(180deg, #FFFFFF 0%, #F1F1F4 100%)',
+      bgRight: 'linear-gradient(180deg, #FFFFFF 0%, #EAEAEF 100%)',
+      p1: '#FF0050', p2: '#000000', accent: '#FF0050', divColor: '#FF0050',
+      plateBg: '#000000', plateText: '#FFFFFF',
+      headerBg: '#000000', headerText: '#FFFFFF', frameColor: '#000000', frameAccent: '#FF0050',
+      swatch: 'linear-gradient(90deg, #FFFFFF 46%, #FF0050 46%, #FF0050 54%, #FFFFFF 54%)'
+    },
+    {
+      id: 'valq-vs-graphite-hex', name: 'Valquiria Graphite Arena', cat: 'valquiria', tier: 'PRO',
+      desc: 'Matte #282828 charcoal chevron geometry framed by #FF0050 cyber corners, hexagonal VS core, tactical hex plates, and sweeping scan rail.',
+      split: 'chevron', frame: 'cyber-corners', divider: 'scan-rail', divAnim: 'scroll-down', divW: 12, divTilt: 0,
+      emblem: 'hex-core', embAnim: 'pulse', plate: 'hex-plate', plateBottom: 160, header: 'hex-crest',
+      pat: 'hex', patOp: 14, wmOp: 12, ambient: 'shimmer-sweep', font: 'Montserrat', lightBg: false,
+      bgLeft:  'radial-gradient(circle at 38% 45%, #343438 0%, #282828 54%, #0B0B0D 100%)',
+      bgRight: 'radial-gradient(circle at 62% 45%, #282828 0%, #141418 54%, #000000 100%)',
+      p1: '#FF0050', p2: '#FFFFFF', accent: '#FF0050', divColor: '#FF0050',
+      plateBg: 'rgba(12, 12, 14, 0.96)', plateText: '#FFFFFF',
+      headerBg: '#141418', headerText: '#FFFFFF', frameColor: '#FF0050', frameAccent: '#FFFFFF',
+      swatch: 'linear-gradient(135deg, #282828 0%, #FF0050 50%, #000000 100%)'
+    },
+    {
+      id: 'valq-vs-noir-impact', name: 'Valquiria Noir Impact', cat: 'valquiria', tier: 'EPIC',
+      desc: 'Stark black-and-white halftone cinema sliced by a razor #FF0050 diagonal energy beam, manga ink framing, diamond crest, and skewed impact plates.',
+      split: 'diag-right', frame: 'manga-ink', divider: 'energy-beam', divAnim: 'scroll-up', divW: 14, divTilt: 8,
+      emblem: 'diamond-shield', embAnim: 'float', plate: 'comic-skew', plateBottom: 166, header: 'skew-tag',
+      pat: 'halftone', patOp: 18, wmOp: 10, ambient: 'spotlight-sway', font: 'Bebas Neue', lightBg: false,
+      bgLeft:  'radial-gradient(circle at 36% 42%, #282828 0%, #101012 58%, #000000 100%)',
+      bgRight: 'radial-gradient(circle at 64% 42%, #330012 0%, #120408 58%, #000000 100%)',
+      p1: '#FFFFFF', p2: '#FF0050', accent: '#FF0050', divColor: '#FF0050',
+      plateBg: '#000000', plateText: '#FFFFFF',
+      headerBg: '#FF0050', headerText: '#FFFFFF', frameColor: '#000000', frameAccent: '#FF0050',
+      swatch: 'linear-gradient(125deg, #282828 46%, #FF0050 50%, #000000 54%)'
     }
   ];
 

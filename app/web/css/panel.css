@@ -1683,16 +1683,24 @@
   .mt-avatar-stage .mt-wing.p1 { left: 11% !important; }
   .mt-avatar-stage .mt-wing.p2 { right: 11% !important; }
   .mt-avatar-stage .mt-center { top: 1px !important; height: 11px !important; min-width: 16% !important; font-size: 5px !important; }
-  .mt-avatar-stage.av-spirit .mt-wing { border-radius: 10px !important; clip-path: none !important; }
+  .mt-avatar-stage.av-filigree .mt-wing { border: 1px solid #e5b336 !important; box-shadow: 0 0 0 1px #090705; }
+  .mt-avatar-stage.av-filigree .mt-center { border-left: 1px solid #e5b336; border-right: 1px solid #e5b336; }
+  .mt-avatar-stage.av-spirit .mt-wing { border-radius: 10px !important; clip-path: none !important; border: 1px solid rgba(125, 211, 252, 0.65) !important; }
+  .mt-avatar-stage.av-spirit .mt-wing.p2 { border-color: rgba(245, 197, 66, 0.65) !important; }
   .mt-avatar-stage.av-spirit .mt-score,
   .mt-avatar-stage.av-jade .mt-score,
   .mt-avatar-stage.av-scroll .mt-score { border-radius: 50% !important; width: 13px !important; height: 13px !important; margin: 0 2px; align-self: center; }
-  .mt-avatar-stage.av-agnikai .mt-wing.p2 { border-radius: 3px 10px 10px 3px !important; clip-path: none !important; }
+  .mt-avatar-stage.av-jade .mt-wing { border: 1px solid rgba(52, 211, 153, 0.65) !important; }
+  .mt-avatar-stage.av-jade .mt-wing.p2 { border-color: rgba(217, 155, 38, 0.65) !important; }
+  .mt-avatar-stage.av-agnikai .mt-wing.p1 { border-top: 1px solid #f59e0b !important; }
+  .mt-avatar-stage.av-agnikai .mt-wing.p2 { border-radius: 3px 10px 10px 3px !important; clip-path: none !important; border: 1px solid rgba(56, 189, 248, 0.68) !important; }
   .mt-avatar-stage.av-agnikai .mt-wing.p2 .mt-score { border-radius: 50% !important; width: 13px !important; height: 13px !important; margin: 0 2px; align-self: center; }
+  .mt-avatar-stage.av-scroll .mt-wing { border-top: 1.2px solid #5c2d12 !important; border-bottom: 1.5px solid #9a4e1a !important; }
+  .mt-avatar-stage.av-scroll .mt-wing.p2 { border-top-color: #1b3d5c !important; border-bottom-color: #0c5a8a !important; }
   .mt-avatar-stage.av-scroll .mt-wing.p1::before,
-  .mt-avatar-stage.av-scroll .mt-wing.p2::after { content:''; position:absolute; top:-2px; bottom:-2px; width:4px; background:#92400e; border:0.6px solid #fde047; border-radius:2px; }
-  .mt-avatar-stage.av-scroll .mt-wing.p1::before { left:-3px; }
-  .mt-avatar-stage.av-scroll .mt-wing.p2::after { right:-3px; }
+  .mt-avatar-stage.av-scroll .mt-wing.p2::after { content:''; position:absolute; top:-2px; bottom:-2px; width:4.5px; background:linear-gradient(90deg,#3d1807,#b45309,#2b1206); border:0.7px solid #fde68a; border-radius:2px; }
+  .mt-avatar-stage.av-scroll .mt-wing.p1::before { left:-3.5px; }
+  .mt-avatar-stage.av-scroll .mt-wing.p2::after { right:-3.5px; }
 
   .mt-mk1-timer {
     position: absolute; left: 50%; top: 8px; transform: translateX(-50%);
@@ -8936,4 +8944,239 @@
 }
 @media (max-width: 980px) {
   .tb-sb-studio-grid { grid-template-columns: 1fr; }
+}
+
+/* ============================================================================
+   VALQUIRIA CONTROL PANEL — IMPECCABLE MINIMAL STUDIO POLISH LAYER
+   Calm dark operator chrome, high-contrast live status, --hdr-h sticky offset,
+   :focus-visible rings, dark scrollbars, tabular numerals, & reduced-motion.
+   ============================================================================ */
+:root {
+  --bg: #0b0d12;
+  --surface-inset: #0e1118;
+  --panel: #131720;
+  --panel-2: #191e2b;
+  --panel-hover: #212839;
+  --border: #232b3d;
+  --border-hi: #34405a;
+  --text: #eef2f7;
+  --text-2: #c7d1e0;
+  --muted: #93a1b8;
+  --muted-2: #7c8ba3;
+  --accent: #3b82f6;
+  --accent-hi: #60a5fa;
+  --accent-soft: rgba(59, 130, 246, 0.16);
+  --accent-border: rgba(96, 165, 250, 0.48);
+  --focus-ring: #60a5fa;
+  --p1: #e5631e;
+  --p1-hi: #f48042;
+  --p2: #6c5ce7;
+  --p2-hi: #9488f5;
+  --gold: #eab338;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius: 10px;
+  --radius-lg: 12px;
+  --hdr-h: 54px;
+}
+
+html {
+  color-scheme: dark;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Quiet Header & Segmented Workspace Navigation */
+header {
+  background: rgba(11, 13, 18, 0.94);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(10px);
+}
+
+.brand-logo {
+  background: var(--panel-2) !important;
+  border: 1px solid var(--border-hi) !important;
+  box-shadow: none !important;
+}
+
+.top-workspace-nav button.active-ws {
+  background: #1a2336 !important;
+  border-color: var(--border-hi) !important;
+  color: #ffffff !important;
+  box-shadow: inset 0 -2px 0 var(--accent) !important;
+}
+
+.btn-guide-hdr,
+.btn-support-hdr,
+.lang-switch,
+.ver-pill {
+  background: var(--panel-2) !important;
+  border-color: var(--border) !important;
+  color: var(--text-2) !important;
+  box-shadow: none !important;
+  animation: none !important;
+}
+
+.btn-guide-hdr:hover,
+.btn-support-hdr:hover,
+.ver-pill:hover {
+  background: var(--panel-hover) !important;
+  border-color: var(--border-hi) !important;
+  color: #ffffff !important;
+}
+
+@media (max-width: 1520px) {
+  .hdr-trn-badge { display: none !important; }
+}
+@media (max-width: 1460px) {
+  .brand-sub { display: none !important; }
+}
+
+/* Clear Button Hierarchy & Aligned Controls */
+button:hover {
+  background: var(--panel-hover);
+  border-color: var(--border-hi);
+}
+
+button.primary {
+  background: #2563eb;
+  border-color: #3b82f6;
+  color: #ffffff;
+  box-shadow: none;
+}
+
+button.primary:hover {
+  background: #1d4ed8;
+  filter: none;
+}
+
+button.active-chip,
+.flag-mode-bar button.active-chip {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: #e0f2fe;
+}
+
+button.btn-p1 {
+  background: var(--p1);
+  border-color: var(--p1-hi);
+  min-height: 40px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+button.btn-p2 {
+  background: var(--p2);
+  border-color: var(--p2-hi);
+  min-height: 40px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+button.btn-p1:hover { background: #cf5516; filter: none; }
+button.btn-p2:hover { background: #5a4ad4; filter: none; }
+
+input[type="text"],
+input[type="number"],
+input[type="password"],
+select {
+  background: var(--surface-inset);
+  min-height: 34px;
+}
+
+input[type="text"]:hover,
+input[type="number"]:hover,
+input[type="password"]:hover,
+select:hover {
+  border-color: var(--border-hi);
+}
+
+.flag-trigger-val.empty {
+  color: var(--muted-2);
+}
+
+/* Cleaner Cockpit Cards & Tabular Scores */
+.card.p1-card { border-top-width: 2px; }
+.card.p2-card { border-top-width: 2px; }
+.card.mid-card { border-top-width: 2px; }
+
+.big-score {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  padding: 4px 10px;
+  border-radius: var(--radius-md);
+  background: var(--surface-inset);
+  border: 1px solid var(--border);
+  font-variant-numeric: tabular-nums;
+}
+
+.p1-card .big-score { border-color: rgba(229, 99, 30, 0.45); }
+.p2-card .big-score { border-color: rgba(108, 92, 231, 0.48); }
+
+.slider-head b,
+.designs-count-pill,
+.upd-ver-card strong {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Dynamic Sticky Header Offset (--hdr-h) */
+.preview-card.is-pinned,
+.vs-preview-card.is-pinned,
+.designs-sidebar,
+.vs-designs-sidebar {
+  top: calc(var(--hdr-h, 54px) + 8px);
+}
+
+/* Accessible Keyboard Focus Rings */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Unified Dark Scrollbars */
+.designs-scroll,
+.vs-designs-scroll,
+.roster-strip,
+.upd-notes-box,
+.flag-picker-grid {
+  scrollbar-width: thin;
+  scrollbar-color: #2c354c transparent;
+}
+
+/* Avatar Legends Valquiria Miniature Thumbnail Accents */
+.mt-avatar-stage.av-valq-crest .mt-wing {
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+.mt-avatar-stage.av-valq-white .mt-wing {
+  border-top: 1.5px solid #000000;
+}
+
+/* Quiet Footer */
+.app-footer {
+  opacity: 0.86;
+}
+
+/* Mobile / LAN Touch Targets */
+@media (max-width: 760px) {
+  button.btn-p1,
+  button.btn-p2 {
+    min-height: 46px;
+  }
+  button.btn-vis,
+  button.btn-sub {
+    min-height: 40px;
+  }
+}
+
+/* Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

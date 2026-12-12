@@ -29,3 +29,6 @@ desktop.ini
 .vscode/
 .idea/
 /assets
+/.agent
+/.agents
+DESIGN.md
