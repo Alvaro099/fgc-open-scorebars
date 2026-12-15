@@ -7,8 +7,9 @@
   'use strict';
 
   const BRACKET_CATEGORIES = [
-    { id: 'all',       label: 'All (5)' },
-    { id: 'valquiria', label: '⚡ Valquiria E-Sports' }
+    { id: 'all',       label: 'All (7)' },
+    { id: 'valquiria', label: '⚡ Valquiria E-Sports' },
+    { id: 'caf',       label: '🔥 Valquiria CAF' }
     // Native categories hidden:
     // { id: 'major',   label: '🏆 Majors' },
     // { id: 'esports', label: '📺 Esports' },
@@ -215,6 +216,88 @@
       tickerBg: 'rgba(0, 0, 0, 0.9)',
       tickerText: '#FFFFFF',
       swatch: 'linear-gradient(125deg, #000000 0%, #1C1C22 60%, #FF0050 100%)'
+    },
+    /* =========================================================================
+       VALQUIRIA CAF — 2 OFFICIAL GOLDEN CLOUD & EMBER BRACKETS DESIGNS
+       Palette sampled from Valquiria CAF Resources: #FFC421 · #FB5C01 · #C86820 · #4E0C01 · #D61F26
+       ========================================================================= */
+    {
+      id: 'valq-caf-bk-ember',
+      name: '★ Valquiria CAF Ember Bracket',
+      cat: 'caf',
+      tier: 'EPIC',
+      desc: 'Official Valquiria CAF bracket over glowing ember flame clouds: roasted #240601 obsidian match cells, molten #FFC421 gold wires & score blocks, and #D61F26 CAF ISO badges.',
+      headerStyle: 'cpt-banner',
+      cellStyle: 'chamfer',
+      connectorStyle: 'step-glow',
+      wireWidth: 3,
+      cellRadius: 4,
+      pat: 'none',
+      patOp: 0,
+      entry: 'cascade',
+      fontDisplay: 'Bebas Neue',
+      fontBody: 'Montserrat',
+      lightBg: false,
+      bg: 'linear-gradient(180deg, rgba(22,4,0,0.44) 0%, rgba(16,3,0,0.68) 100%), url(assets/caf/caf-clouds-ember.jpg) center/cover no-repeat',
+      frameColor: '#FFC421',
+      accent: '#FFC421',
+      accent2: '#FB5C01',
+      text: '#FFFFFF',
+      muted: '#FDE2B8',
+      headBg: 'linear-gradient(180deg, rgba(66,11,1,0.96), rgba(32,5,0,0.98))',
+      headText: '#FFFFFF',
+      cellBg: 'rgba(36, 6, 1, 0.94)',
+      cellText: '#FFFFFF',
+      cellBorder: 'rgba(255, 196, 33, 0.58)',
+      isoBg: '#D61F26',
+      isoText: '#FFFFFF',
+      scoreBg: '#FFC421',
+      scoreText: '#1A0400',
+      winBg: 'rgba(255, 196, 33, 0.20)',
+      winAccent: '#FFC421',
+      wireColor: '#FFC421',
+      tickerBg: 'rgba(28, 5, 0, 0.96)',
+      tickerText: '#FFE8A3',
+      swatch: 'linear-gradient(125deg, #2A0500 0%, #FB5C01 50%, #FFC421 100%)'
+    },
+    {
+      id: 'valq-caf-bk-amber',
+      name: 'Valquiria CAF Golden Sky',
+      cat: 'caf',
+      tier: 'PRO',
+      desc: 'Daylight ESPERA amber-gold cloud bracket with high-contrast #FFFDF7 cream match plates, roasted #360700 score blocks, #D61F26 CAF badges, and crisp orthogonal wires.',
+      headerStyle: 'bar',
+      cellStyle: 'angled',
+      connectorStyle: 'orthogonal',
+      wireWidth: 2.5,
+      cellRadius: 4,
+      pat: 'none',
+      patOp: 0,
+      entry: 'columns',
+      fontDisplay: 'Montserrat',
+      fontBody: 'Montserrat',
+      lightBg: false,
+      bg: 'linear-gradient(180deg, rgba(72,24,0,0.34) 0%, rgba(44,12,0,0.52) 100%), url(assets/caf/caf-clouds-amber.jpg) center/cover no-repeat',
+      frameColor: '#FFC421',
+      accent: '#FFC421',
+      accent2: '#FFFFFF',
+      text: '#FFFFFF',
+      muted: '#FFF1CC',
+      headBg: 'rgba(34, 6, 1, 0.95)',
+      headText: '#FFFFFF',
+      cellBg: '#FFFDF7',
+      cellText: '#1C0602',
+      cellBorder: 'rgba(200, 104, 32, 0.45)',
+      isoBg: '#D61F26',
+      isoText: '#FFFFFF',
+      scoreBg: '#360700',
+      scoreText: '#FFC421',
+      winBg: '#FFF0C2',
+      winAccent: '#D61F26',
+      wireColor: '#FFF7DC',
+      tickerBg: '#240500',
+      tickerText: '#FFE58F',
+      swatch: 'linear-gradient(125deg, #D86E16 0%, #FFFDF7 52%, #D61F26 100%)'
     }
 
     /* =========================================================================

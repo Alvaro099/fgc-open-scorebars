@@ -7,8 +7,9 @@
   'use strict';
 
   const VS_CATEGORIES = [
-    { id: 'all',       label: 'All (5)' },
-    { id: 'valquiria', label: '⚡ Valquiria E-Sports' }
+    { id: 'all',       label: 'All (7)' },
+    { id: 'valquiria', label: '⚡ Valquiria E-Sports' },
+    { id: 'caf',       label: '🔥 Valquiria CAF' }
     // Native categories hidden:
     // { id: 'arcade',   label: '🕹 Arcade' },
     // { id: 'tekken',   label: '🥊 Tekken & Majors' },
@@ -669,6 +670,36 @@
       plateBg: '#000000', plateText: '#FFFFFF',
       headerBg: '#FF0050', headerText: '#FFFFFF', frameColor: '#000000', frameAccent: '#FF0050',
       swatch: 'linear-gradient(125deg, #282828 46%, #FF0050 50%, #000000 54%)'
+    },
+    // =========================================================================
+    // 7. VALQUIRIA CAF — 2 OFFICIAL GOLDEN CLOUD & EMBER VS SPLASH DESIGNS
+    // Palette sampled from Valquiria CAF Resources: #FFC421 · #FB5C01 · #C86820 · #4E0C01 · #D61F26
+    // =========================================================================
+    {
+      id: 'valq-caf-vs-ember', name: '★ Valquiria CAF Ember', cat: 'caf', tier: 'EPIC',
+      desc: 'Official Valquiria CAF volcanic ember broadcast: glowing golden flame clouds over roasted #2A0500 obsidian sky, molten #FFC421 double-gold frame, and PLAYERS-inspired flame-cloud plates.',
+      split: 'vertical', frame: 'double-gold', divider: 'energy-beam', divAnim: 'pulse', divW: 10, divTilt: 0,
+      emblem: 'diamond-shield', embAnim: 'pulse', plate: 't8-blade', plateBottom: 164, header: 'trapezoid',
+      pat: 'stars', patOp: 10, wmOp: 0, ambient: 'energy-sparks', font: 'Bebas Neue', lightBg: false,
+      bgLeft:  'linear-gradient(180deg, rgba(24,4,0,0.20) 0%, rgba(16,3,0,0.44) 100%), url(assets/caf/caf-clouds-ember.jpg) center/cover no-repeat',
+      bgRight: 'linear-gradient(180deg, rgba(24,4,0,0.20) 0%, rgba(16,3,0,0.44) 100%), url(assets/caf/caf-clouds-ember.jpg) center/cover no-repeat',
+      p1: '#FFC421', p2: '#FB5C01', accent: '#FFC421', divColor: '#FFC421',
+      plateBg: 'linear-gradient(180deg, rgba(58,9,1,0.95), rgba(24,4,0,0.98))', plateText: '#FFFFFF',
+      headerBg: 'linear-gradient(180deg, #4E0C01, #220400)', headerText: '#FFFFFF', frameColor: '#FFC421', frameAccent: '#FB5C01',
+      swatch: 'linear-gradient(125deg, #240500 0%, #FB5C01 52%, #FFC421 100%)'
+    },
+    {
+      id: 'valq-caf-vs-amber', name: 'Valquiria CAF Golden Sky', cat: 'caf', tier: 'EPIC',
+      desc: 'Radiant ESPERA-inspired amber-orange cloud sky framed by sunlit golden clouds, angled obsidian-crimson clash plates, winged emblem, and bold #FFC421 / #D61F26 CAF accents.',
+      split: 'diag-left', frame: 'cinematic-bars', divider: 'chevron-stream', divAnim: 'scroll-down', divW: 24, divTilt: -7,
+      emblem: 'winged', embAnim: 'float', plate: 'arcade-box', plateBottom: 168, header: 'full-ribbon',
+      pat: 'none', patOp: 0, wmOp: 0, ambient: 'energy-sparks', font: 'Bebas Neue', lightBg: false,
+      bgLeft:  'linear-gradient(180deg, rgba(96,34,0,0.12) 0%, rgba(58,16,0,0.34) 100%), url(assets/caf/caf-clouds-amber.jpg) center/cover no-repeat',
+      bgRight: 'linear-gradient(180deg, rgba(96,34,0,0.12) 0%, rgba(58,16,0,0.34) 100%), url(assets/caf/caf-clouds-amber.jpg) center/cover no-repeat',
+      p1: '#FFC421', p2: '#D61F26', accent: '#FFC421', divColor: '#FFF6D6',
+      plateBg: 'linear-gradient(180deg, rgba(42,6,1,0.96), rgba(18,3,0,0.98))', plateText: '#FFFFFF',
+      headerBg: '#1E0400', headerText: '#FFE859', frameColor: '#2A0500', frameAccent: '#FFC421',
+      swatch: 'linear-gradient(125deg, #C86820 0%, #FFC421 52%, #D61F26 100%)'
     }
   ];
 

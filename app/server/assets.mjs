@@ -115,9 +115,10 @@ export function createAssetManager(dataDir) {
   const CUSTOM_PACKS_DIR = path.join(ASSETS_DIR, '_custom_packs');
   const CUSTOM_PACKS_INDEX = path.join(CUSTOM_PACKS_DIR, 'packs.json');
   const VS_CUSTOM_DIR = path.join(ASSETS_DIR, '_vs_custom');
+  const CASTERS_ART_DIR = path.join(ASSETS_DIR, '_casters_art');
   const INDEX_CACHE_FILE = path.join(ASSETS_DIR, 'catalog_index.json');
 
-  for (const d of [ASSETS_DIR, AVATARS_DIR, BRANDING_DIR, CUSTOM_CHAR_DIR, CUSTOM_PACKS_DIR, VS_CUSTOM_DIR]) {
+  for (const d of [ASSETS_DIR, AVATARS_DIR, BRANDING_DIR, CUSTOM_CHAR_DIR, CUSTOM_PACKS_DIR, VS_CUSTOM_DIR, CASTERS_ART_DIR]) {
     fs.mkdirSync(d, { recursive: true });
   }
 
@@ -436,7 +437,8 @@ export function createAssetManager(dataDir) {
     const ext = rawExt === 'jpeg' ? '.jpg' : rawExt === 'svg+xml' ? '.svg' : `.${rawExt}`;
     let buf = Buffer.from(m[2], 'base64');
     if (buf.length < 12) throw new Error('Image file is empty or corrupted.');
-    if (buf.length > 6 * 1024 * 1024) throw new Error('Image exceeds 6 MB limit.');
+    const maxBytes = kind === 'casters-art' ? 12 * 1024 * 1024 : 6 * 1024 * 1024;
+    if (buf.length > maxBytes) throw new Error(`Image exceeds ${Math.round(maxBytes / (1024 * 1024))} MB limit.`);
     if (!verifyImageMagic(buf, ext)) {
       throw new Error(`File signature does not match a valid ${ext.toUpperCase()} image.`);
     }
@@ -1139,7 +1141,8 @@ export function createAssetManager(dataDir) {
     const ext = rawExt === 'jpeg' ? '.jpg' : rawExt === 'svg+xml' ? '.svg' : `.${rawExt}`;
     let buf = Buffer.from(m[2], 'base64');
     if (buf.length < 12) throw new Error('Image file is empty or corrupted.');
-    if (buf.length > 6 * 1024 * 1024) throw new Error('Image exceeds 6 MB limit.');
+    const maxBytes = kind === 'casters-art' ? 12 * 1024 * 1024 : 6 * 1024 * 1024;
+    if (buf.length > maxBytes) throw new Error(`Image exceeds ${Math.round(maxBytes / (1024 * 1024))} MB limit.`);
     if (!verifyImageMagic(buf, ext)) {
       throw new Error(`File signature does not match a valid ${ext.toUpperCase()} image.`);
     }
@@ -1207,6 +1210,22 @@ export function createAssetManager(dataDir) {
       fs.renameSync(tmp, fp);
       return {
         url: `/media/vs-art/${encodeURIComponent(fname)}`,
+        filename: fname,
+        label: cleanBase,
+        filePath: fp
+      };
+    }
+
+    if (kind === 'casters-art') {
+      const cleanBase = cleanDisplayNameFromFilename(name || 'casters_bg');
+      const safeBase = (norm(cleanBase).replace(/\s+/g, '_') || 'casters_bg').slice(0, 40);
+      const fname = `casters_${safeBase}_${Date.now().toString(36)}${ext}`;
+      const fp = path.join(CASTERS_ART_DIR, fname);
+      const tmp = `${fp}.${process.pid}.${Date.now()}.tmp`;
+      fs.writeFileSync(tmp, buf);
+      fs.renameSync(tmp, fp);
+      return {
+        url: `/media/casters-art/${encodeURIComponent(fname)}`,
         filename: fname,
         label: cleanBase,
         filePath: fp
@@ -1345,6 +1364,41 @@ export function createAssetManager(dataDir) {
     return { ok: true, filename: path.basename(fp) };
   }
 
+  function listCastersArtImages() {
+    const allowedExts = new Set(ALLOWED_CHAR_EXTS);
+    if (!fs.existsSync(CASTERS_ART_DIR)) return [];
+    const items = [];
+    for (const entry of fs.readdirSync(CASTERS_ART_DIR, { withFileTypes: true })) {
+      if (!entry.isFile()) continue;
+      const fname = entry.name;
+      if (fname.startsWith('.') || fname.endsWith('.tmp') || fname.endsWith('.json')) continue;
+      const ext = path.extname(fname).toLowerCase();
+      if (!allowedExts.has(ext)) continue;
+      const fp = path.join(CASTERS_ART_DIR, fname);
+      try {
+        const st = fs.statSync(fp);
+        const labelBase = fname.replace(/^casters_/i, '').replace(/_[a-z0-9]{6,10}(?=\.[^.]+$)/i, '');
+        items.push({
+          filename: fname,
+          url: `/media/casters-art/${encodeURIComponent(fname)}`,
+          label: cleanDisplayNameFromFilename(labelBase),
+          ext: ext.slice(1).toUpperCase(),
+          size: st.size,
+          mtime: Math.round(st.mtimeMs),
+          deletable: true
+        });
+      } catch {}
+    }
+    return items.sort((a, b) => b.mtime - a.mtime);
+  }
+
+  function deleteCastersArtImage(filename) {
+    const fp = resolveMediaFile('casters-art', filename);
+    if (!fp) throw new Error('Casters image file not found or invalid filename.');
+    fs.unlinkSync(fp);
+    return { ok: true, filename: path.basename(fp) };
+  }
+
   function resolveMediaFile(kind, filename) {
     let decoded = '';
     try { decoded = decodeURIComponent(String(filename || '')); } catch { return null; }
@@ -1354,7 +1408,8 @@ export function createAssetManager(dataDir) {
       kind === 'avatars' ? AVATARS_DIR :
       kind === 'branding' ? BRANDING_DIR :
       kind === 'custom' ? CUSTOM_CHAR_DIR :
-      kind === 'vs-art' ? VS_CUSTOM_DIR : null;
+      kind === 'vs-art' ? VS_CUSTOM_DIR :
+      kind === 'casters-art' ? CASTERS_ART_DIR : null;
     if (!baseDir) return null;
     const resolvedBase = path.resolve(baseDir);
     const fp = path.resolve(resolvedBase, cleanName);
@@ -1536,6 +1591,8 @@ export function createAssetManager(dataDir) {
     deleteBrandingLogo,
     listVsCustomImages,
     deleteVsCustomImage,
+    listCastersArtImages,
+    deleteCastersArtImage,
     resolveMediaFile
   };
 }

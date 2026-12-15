@@ -278,11 +278,11 @@
               <stop offset="100%" stop-color="#0d0a07"/>
             </linearGradient>
           </defs>
-          <!-- Continuous cel-shaded lacquered beam docking seamlessly behind .sb-center (y=7..17) -->
-          <rect x="764" y="8" width="392" height="8" fill="url(#avfn-lacq)" stroke="#090705" stroke-width="2"/>
-          <line x1="764" y1="10" x2="1156" y2="10" stroke="url(#avfn-gold)" stroke-width="2.1"/>
-          <line x1="764" y1="14.5" x2="1156" y2="14.5" stroke="#b3821c" stroke-width="1" stroke-opacity="0.8"/>
-          <!-- Ornamental diamond rivets anchoring against P1 (x=764) & P2 (x=1156) -->
+          <!-- Continuous cel-shaded lacquered beam tucking seamlessly behind P1/P2 wings & .sb-center (y=7..17) -->
+          <rect x="736" y="8" width="448" height="8" fill="url(#avfn-lacq)" stroke="#090705" stroke-width="2"/>
+          <line x1="736" y1="10" x2="1184" y2="10" stroke="url(#avfn-gold)" stroke-width="2.1"/>
+          <line x1="736" y1="14.5" x2="1184" y2="14.5" stroke="#b3821c" stroke-width="1" stroke-opacity="0.8"/>
+          <!-- Ornamental diamond junctions anchored cleanly beside P1 & P2 score plaques -->
           <polygon points="764,12 770,6.5 776,12 770,17.5" fill="url(#avfn-gold)" stroke="#090705" stroke-width="1.4"/>
           <polygon points="1156,12 1150,6.5 1144,12 1150,17.5" fill="url(#avfn-gold)" stroke="#090705" stroke-width="1.4"/>
           <!-- Authentic Chinese Huíwén (回) Key-Pattern Scrolls on outer clear shoulders -->
@@ -378,10 +378,10 @@
               <stop offset="100%" stop-color="#e0f2fe"/>
             </linearGradient>
           </defs>
-          <!-- P1 Cel-Shaded Sweeping Fire Nation Flame Ribbon (y=5..20) -->
-          <path d="M 764 11 Q 786 3 808 8 Q 832 12 860 9 L 960 10 L 960 16 L 856 16 Q 824 18 796 15 Q 778 14 764 20 Z"
+          <!-- P1 Cel-Shaded Sweeping Fire Nation Flame Ribbon tucking behind P1 wing (y=5..20) -->
+          <path d="M 736 10 Q 778 3 808 8 Q 832 12 860 9 L 960 10 L 960 16 L 856 16 Q 824 18 796 15 Q 766 15 736 19 Z"
                 fill="url(#avak-fire)" stroke="#1a0604" stroke-width="1.8" stroke-linejoin="round"/>
-          <path d="M 774 11 Q 796 7 826 11 L 870 11" fill="none" stroke="#fef9c3" stroke-width="1" stroke-opacity="0.72"/>
+          <path d="M 744 11 Q 796 7 826 11 L 870 11" fill="none" stroke="#fef9c3" stroke-width="1" stroke-opacity="0.72"/>
           <!-- Fire Nation Triple-Flame Shoulder Crest (x=786, y=12) -->
           <g transform="translate(786, 12)">
             <circle r="7.2" fill="#2c0905" stroke="#1a0604" stroke-width="1.8"/>
@@ -389,10 +389,10 @@
             <path d="M 0 -4.6 C 1.2 -2, 3.6 -1.4, 2.8 1.8 C 2.2 3.8, -2.2 3.8, -2.8 1.8 C -3.6 -1.4, -1.2 -2, 0 -4.6 Z" fill="#f97316"/>
             <path d="M 0 -1.8 C 0.8 0, 1.5 1.1, 0.8 2.4 C 0.2 3.1, -0.6 3, -0.9 2.2 C -1.3 1, -0.6 0, 0 -1.8 Z" fill="#fef08a"/>
           </g>
-          <!-- P2 Cel-Shaded Flowing Water Tribe Ocean Wave Ribbon (y=5..20) -->
-          <path d="M 1156 11 Q 1134 3 1112 8 Q 1088 12 1060 9 L 960 10 L 960 16 L 1064 16 Q 1096 18 1124 15 Q 1142 14 1156 20 Z"
+          <!-- P2 Cel-Shaded Flowing Water Tribe Ocean Wave Ribbon tucking behind P2 wing (y=5..20) -->
+          <path d="M 1184 10 Q 1142 3 1112 8 Q 1088 12 1060 9 L 960 10 L 960 16 L 1064 16 Q 1096 18 1124 15 Q 1154 15 1184 19 Z"
                 fill="url(#avak-water)" stroke="#051326" stroke-width="1.8" stroke-linejoin="round"/>
-          <path d="M 1146 11 Q 1124 7 1094 11 L 1050 11" fill="none" stroke="#e0f2fe" stroke-width="1" stroke-opacity="0.78"/>
+          <path d="M 1176 11 Q 1124 7 1094 11 L 1050 11" fill="none" stroke="#e0f2fe" stroke-width="1" stroke-opacity="0.78"/>
           <!-- Water Tribe Crescent & Waves Shoulder Crest (x=1134, y=12) -->
           <g transform="translate(1134, 12)">
             <circle r="7.2" fill="#061d36" stroke="#051326" stroke-width="1.8"/>
@@ -415,10 +415,10 @@
           </defs>
           <!-- Fire Nation Imperial Armor Ridge + Angled Cel Bevel -->
           <path d="M 16 1.5 L 542 1.5 L 533 38.5 L 2 38.5 Z" fill="none" stroke="url(#avak-p1rim)" stroke-width="1.6" stroke-opacity="0.9"/>
-          <!-- Forged Fire-Crown Corner Spear on Outer Left -->
-          <path d="M 5 35 L 18 4 L 30 4 L 22 20 L 34 11 L 46 3" fill="none" stroke="#fcd34d" stroke-width="1.6" stroke-linejoin="round" stroke-opacity="0.88"/>
-          <polygon points="10,21 17,12 22,21 17,30" fill="#f97316" fill-opacity="0.72" stroke="#fef08a" stroke-width="0.9"/>
-          <path d="M 38 35.5 L 526 35.5" stroke="#ef4444" stroke-width="1" stroke-opacity="0.55"/>
+          <!-- Compact Forged Fire-Crown Corner Accent strictly within x=4..25 -->
+          <path d="M 5 35 L 17 4 L 26 4" fill="none" stroke="#fcd34d" stroke-width="1.8" stroke-linejoin="round" stroke-opacity="0.92"/>
+          <polygon points="10,20 16,12 21,20 16,28" fill="#f97316" fill-opacity="0.82" stroke="#fef08a" stroke-width="0.9"/>
+          <path d="M 28 35.5 L 526 35.5" stroke="#ef4444" stroke-width="1" stroke-opacity="0.55"/>
         </svg>`,
       p2Svg: `
         <svg viewBox="0 0 544 40" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
@@ -431,10 +431,10 @@
           </defs>
           <!-- Northern Water Tribe Flowing Wave-Curved Inner Rim -->
           <path d="M 6 2 L 524 2 C 536 2, 542 10, 542 20 C 542 30, 536 38, 524 38 L 6 38" fill="none" stroke="url(#avak-p2rim)" stroke-width="1.6" stroke-opacity="0.92"/>
-          <!-- Carved Ice-Wave Swirl & Crescent Moon Accent on Outer Right -->
-          <path d="M 534 11 C 522 10, 514 15, 504 12 C 496 9.5, 488 6, 476 6" fill="none" stroke="#bae6fd" stroke-width="1.35" stroke-linecap="round" stroke-opacity="0.82"/>
-          <path d="M 533 29 C 522 30, 513 26, 502 29" fill="none" stroke="#38bdf8" stroke-width="1.2" stroke-linecap="round" stroke-opacity="0.72"/>
-          <path d="M 532 16 A 6.2 6.2 0 1 0 532 24.5 A 4.8 4.8 0 1 1 532 16 Z" fill="#e0f2fe" opacity="0.88"/>
+          <!-- Carved Ice-Wave Rim & Compact Crescent Moon Accent strictly at outer right x=524..538 -->
+          <path d="M 534 9 C 526 8, 520 6, 506 6" fill="none" stroke="#bae6fd" stroke-width="1.25" stroke-linecap="round" stroke-opacity="0.72"/>
+          <path d="M 533 31 C 525 32, 518 34, 506 34" fill="none" stroke="#38bdf8" stroke-width="1.15" stroke-linecap="round" stroke-opacity="0.65"/>
+          <path d="M 533 15.5 A 5.4 5.4 0 1 0 533 24.5 A 4.2 4.2 0 1 1 533 15.5 Z" fill="#e0f2fe" opacity="0.92"/>
         </svg>`,
       centerSvg: ''
     }),
@@ -459,13 +459,13 @@
               <stop offset="100%" stop-color="#fde047" stop-opacity="0.4"/>
             </linearGradient>
           </defs>
-          <!-- Flowing Spirit-Air Energy Ribbons arching cleanly at y=6..19 behind .sb-center -->
-          <path d="M 764 14 C 796 6, 840 10, 960 11" fill="none" stroke="#041224" stroke-width="4.4" stroke-linecap="round"/>
-          <path d="M 764 14 C 796 6, 840 10, 960 11" fill="none" stroke="url(#avsp-l)" stroke-width="2.2" stroke-linecap="round"/>
-          <path d="M 764 19 C 800 13, 842 16, 960 16" fill="none" stroke="#7dd3fc" stroke-width="1" stroke-opacity="0.65"/>
-          <path d="M 1156 14 C 1124 6, 1080 10, 960 11" fill="none" stroke="#1a1204" stroke-width="4.4" stroke-linecap="round"/>
-          <path d="M 1156 14 C 1124 6, 1080 10, 960 11" fill="none" stroke="url(#avsp-r)" stroke-width="2.2" stroke-linecap="round"/>
-          <path d="M 1156 19 C 1120 13, 1078 16, 960 16" fill="none" stroke="#fde68a" stroke-width="1" stroke-opacity="0.65"/>
+          <!-- Flowing Spirit-Air Energy Ribbons tucking behind P1/P2 wings & .sb-center (y=6..19) -->
+          <path d="M 736 14 C 780 6, 840 10, 960 11" fill="none" stroke="#041224" stroke-width="4.4" stroke-linecap="round"/>
+          <path d="M 736 14 C 780 6, 840 10, 960 11" fill="none" stroke="url(#avsp-l)" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M 736 19 C 782 13, 842 16, 960 16" fill="none" stroke="#7dd3fc" stroke-width="1" stroke-opacity="0.65"/>
+          <path d="M 1184 14 C 1140 6, 1080 10, 960 11" fill="none" stroke="#1a1204" stroke-width="4.4" stroke-linecap="round"/>
+          <path d="M 1184 14 C 1140 6, 1080 10, 960 11" fill="none" stroke="url(#avsp-r)" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M 1184 19 C 1138 13, 1078 16, 960 16" fill="none" stroke="#fde68a" stroke-width="1" stroke-opacity="0.65"/>
           <!-- Iconic Aang Airbender Arrow Chevrons in Clear Shoulders (pointing toward center!) -->
           <g transform="translate(788, 12)">
             <path d="M -12 -3 L -1 -3 L -1 -6.5 L 11 0 L -1 6.5 L -1 3 L -12 3 Z" fill="#e0f2fe" stroke="#082f49" stroke-width="1.4" stroke-linejoin="round"/>
@@ -490,8 +490,8 @@
           </defs>
           <!-- Temple Sanctuary Lotus-Arch Frame -->
           <path d="M 18 2.2 C 6 10, 6 30, 18 37.8 L 530 37.8 C 540 30, 540 10, 530 2.2 Z" fill="none" stroke="url(#avsp-p1f)" stroke-width="1.5" stroke-opacity="0.88"/>
-          <!-- Glowing Airbender Arrow Inlay on Outer Left Tip -->
-          <path d="M 3 20 L 15 12 L 15 16.5 L 25 16.5 L 25 23.5 L 15 23.5 L 15 28 Z" fill="#e0f2fe" fill-opacity="0.88" stroke="#082f49" stroke-width="1"/>
+          <!-- Compact Glowing Airbender Arrow Inlay on Outer Left Tip (x=4..22) -->
+          <path d="M 4 20 L 14 13 L 14 17 L 22 17 L 22 23 L 14 23 L 14 27 Z" fill="#e0f2fe" fill-opacity="0.92" stroke="#082f49" stroke-width="1"/>
           <!-- Delicate Temple Wind-Cloud Etching -->
           <path d="M 32 6 Q 58 4 82 6.5 M 32 34 Q 58 36 82 33.5" fill="none" stroke="#7dd3fc" stroke-width="0.9" stroke-opacity="0.48"/>
         </svg>`,
@@ -505,8 +505,8 @@
             </linearGradient>
           </defs>
           <path d="M 14 2.2 C 4 10, 4 30, 14 37.8 L 526 37.8 C 538 30, 538 10, 526 2.2 Z" fill="none" stroke="url(#avsp-p2f)" stroke-width="1.5" stroke-opacity="0.88"/>
-          <!-- Glowing Spirit-Gold Arrow Inlay on Outer Right Tip -->
-          <path d="M 541 20 L 529 12 L 529 16.5 L 519 16.5 L 519 23.5 L 529 23.5 L 529 28 Z" fill="#fef9c3" fill-opacity="0.88" stroke="#451a03" stroke-width="1"/>
+          <!-- Compact Glowing Spirit-Gold Arrow Inlay on Outer Right Tip (x=522..540) -->
+          <path d="M 540 20 L 530 13 L 530 17 L 522 17 L 522 23 L 530 23 L 530 27 Z" fill="#fef9c3" fill-opacity="0.92" stroke="#451a03" stroke-width="1"/>
           <path d="M 512 6 Q 486 4 462 6.5 M 512 34 Q 486 36 462 33.5" fill="none" stroke="#fde68a" stroke-width="0.9" stroke-opacity="0.48"/>
         </svg>`,
       centerSvg: ''
@@ -530,11 +530,11 @@
               <stop offset="100%" stop-color="#171006"/>
             </linearGradient>
           </defs>
-          <!-- Carved Ba Sing Se Stone Lintel Beam docking seamlessly behind .sb-center (y=7..17) -->
-          <polygon points="764,8 960,8 960,17 764,17" fill="url(#avek-jade)" stroke="#050e0a" stroke-width="2"/>
-          <polygon points="1156,8 960,8 960,17 1156,17" fill="url(#avek-bronze)" stroke="#0e0a04" stroke-width="2"/>
-          <line x1="764" y1="10" x2="960" y2="10" stroke="#34d399" stroke-width="1.3" stroke-opacity="0.85"/>
-          <line x1="960" y1="10" x2="1156" y2="10" stroke="#f5b83d" stroke-width="1.3" stroke-opacity="0.85"/>
+          <!-- Carved Ba Sing Se Stone Lintel Beam tucking seamlessly behind P1/P2 wings & .sb-center (y=7..17) -->
+          <polygon points="736,8 960,8 960,17 736,17" fill="url(#avek-jade)" stroke="#050e0a" stroke-width="2"/>
+          <polygon points="1184,8 960,8 960,17 1184,17" fill="url(#avek-bronze)" stroke="#0e0a04" stroke-width="2"/>
+          <line x1="736" y1="10" x2="960" y2="10" stroke="#34d399" stroke-width="1.3" stroke-opacity="0.85"/>
+          <line x1="960" y1="10" x2="1184" y2="10" stroke="#f5b83d" stroke-width="1.3" stroke-opacity="0.85"/>
           <!-- Carved Earth Kingdom Circular Coin Emblems (Circle + Square Center Hole) in Clear Shoulders -->
           <g transform="translate(788, 12.5)">
             <circle r="7.5" fill="#0e2c1f" stroke="#050e0a" stroke-width="1.8"/>
@@ -594,11 +594,11 @@
     'avatar-air-temple-light': () => ({
       stageSvg: `
         <svg viewBox="0 0 1920 140" width="1920" height="140" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
-          <!-- Silk-Cord & Air Nomad Swirling Wind Filigree bridging behind .sb-center (y=4..20) -->
-          <line x1="764" y1="12.5" x2="960" y2="12.5" stroke="#2c1608" stroke-width="3.4"/>
-          <line x1="764" y1="12.5" x2="960" y2="12.5" stroke="#d95b16" stroke-width="1.7"/>
-          <line x1="960" y1="12.5" x2="1156" y2="12.5" stroke="#0d2236" stroke-width="3.4"/>
-          <line x1="960" y1="12.5" x2="1156" y2="12.5" stroke="#0284c7" stroke-width="1.7"/>
+          <!-- Silk-Cord & Air Nomad Swirling Wind Filigree tucking seamlessly behind P1/P2 wings & .sb-center (y=4..20) -->
+          <line x1="736" y1="12.5" x2="960" y2="12.5" stroke="#2c1608" stroke-width="3.4"/>
+          <line x1="736" y1="12.5" x2="960" y2="12.5" stroke="#d95b16" stroke-width="1.7"/>
+          <line x1="960" y1="12.5" x2="1184" y2="12.5" stroke="#0d2236" stroke-width="3.4"/>
+          <line x1="960" y1="12.5" x2="1184" y2="12.5" stroke="#0284c7" stroke-width="1.7"/>
           <!-- Authentic Air Nomad Swirl Cloud Curls in Clear Outer Shoulders -->
           <path d="M 772 12.5 C 776 5, 786 4.5, 792 8.5 C 796 11.5, 793 16, 788 15.2 C 784.5 14.5, 785 10.5, 788.5 10.5"
                 fill="none" stroke="#2c1608" stroke-width="3.1" stroke-linecap="round"/>

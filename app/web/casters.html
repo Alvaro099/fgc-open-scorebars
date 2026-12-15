@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Casters Overlay — FGC Open Scorebars (1920×1080)</title>
+<link rel="icon" type="image/svg+xml" href="assets/brand/fgc-open-scorebars-icon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,800&family=Bebas+Neue&family=Black+Ops+One&family=Chakra+Petch:wght@600;700&family=Exo+2:wght@600;700;800&family=Montserrat:wght@600;700;800;900&family=Orbitron:wght@700;900&family=Oswald:wght@500;600;700&family=Rajdhani:wght@600;700&family=Russo+One&family=Teko:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background: transparent;
+    font-family: 'Bebas Neue', 'Barlow Condensed', 'Segoe UI', sans-serif;
+    user-select: none;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Preview backdrops (never shown in live OBS or export) */
+  body.preview-mode { background-color: #0b0d12; }
+  body.preview-mode[data-bg="checker"] {
+    background-color: #0d1017;
+    background-image:
+      linear-gradient(45deg, #171c28 25%, transparent 25%),
+      linear-gradient(-45deg, #171c28 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, #171c28 75%),
+      linear-gradient(-45deg, transparent 75%, #171c28 75%);
+    background-size: 32px 32px;
+    background-position: 0 0, 0 16px, 16px -16px, -16px 0;
+  }
+  body.preview-mode[data-bg="dark"] {
+    background: radial-gradient(circle at 50% 35%, #181d2a 0%, #090b10 100%);
+  }
+  body.preview-mode[data-bg="green"] {
+    background: #00b140;
+  }
+  body.preview-mode[data-bg="cam-sim"] {
+    background: #0c0f16;
+  }
+
+  #casters-scaler {
+    width: 1920px;
+    height: 1080px;
+    position: absolute;
+    left: 0;
+    top: 0;
+    transform-origin: top left;
+    overflow: hidden;
+  }
+
+  /* Optional camera placeholder simulation in preview mode only */
+  #cam-sim-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    display: none;
+    pointer-events: none;
+    padding: 90px 100px 210px;
+    gap: 56px;
+    grid-template-columns: 1fr 1fr;
+    align-items: stretch;
+  }
+  body.preview-mode[data-bg="cam-sim"] #cam-sim-layer {
+    display: grid;
+  }
+  .cam-sim-box {
+    border-radius: 18px;
+    border: 2px dashed rgba(148, 163, 184, 0.28);
+    background: linear-gradient(155deg, rgba(30, 41, 59, 0.52), rgba(15, 23, 42, 0.78));
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    color: rgba(203, 213, 225, 0.45);
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .cam-sim-silhouette {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    border: 3px solid rgba(148, 163, 184, 0.25);
+    background: radial-gradient(circle at 50% 38%, rgba(148, 163, 184, 0.2) 0 26%, transparent 27%),
+                radial-gradient(ellipse at 50% 96%, rgba(148, 163, 184, 0.18) 0 46%, transparent 47%);
+  }
+
+  #casters-stage {
+    position: relative;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    transition: opacity 0.35s ease, transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  #casters-stage.is-hidden {
+    opacity: 0;
+    pointer-events: none;
+  }
+  #casters-stage.is-entering[data-anim="slide-down"] {
+    opacity: 0;
+    transform: translate3d(0, -72px, 0);
+    transition: none;
+  }
+  #casters-stage.is-entering[data-anim="slide-up"] {
+    opacity: 0;
+    transform: translate3d(0, 72px, 0);
+    transition: none;
+  }
+  #casters-stage.is-entering[data-anim="fade"] {
+    opacity: 0;
+    transform: none;
+    transition: none;
+  }
+  #casters-stage.is-entering[data-anim="zoom"] {
+    opacity: 0;
+    transform: scale(0.95);
+    transition: none;
+  }
+  #casters-stage.is-entering[data-anim="none"] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  #casters-bg-slot {
+    position: absolute;
+    inset: 0;
+    width: 1920px;
+    height: 1080px;
+    pointer-events: none;
+    z-index: 1;
+  }
+  #casters-bg-slot img {
+    width: 1920px;
+    height: 1080px;
+    object-fit: cover;
+    display: block;
+    pointer-events: none;
+  }
+
+  /* Empty preview hint when no PNG uploaded yet */
+  #empty-bg-hint {
+    position: absolute;
+    left: 50%;
+    top: 40%;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+    display: none;
+    padding: 20px 32px;
+    border-radius: 16px;
+    border: 2px dashed rgba(148, 163, 184, 0.32);
+    background: rgba(15, 20, 30, 0.72);
+    color: rgba(226, 232, 240, 0.72);
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    font-size: 24px;
+    font-weight: 600;
+    text-align: center;
+    pointer-events: none;
+  }
+  body.preview-mode.no-bg-image #empty-bg-hint {
+    display: block;
+  }
+
+  #casters-texts-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  .caster-box {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    line-height: 1.04;
+    transform-origin: center center;
+    pointer-events: none;
+  }
+  .caster-box[data-align="left"]   { justify-content: flex-start; text-align: left; }
+  .caster-box[data-align="center"] { justify-content: center;     text-align: center; }
+  .caster-box[data-align="right"]  { justify-content: flex-end;   text-align: right; }
+
+  .caster-text-inner {
+    display: inline-block;
+    white-space: nowrap;
+    line-height: 1.04;
+    paint-order: stroke fill;
+    transition: opacity 0.24s ease;
+  }
+  .caster-box[data-align="left"]   .caster-text-inner { transform-origin: left center; }
+  .caster-box[data-align="center"] .caster-text-inner { transform-origin: center center; }
+  .caster-box[data-align="right"]  .caster-text-inner { transform-origin: right center; }
+  .caster-text-inner.is-fading { opacity: 0; }
+  .caster-text-inner.is-placeholder { opacity: 0.35; font-style: italic; }
+
+  /* Preview-only interactive editing affordances */
+  body.preview-mode.is-interactive .caster-box {
+    pointer-events: auto;
+    cursor: grab;
+    outline: 2px solid transparent;
+    outline-offset: 4px;
+    border-radius: 6px;
+    transition: outline-color 0.12s ease, background-color 0.12s ease;
+  }
+  body.preview-mode.is-interactive.show-frames .caster-box {
+    outline: 2px dashed rgba(148, 163, 184, 0.55);
+    background: rgba(15, 23, 42, 0.18);
+  }
+  body.preview-mode.is-interactive .caster-box:hover {
+    outline: 2px dashed rgba(96, 165, 250, 0.85);
+    background: rgba(37, 99, 235, 0.12);
+  }
+  body.preview-mode.is-interactive .caster-box.is-selected {
+    outline: 3px solid #ff0050;
+    background: rgba(255, 0, 80, 0.1);
+    z-index: 20;
+  }
+  body.preview-mode.is-interactive .caster-box.is-dragging {
+    cursor: grabbing;
+    outline: 3px solid #38bdf8;
+    background: rgba(56, 189, 248, 0.12);
+    z-index: 30;
+  }
+
+  .box-tag {
+    display: none;
+    position: absolute;
+    left: 0;
+    bottom: calc(100% + 10px);
+    padding: 4px 12px;
+    border-radius: 6px;
+    background: #0f141e;
+    border: 1.5px solid #ff0050;
+    color: #f8fafc;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    pointer-events: none;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
+    font-variant-numeric: tabular-nums;
+  }
+  body.preview-mode.is-interactive .caster-box.is-selected .box-tag,
+  body.preview-mode.is-interactive .caster-box.is-dragging .box-tag {
+    display: block;
+  }
+  body.preview-mode.is-interactive .caster-box.is-dragging .box-tag {
+    border-color: #38bdf8;
+  }
+
+  .resize-handle {
+    display: none;
+    position: absolute;
+    top: 50%;
+    width: 16px;
+    height: 44px;
+    transform: translateY(-50%);
+    border-radius: 8px;
+    background: #ff0050;
+    border: 2px solid #ffffff;
+    cursor: ew-resize;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.55);
+    z-index: 5;
+  }
+  .resize-handle.handle-r { right: -12px; }
+  .resize-handle.handle-l { left: -12px; }
+  body.preview-mode.is-interactive .caster-box.is-selected .resize-handle {
+    display: block;
+  }
+
+  /* Snap laser guidelines (preview only) */
+  #snap-guides {
+    position: absolute;
+    inset: 0;
+    z-index: 40;
+    pointer-events: none;
+    display: none;
+  }
+  body.preview-mode.is-interactive #snap-guides {
+    display: block;
+  }
+  .snap-line-v {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: rgba(56, 189, 248, 0.92);
+  }
+  .snap-line-h {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: rgba(56, 189, 248, 0.92);
+  }
+  .snap-line-v.is-center, .snap-line-h.is-center {
+    background: rgba(255, 0, 80, 0.92);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #casters-stage, .caster-text-inner {
+      transition: none !important;
+    }
+  }
+</style>
+</head>
+<body>
+<div id="casters-scaler">
+  <div id="cam-sim-layer" aria-hidden="true">
+    <div class="cam-sim-box"><div class="cam-sim-silhouette"></div><span>CAM 1</span></div>
+    <div class="cam-sim-box"><div class="cam-sim-silhouette"></div><span>CAM 2</span></div>
+  </div>
+  <div id="casters-stage" data-anim="slide-down">
+    <div id="casters-bg-slot" aria-hidden="true"></div>
+    <div id="empty-bg-hint">Sube un PNG de fondo desde el panel (1920×1080) o arrastra los textos aquí</div>
+    <div id="casters-texts-layer"></div>
+    <div id="snap-guides"></div>
+  </div>
+</div>
+
+<script src="js/core/custom-fonts.js"></script>
+<script>
+(() => {
+  'use strict';
+
+  const params = new URLSearchParams(location.search);
+  const isPreview = params.get('preview') === '1';
+  const isExport = params.get('export') === '1';
+  const isHttp = location.protocol === 'http:' || location.protocol === 'https:';
+
+  if (isPreview && !isExport) {
+    document.body.classList.add('preview-mode', 'is-interactive');
+    document.body.dataset.bg = params.get('bg') || 'checker';
+  }
+
+  const BUILTIN_FONT_STACKS = {
+    'Akira Expanded': "'Akira Expanded', 'Montserrat', sans-serif",
+    'Montserrat': "'Montserrat', 'Segoe UI', sans-serif",
+    'Bebas Neue': "'Bebas Neue', 'Barlow Condensed', Impact, sans-serif",
+    'Uni Sans': "'Uni Sans', 'Montserrat', 'Segoe UI', sans-serif",
+    'Barlow Condensed': "'Barlow Condensed', 'Segoe UI', sans-serif",
+    'Chakra Petch': "'Chakra Petch', 'Segoe UI', sans-serif",
+    'Orbitron': "'Orbitron', 'Segoe UI', sans-serif",
+    'Teko': "'Teko', 'Barlow Condensed', sans-serif",
+    'Rajdhani': "'Rajdhani', 'Segoe UI', sans-serif",
+    'Russo One': "'Russo One', 'Barlow Condensed', sans-serif",
+    'Oswald': "'Oswald', 'Barlow Condensed', sans-serif",
+    'Anton': "'Anton', Impact, sans-serif",
+    'Exo 2': "'Exo 2', 'Segoe UI', sans-serif",
+    'Black Ops One': "'Black Ops One', Impact, sans-serif"
+  };
+
+  const $ = (id) => document.getElementById(id);
+  const scaler = $('casters-scaler');
+  const stage = $('casters-stage');
+  const bgSlot = $('casters-bg-slot');
+  let bgImg = null;
+  const textsLayer = $('casters-texts-layer');
+  const snapGuidesEl = $('snap-guides');
+
+  let stageScale = 1;
+  let currentState = null;
+  let lastIntroNonce = -1;
+  let lastBgUrl = '';
+
+  // Preview interaction settings
+  let dragEnabled = true;
+  let snapEnabled = true;
+  let linkPairDrag = false;
+  let showAllFrames = false;
+  let selectedTarget = null; // { casterId, field: 'name' | 'handle' }
+  let activeDrag = null;
+
+  // Track previous rendered text values for smooth live OBS fade
+  const prevTextMap = new Map();
+
+  function rescaleStage() {
+    const sx = window.innerWidth / 1920;
+    const sy = window.innerHeight / 1080;
+    stageScale = Math.min(sx, sy) || 1;
+    const ox = Math.max(0, (window.innerWidth - 1920 * stageScale) / 2);
+    const oy = Math.max(0, (window.innerHeight - 1080 * stageScale) / 2);
+    scaler.style.transform = `translate(${ox}px, ${oy}px) scale(${stageScale})`;
+  }
+  window.addEventListener('resize', rescaleStage);
+  rescaleStage();
+
+  function resolveFont(boxFont, globalFont) {
+    const key = (boxFont && boxFont.trim()) ? boxFont.trim() : (globalFont || 'Bebas Neue');
+    if (window.FGC_CUSTOM_FONTS?.resolveFontStack) {
+      const stack = window.FGC_CUSTOM_FONTS.resolveFontStack(key, BUILTIN_FONT_STACKS);
+      if (stack) return stack;
+    }
+    return BUILTIN_FONT_STACKS[key] || `'${key.replace(/'/g, '')}', 'Bebas Neue', sans-serif`;
+  }
+
+  function applyFitScale(boxEl, innerEl, maxWidth) {
+    if (!boxEl || !innerEl) return;
+    innerEl.style.transform = '';
+    const w = innerEl.scrollWidth;
+    if (maxWidth > 0 && w > maxWidth) {
+      innerEl.style.transform = `scaleX(${(maxWidth / w).toFixed(4)})`;
+    }
+  }
+
+  function formatTagLabel(casterIdx, field, box) {
+    const kind = field === 'handle' ? '@Handle' : 'Name';
+    return `C${casterIdx + 1} ${kind} · X:${Math.round(box.x)} Y:${Math.round(box.y)} · W:${Math.round(box.maxWidth)}`;
+  }
+
+  function applyBoxStyles(boxEl, innerEl, box, globalFont, textVal, isPlaceholder, casterIdx, field, immediate) {
+    const maxW = Math.max(40, Number(box.maxWidth || 400));
+    const fontSize = Math.max(10, Number(box.fontSize || 64));
+    const align = ['left', 'center', 'right'].includes(box.align) ? box.align : 'left';
+    const rot = Number(box.rotation || 0);
+
+    boxEl.dataset.align = align;
+    boxEl.style.left = `${Math.round(Number(box.x || 0))}px`;
+    boxEl.style.top = `${Math.round(Number(box.y || 0))}px`;
+    boxEl.style.width = `${Math.round(maxW)}px`;
+    boxEl.style.minHeight = `${Math.round(fontSize * 1.08)}px`;
+    boxEl.style.transform = rot ? `rotate(${rot}deg)` : '';
+
+    innerEl.style.fontFamily = resolveFont(box.fontFamily, globalFont);
+    innerEl.style.fontSize = `${fontSize}px`;
+    innerEl.style.fontWeight = String(Number(box.fontWeight || 700));
+    innerEl.style.color = box.color || '#ffffff';
+    innerEl.style.letterSpacing = `${Number(box.letterSpacing || 0)}px`;
+    innerEl.style.textTransform = box.textTransform || 'none';
+    const sw = Math.max(0, Number(box.strokeWidth || 0));
+    innerEl.style.webkitTextStroke = sw > 0 ? `${sw}px ${box.strokeColor || '#000000'}` : '';
+    innerEl.style.textShadow = box.shadow !== false
+      ? '0 4px 14px rgba(0, 0, 0, 0.78), 0 1px 3px rgba(0, 0, 0, 0.9)'
+      : 'none';
+    innerEl.classList.toggle('is-placeholder', Boolean(isPlaceholder));
+
+    const tag = boxEl.querySelector('.box-tag');
+    if (tag) tag.textContent = formatTagLabel(casterIdx, field, box);
+
+    const key = `${boxEl.dataset.casterId}:${field}`;
+    const prevVal = prevTextMap.get(key);
+    if (immediate || prevVal === undefined || prevVal === textVal) {
+      prevTextMap.set(key, textVal);
+      innerEl.textContent = textVal;
+      applyFitScale(boxEl, innerEl, maxW);
+    } else {
+      prevTextMap.set(key, textVal);
+      clearTimeout(innerEl._fadeT);
+      innerEl.classList.add('is-fading');
+      innerEl._fadeT = setTimeout(() => {
+        innerEl.textContent = textVal;
+        applyFitScale(boxEl, innerEl, maxW);
+        requestAnimationFrame(() => innerEl.classList.remove('is-fading'));
+      }, 190);
+    }
+  }
+
+  function triggerEntryAnim() {
+    const anim = stage.dataset.anim || 'slide-down';
+    if (anim === 'none') return;
+    stage.classList.add('is-entering');
+    void stage.offsetWidth;
+    requestAnimationFrame(() => stage.classList.remove('is-entering'));
+  }
+
+  function getCastersScreen(st) {
+    return (st && st.castersScreen && typeof st.castersScreen === 'object') ? st.castersScreen : null;
+  }
+
+  function render(st) {
+    if (!st) return;
+    currentState = st;
+    const cs = getCastersScreen(st);
+    if (!cs) return;
+
+    const isVis = cs.visible !== false;
+    stage.classList.toggle('is-hidden', !isVis && !isExport);
+    stage.dataset.anim = cs.anim || 'slide-down';
+
+    // Background PNG (mount <img> only when a real image URL is active)
+    const bgUrl = (cs.bgVisible !== false && cs.bgImageUrl) ? String(cs.bgImageUrl).trim() : '';
+    if (bgUrl) {
+      if (!bgImg) {
+        bgImg = document.createElement('img');
+        bgImg.id = 'casters-bg';
+        bgImg.alt = '';
+        bgSlot.appendChild(bgImg);
+      }
+      if (lastBgUrl !== bgUrl) {
+        bgImg.src = bgUrl;
+        lastBgUrl = bgUrl;
+      }
+      bgImg.style.objectFit = ['cover', 'contain', 'fill'].includes(cs.bgFit) ? cs.bgFit : 'cover';
+      bgImg.style.opacity = String(Math.max(0, Math.min(100, Number(cs.bgOpacity ?? 100))) / 100);
+      document.body.classList.remove('no-bg-image');
+    } else {
+      if (bgImg) {
+        bgImg.remove();
+        bgImg = null;
+      }
+      lastBgUrl = '';
+      document.body.classList.add('no-bg-image');
+    }
+
+    // Build / update caster text boxes
+    const casters = Array.isArray(cs.casters) ? cs.casters : [];
+    const wantedKeys = new Set();
+    const immediate = isPreview || isExport || Boolean(activeDrag);
+
+    casters.forEach((caster, idx) => {
+      if (!caster || caster.visible === false) return;
+      const cid = String(caster.id || `caster_${idx + 1}`);
+
+      const fields = [
+        { field: 'name', box: caster.nameBox, raw: String(caster.name ?? ''), show: true },
+        { field: 'handle', box: caster.handleBox, raw: String(caster.handle ?? ''), show: caster.showHandle !== false }
+      ];
+
+      fields.forEach(({ field, box, raw, show }) => {
+        if (!show || !box) return;
+        const isSelected = Boolean(selectedTarget && selectedTarget.casterId === cid && selectedTarget.field === field);
+        // In OBS/export, skip empty text; in preview, show placeholder if selected or if name is empty
+        const trimmed = raw.trim();
+        if (!trimmed && (!isPreview || (!isSelected && field === 'handle'))) return;
+
+        const displayText = trimmed || (field === 'handle' ? `@caster${idx + 1}` : `CASTER ${idx + 1}`);
+        const isPlaceholder = !trimmed;
+        const domKey = `${cid}__${field}`;
+        wantedKeys.add(domKey);
+
+        let boxEl = textsLayer.querySelector(`.caster-box[data-dom-key="${CSS.escape(domKey)}"]`);
+        if (!boxEl) {
+          boxEl = document.createElement('div');
+          boxEl.className = 'caster-box';
+          boxEl.dataset.domKey = domKey;
+          boxEl.dataset.casterId = cid;
+          boxEl.dataset.field = field;
+          boxEl.innerHTML =
+            '<span class="box-tag"></span>' +
+            '<span class="caster-text-inner"></span>' +
+            '<span class="resize-handle handle-l" data-resize="l" title="Adjust Max Width"></span>' +
+            '<span class="resize-handle handle-r" data-resize="r" title="Adjust Max Width"></span>';
+          textsLayer.appendChild(boxEl);
+        }
+
+        boxEl.classList.toggle('is-selected', isPreview && isSelected);
+        const innerEl = boxEl.querySelector('.caster-text-inner');
+        applyBoxStyles(boxEl, innerEl, box, cs.fontFamily, displayText, isPlaceholder, idx, field, immediate);
+      });
+    });
+
+    // Prune stale boxes
+    textsLayer.querySelectorAll('.caster-box').forEach((el) => {
+      if (!wantedKeys.has(el.dataset.domKey)) {
+        el.remove();
+      }
+    });
+
+    // Intro animation trigger
+    const nonce = Number(cs.introNonce || 0);
+    if (lastIntroNonce !== -1 && nonce !== lastIntroNonce && nonce > 0 && !isExport) {
+      triggerEntryAnim();
+    }
+    lastIntroNonce = nonce;
+  }
+
+  function refitAllTexts() {
+    const cs = getCastersScreen(currentState);
+    if (!cs || !Array.isArray(cs.casters)) return;
+    textsLayer.querySelectorAll('.caster-box').forEach((boxEl) => {
+      const cid = boxEl.dataset.casterId;
+      const field = boxEl.dataset.field;
+      const caster = cs.casters.find(c => c.id === cid);
+      const box = caster ? (field === 'handle' ? caster.handleBox : caster.nameBox) : null;
+      const innerEl = boxEl.querySelector('.caster-text-inner');
+      if (box && innerEl) applyFitScale(boxEl, innerEl, Number(box.maxWidth || 400));
+    });
+  }
+
+  if (document.fonts?.ready) {
+    document.fonts.ready.then(refitAllTexts).catch(() => {});
+  }
+  window.FGC_CUSTOM_FONTS?.onChange?.(() => {
+    setTimeout(refitAllTexts, 60);
+  });
+
+  // =========================================================================
+  // PREVIEW INTERACTIVE DRAG, RESIZE MAX-WIDTH, SNAP GUIDES & KEYBOARD NUDGE
+  // =========================================================================
+  function clearSnapGuides() {
+    snapGuidesEl.innerHTML = '';
+  }
+
+  function drawSnapGuides(vLines, hLines) {
+    let html = '';
+    for (const v of vLines) {
+      html += `<div class="snap-line-v${v.center ? ' is-center' : ''}" style="left:${Math.round(v.pos)}px"></div>`;
+    }
+    for (const h of hLines) {
+      html += `<div class="snap-line-h${h.center ? ' is-center' : ''}" style="top:${Math.round(h.pos)}px"></div>`;
+    }
+    snapGuidesEl.innerHTML = html;
+  }
+
+  function computeSnap(casterId, field, candX, candY, boxW, boxH) {
+    if (!snapEnabled) return { x: candX, y: candY, vLines: [], hLines: [] };
+    const THRESH = 9;
+    const cs = getCastersScreen(currentState);
+    const xTargets = [{ pos: 960, center: true }, { pos: 60, center: false }, { pos: 1860, center: false }];
+    const yTargets = [{ pos: 540, center: true }, { pos: 60, center: false }, { pos: 1020, center: false }];
+
+    if (cs && Array.isArray(cs.casters)) {
+      for (const c of cs.casters) {
+        if (c.visible === false) continue;
+        for (const f of ['name', 'handle']) {
+          if (c.id === casterId && f === field) continue;
+          if (f === 'handle' && c.showHandle === false) continue;
+          const ob = f === 'handle' ? c.handleBox : c.nameBox;
+          if (!ob) continue;
+          const ow = Number(ob.maxWidth || 400);
+          const oh = Number(ob.fontSize || 40) * 1.08;
+          xTargets.push({ pos: Number(ob.x), center: false });
+          xTargets.push({ pos: Number(ob.x) + ow / 2, center: false });
+          xTargets.push({ pos: Number(ob.x) + ow, center: false });
+          yTargets.push({ pos: Number(ob.y), center: false });
+          yTargets.push({ pos: Number(ob.y) + oh / 2, center: false });
+        }
+      }
+    }
+
+    let snappedX = candX;
+    let bestDx = THRESH + 1;
+    let bestV = null;
+    const myXAnchors = [
+      { offset: 0, val: candX },
+      { offset: boxW / 2, val: candX + boxW / 2 },
+      { offset: boxW, val: candX + boxW }
+    ];
+    for (const t of xTargets) {
+      for (const a of myXAnchors) {
+        const d = Math.abs(a.val - t.pos);
+        if (d < bestDx) {
+          bestDx = d;
+          snappedX = t.pos - a.offset;
+          bestV = t;
+        }
+      }
+    }
+
+    let snappedY = candY;
+    let bestDy = THRESH + 1;
+    let bestH = null;
+    const myYAnchors = [
+      { offset: 0, val: candY },
+      { offset: boxH / 2, val: candY + boxH / 2 }
+    ];
+    for (const t of yTargets) {
+      for (const a of myYAnchors) {
+        const d = Math.abs(a.val - t.pos);
+        if (d < bestDy) {
+          bestDy = d;
+          snappedY = t.pos - a.offset;
+          bestH = t;
+        }
+      }
+    }
+
+    return {
+      x: Math.round(snappedX),
+      y: Math.round(snappedY),
+      vLines: bestV ? [bestV] : [],
+      hLines: bestH ? [bestH] : []
+    };
+  }
+
+  function postToParent(msg) {
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage(msg, '*');
+    }
+  }
+
+  function updateLocalCasterBox(casterId, field, boxPatch) {
+    const cs = getCastersScreen(currentState);
+    if (!cs || !Array.isArray(cs.casters)) return;
+    const c = cs.casters.find(item => item.id === casterId);
+    if (!c) return;
+    const key = field === 'handle' ? 'handleBox' : 'nameBox';
+    c[key] = { ...c[key], ...boxPatch };
+  }
+
+  if (isPreview && !isExport) {
+    textsLayer.addEventListener('pointerdown', (e) => {
+      if (!dragEnabled) return;
+      const boxEl = e.target.closest('.caster-box');
+      if (!boxEl) return;
+      e.preventDefault();
+      e.stopPropagation();
+
+      const casterId = boxEl.dataset.casterId;
+      const field = boxEl.dataset.field;
+      const resizeDir = e.target.closest('.resize-handle')?.dataset?.resize || null;
+
+      selectedTarget = { casterId, field };
+      postToParent({ type: 'casters-select', casterId, field });
+
+      const cs = getCastersScreen(currentState);
+      const caster = cs?.casters?.find(c => c.id === casterId);
+      if (!caster) return;
+      const box = field === 'handle' ? caster.handleBox : caster.nameBox;
+      const siblingField = field === 'name' ? 'handle' : 'name';
+      const siblingBox = siblingField === 'handle' ? caster.handleBox : caster.nameBox;
+
+      const pairMode = !resizeDir && (linkPairDrag || e.altKey);
+
+      activeDrag = {
+        mode: resizeDir ? `resize-${resizeDir}` : 'move',
+        casterId,
+        field,
+        pairMode,
+        siblingField,
+        pointerId: e.pointerId,
+        startClientX: e.clientX,
+        startClientY: e.clientY,
+        origX: Number(box.x || 0),
+        origY: Number(box.y || 0),
+        origMaxW: Number(box.maxWidth || 400),
+        origH: Number(box.fontSize || 64) * 1.08,
+        sibOrigX: siblingBox ? Number(siblingBox.x || 0) : 0,
+        sibOrigY: siblingBox ? Number(siblingBox.y || 0) : 0,
+        lastUpdates: null
+      };
+
+      boxEl.classList.add('is-dragging');
+      try { boxEl.setPointerCapture(e.pointerId); } catch {}
+      render(currentState);
+    });
+
+    window.addEventListener('pointermove', (e) => {
+      if (!activeDrag) return;
+      const dx = (e.clientX - activeDrag.startClientX) / (stageScale || 1);
+      const dy = (e.clientY - activeDrag.startClientY) / (stageScale || 1);
+      const updates = [];
+
+      if (activeDrag.mode === 'move') {
+        const rawX = Math.round(activeDrag.origX + dx);
+        const rawY = Math.round(activeDrag.origY + dy);
+        const snap = e.ctrlKey
+          ? { x: rawX, y: rawY, vLines: [], hLines: [] }
+          : computeSnap(activeDrag.casterId, activeDrag.field, rawX, rawY, activeDrag.origMaxW, activeDrag.origH);
+        drawSnapGuides(snap.vLines, snap.hLines);
+        const appliedDx = snap.x - activeDrag.origX;
+        const appliedDy = snap.y - activeDrag.origY;
+        updates.push({ casterId: activeDrag.casterId, field: activeDrag.field, patch: { x: snap.x, y: snap.y } });
+        updateLocalCasterBox(activeDrag.casterId, activeDrag.field, { x: snap.x, y: snap.y });
+        if (activeDrag.pairMode) {
+          const sx = Math.round(activeDrag.sibOrigX + appliedDx);
+          const sy = Math.round(activeDrag.sibOrigY + appliedDy);
+          updates.push({ casterId: activeDrag.casterId, field: activeDrag.siblingField, patch: { x: sx, y: sy } });
+          updateLocalCasterBox(activeDrag.casterId, activeDrag.siblingField, { x: sx, y: sy });
+        }
+      } else if (activeDrag.mode === 'resize-r') {
+        const nextW = Math.max(80, Math.min(1920, Math.round(activeDrag.origMaxW + dx)));
+        updates.push({ casterId: activeDrag.casterId, field: activeDrag.field, patch: { maxWidth: nextW } });
+        updateLocalCasterBox(activeDrag.casterId, activeDrag.field, { maxWidth: nextW });
+      } else if (activeDrag.mode === 'resize-l') {
+        const nextW = Math.max(80, Math.min(1920, Math.round(activeDrag.origMaxW - dx)));
+        const deltaW = nextW - activeDrag.origMaxW;
+        const nextX = Math.round(activeDrag.origX - deltaW);
+        updates.push({ casterId: activeDrag.casterId, field: activeDrag.field, patch: { x: nextX, maxWidth: nextW } });
+        updateLocalCasterBox(activeDrag.casterId, activeDrag.field, { x: nextX, maxWidth: nextW });
+      }
+
+      activeDrag.lastUpdates = updates;
+      render(currentState);
+      postToParent({ type: 'casters-drag', updates, commit: false });
+    });
+
+    const finishDrag = () => {
+      if (!activeDrag) return;
+      const updates = activeDrag.lastUpdates;
+      activeDrag = null;
+      clearSnapGuides();
+      textsLayer.querySelectorAll('.caster-box.is-dragging').forEach(el => el.classList.remove('is-dragging'));
+      if (updates && updates.length) {
+        postToParent({ type: 'casters-drag', updates, commit: true });
+      }
+      render(currentState);
+    };
+    window.addEventListener('pointerup', finishDrag);
+    window.addEventListener('pointercancel', finishDrag);
+
+    // Click empty canvas clears highlight? Keep selected for easy inspector use, only handle keyboard nudge
+    window.addEventListener('keydown', (e) => {
+      if (!selectedTarget || !dragEnabled) return;
+      if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key)) return;
+      e.preventDefault();
+      const step = e.shiftKey ? 10 : 1;
+      const dx = e.key === 'ArrowLeft' ? -step : e.key === 'ArrowRight' ? step : 0;
+      const dy = e.key === 'ArrowUp' ? -step : e.key === 'ArrowDown' ? step : 0;
+      const cs = getCastersScreen(currentState);
+      const caster = cs?.casters?.find(c => c.id === selectedTarget.casterId);
+      if (!caster) return;
+      const box = selectedTarget.field === 'handle' ? caster.handleBox : caster.nameBox;
+      const nextX = Math.round(Number(box.x || 0) + dx);
+      const nextY = Math.round(Number(box.y || 0) + dy);
+      const updates = [{ casterId: selectedTarget.casterId, field: selectedTarget.field, patch: { x: nextX, y: nextY } }];
+      updateLocalCasterBox(selectedTarget.casterId, selectedTarget.field, { x: nextX, y: nextY });
+      if (linkPairDrag) {
+        const sibField = selectedTarget.field === 'name' ? 'handle' : 'name';
+        const sibBox = sibField === 'handle' ? caster.handleBox : caster.nameBox;
+        if (sibBox) {
+          const sx = Math.round(Number(sibBox.x || 0) + dx);
+          const sy = Math.round(Number(sibBox.y || 0) + dy);
+          updates.push({ casterId: selectedTarget.casterId, field: sibField, patch: { x: sx, y: sy } });
+          updateLocalCasterBox(selectedTarget.casterId, sibField, { x: sx, y: sy });
+        }
+      }
+      render(currentState);
+      postToParent({ type: 'casters-drag', updates, commit: true });
+    });
+  }
+
+  // Messages from Control Panel
+  window.addEventListener('message', (ev) => {
+    const d = ev.data;
+    if (!d) return;
+    if (d.type === 'fonts-update' && Array.isArray(d.fonts)) {
+      window.FGC_CUSTOM_FONTS?.setFonts?.(d.fonts);
+      setTimeout(refitAllTexts, 60);
+    } else if (d.type === 'state-update' && d.state) {
+      rescaleStage();
+      render(d.state);
+    } else if (d.type === 'casters-preview-config' && isPreview) {
+      if (d.bg) document.body.dataset.bg = d.bg;
+      if (typeof d.drag === 'boolean') {
+        dragEnabled = d.drag;
+        document.body.classList.toggle('is-interactive', dragEnabled);
+      }
+      if (typeof d.snap === 'boolean') snapEnabled = d.snap;
+      if (typeof d.linkPair === 'boolean') linkPairDrag = d.linkPair;
+      if (typeof d.showFrames === 'boolean') {
+        showAllFrames = d.showFrames;
+        document.body.classList.toggle('show-frames', showAllFrames);
+      }
+      if (d.selected !== undefined) {
+        selectedTarget = d.selected;
+        render(currentState);
+      }
+    } else if (d.type === 'test-casters-entry') {
+      triggerEntryAnim();
+    }
+  });
+
+  // OBS scene/visibility hooks
+  const onSceneShow = () => {
+    if (!isPreview && !isExport && getCastersScreen(currentState)?.visible !== false) {
+      triggerEntryAnim();
+    }
+  };
+  window.addEventListener('obsSourceActiveChanged', (e) => { if (e?.detail?.active) onSceneShow(); });
+  window.addEventListener('obsSourceVisibleChanged', (e) => { if (e?.detail?.visible) onSceneShow(); });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) onSceneShow(); });
+
+  let bc = null;
+  try {
+    bc = new BroadcastChannel('fgc_open_scorebar');
+    bc.onmessage = (ev) => {
+      if (ev.data?.type === 'state' && ev.data.payload && !isPreview) {
+        render(ev.data.payload);
+      }
+    };
+  } catch {}
+
+  if (isHttp) {
+    window.FGC_CUSTOM_FONTS?.fetchAndSync?.().catch(() => {});
+    fetch('/api/state', { cache: 'no-store' }).then(r => r.json()).then(st => {
+      render(st);
+      if (!isPreview && !isExport && getCastersScreen(st)?.visible !== false) {
+        triggerEntryAnim();
+      }
+    }).catch(() => {});
+
+    if (!isPreview && !isExport) {
+      let activeEs = null, reconnectTimer = null, pageUnloading = false;
+      const closeSSE = () => {
+        pageUnloading = true;
+        clearTimeout(reconnectTimer);
+        if (activeEs) { try { activeEs.close(); } catch {} activeEs = null; }
+      };
+      window.addEventListener('pagehide', closeSSE);
+      window.addEventListener('beforeunload', closeSSE);
+
+      const connectSSE = () => {
+        if (pageUnloading) return;
+        if (activeEs) { try { activeEs.close(); } catch {} }
+        const es = new EventSource('/api/events');
+        activeEs = es;
+        es.addEventListener('state', (ev) => {
+          try {
+            const data = JSON.parse(ev.data);
+            render(data);
+            if (bc) bc.postMessage({ type: 'state', payload: data, fromSse: true });
+          } catch {}
+        });
+        es.onerror = () => {
+          if (activeEs === es) activeEs = null;
+          try { es.close(); } catch {}
+          clearTimeout(reconnectTimer);
+          if (!pageUnloading) reconnectTimer = setTimeout(connectSSE, 1500);
+        };
+      };
+
+      const isObs = Boolean(window.obsstudio);
+      if (!isObs && navigator.locks && typeof navigator.locks.request === 'function' && bc) {
+        navigator.locks.request('fgc_open_scorebar_sse_leader', () => new Promise((resolve) => {
+          if (pageUnloading) return resolve();
+          connectSSE();
+          window.addEventListener('pagehide', resolve, { once: true });
+          window.addEventListener('beforeunload', resolve, { once: true });
+        })).catch(() => connectSSE());
+      } else {
+        connectSSE();
+      }
+    }
+  } else {
+    try {
+      const cached = localStorage.getItem('fgc_open_scorebar_state_v1');
+      if (cached) render(JSON.parse(cached));
+    } catch {}
+  }
+})();
+</script>
+</body>
+</html>

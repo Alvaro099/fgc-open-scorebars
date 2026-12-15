@@ -617,6 +617,121 @@ export const DEFAULT_BRACKETS = {
   rosterCompact: false
 };
 
+export const DEFAULT_CASTERS_TEXT_BOX = {
+  x: 100,
+  y: 745,
+  maxWidth: 420,
+  fontSize: 72,
+  align: 'left',
+  fontFamily: '',
+  fontWeight: 700,
+  color: '#ffffff',
+  letterSpacing: 1,
+  textTransform: 'uppercase',
+  strokeWidth: 0,
+  strokeColor: '#000000',
+  shadow: true,
+  rotation: 0
+};
+
+export const DEFAULT_CASTERS_SCREEN = {
+  visible: true,
+  introNonce: 0,
+  bgImageUrl: '',
+  bgFit: 'cover',
+  bgOpacity: 100,
+  bgVisible: true,
+  anim: 'slide-down',
+  fontFamily: 'Bebas Neue',
+  casters: [
+    {
+      id: 'caster_1',
+      visible: true,
+      name: 'CASTER 1',
+      handle: '@caster1',
+      showHandle: true,
+      nameBox: {
+        ...DEFAULT_CASTERS_TEXT_BOX,
+        x: 110, y: 745, maxWidth: 440, fontSize: 78, align: 'left', textTransform: 'uppercase'
+      },
+      handleBox: {
+        ...DEFAULT_CASTERS_TEXT_BOX,
+        x: 110, y: 832, maxWidth: 380, fontSize: 30, align: 'left', fontWeight: 600, textTransform: 'none'
+      }
+    },
+    {
+      id: 'caster_2',
+      visible: true,
+      name: 'CASTER 2',
+      handle: '@caster2',
+      showHandle: true,
+      nameBox: {
+        ...DEFAULT_CASTERS_TEXT_BOX,
+        x: 1370, y: 745, maxWidth: 440, fontSize: 78, align: 'right', textTransform: 'uppercase'
+      },
+      handleBox: {
+        ...DEFAULT_CASTERS_TEXT_BOX,
+        x: 1430, y: 832, maxWidth: 380, fontSize: 30, align: 'right', fontWeight: 600, textTransform: 'none'
+      }
+    }
+  ]
+};
+
+function normalizeCasterTextBox(box, fallback) {
+  const fb = fallback || DEFAULT_CASTERS_TEXT_BOX;
+  const src = (box && typeof box === 'object') ? box : {};
+  const align = ['left', 'center', 'right'].includes(src.align) ? src.align : fb.align;
+  const transform = ['uppercase', 'none', 'lowercase'].includes(src.textTransform) ? src.textTransform : fb.textTransform;
+  return {
+    x: Number.isFinite(Number(src.x)) ? Math.round(Number(src.x)) : fb.x,
+    y: Number.isFinite(Number(src.y)) ? Math.round(Number(src.y)) : fb.y,
+    maxWidth: Math.max(40, Math.min(1920, Number.isFinite(Number(src.maxWidth)) ? Math.round(Number(src.maxWidth)) : fb.maxWidth)),
+    fontSize: Math.max(10, Math.min(260, Number.isFinite(Number(src.fontSize)) ? Math.round(Number(src.fontSize)) : fb.fontSize)),
+    align,
+    fontFamily: typeof src.fontFamily === 'string' ? src.fontFamily : fb.fontFamily,
+    fontWeight: Math.max(100, Math.min(900, Number.isFinite(Number(src.fontWeight)) ? Math.round(Number(src.fontWeight)) : fb.fontWeight)),
+    color: typeof src.color === 'string' && src.color.trim() ? src.color.trim() : fb.color,
+    letterSpacing: Math.max(-10, Math.min(40, Number.isFinite(Number(src.letterSpacing)) ? Number(src.letterSpacing) : fb.letterSpacing)),
+    textTransform: transform,
+    strokeWidth: Math.max(0, Math.min(20, Number.isFinite(Number(src.strokeWidth)) ? Number(src.strokeWidth) : fb.strokeWidth)),
+    strokeColor: typeof src.strokeColor === 'string' && src.strokeColor.trim() ? src.strokeColor.trim() : fb.strokeColor,
+    shadow: src.shadow !== undefined ? Boolean(src.shadow) : fb.shadow,
+    rotation: Math.max(-45, Math.min(45, Number.isFinite(Number(src.rotation)) ? Number(src.rotation) : fb.rotation))
+  };
+}
+
+function normalizeCastersScreen(raw, fallback = DEFAULT_CASTERS_SCREEN) {
+  const src = (raw && typeof raw === 'object') ? raw : {};
+  const base = (fallback && typeof fallback === 'object') ? fallback : DEFAULT_CASTERS_SCREEN;
+  const rawList = Array.isArray(src.casters) ? src.casters : (Array.isArray(base.casters) ? base.casters : DEFAULT_CASTERS_SCREEN.casters);
+  const casters = rawList.slice(0, 16).map((item, idx) => {
+    const c = (item && typeof item === 'object') ? item : {};
+    const defItem = DEFAULT_CASTERS_SCREEN.casters[idx] || DEFAULT_CASTERS_SCREEN.casters[0];
+    return {
+      id: typeof c.id === 'string' && c.id.trim() ? c.id.trim().slice(0, 48) : `caster_${idx + 1}`,
+      visible: c.visible !== false,
+      name: typeof c.name === 'string' ? c.name : '',
+      handle: typeof c.handle === 'string' ? c.handle : '',
+      showHandle: c.showHandle !== false,
+      nameBox: normalizeCasterTextBox(c.nameBox, defItem.nameBox),
+      handleBox: normalizeCasterTextBox(c.handleBox, defItem.handleBox)
+    };
+  });
+  const bgFit = ['cover', 'contain', 'fill'].includes(src.bgFit) ? src.bgFit : (['cover', 'contain', 'fill'].includes(base.bgFit) ? base.bgFit : 'cover');
+  const anim = ['slide-down', 'slide-up', 'fade', 'zoom', 'none'].includes(src.anim) ? src.anim : (['slide-down', 'slide-up', 'fade', 'zoom', 'none'].includes(base.anim) ? base.anim : 'slide-down');
+  return {
+    visible: src.visible !== undefined ? Boolean(src.visible) : (base.visible !== false),
+    introNonce: Number(src.introNonce ?? base.introNonce ?? 0) || 0,
+    bgImageUrl: typeof src.bgImageUrl === 'string' ? src.bgImageUrl : (typeof base.bgImageUrl === 'string' ? base.bgImageUrl : ''),
+    bgFit,
+    bgOpacity: Math.max(0, Math.min(100, Number.isFinite(Number(src.bgOpacity)) ? Math.round(Number(src.bgOpacity)) : (Number.isFinite(Number(base.bgOpacity)) ? Math.round(Number(base.bgOpacity)) : 100))),
+    bgVisible: src.bgVisible !== undefined ? Boolean(src.bgVisible) : (base.bgVisible !== false),
+    anim,
+    fontFamily: typeof src.fontFamily === 'string' && src.fontFamily.trim() ? src.fontFamily.trim() : (base.fontFamily || 'Bebas Neue'),
+    casters: casters.length ? casters : structuredClone(DEFAULT_CASTERS_SCREEN.casters)
+  };
+}
+
 export const DEFAULT_STATE = {
   version: 1,
   updatedAt: Date.now(),
@@ -780,6 +895,7 @@ export const DEFAULT_STATE = {
   results: structuredClone(DEFAULT_RESULTS),
   top8: structuredClone(DEFAULT_TOP8),
   brackets: structuredClone(DEFAULT_BRACKETS),
+  castersScreen: structuredClone(DEFAULT_CASTERS_SCREEN),
   audio: structuredClone(DEFAULT_AUDIO_STATE),
   teamBattleLive: {
     scorebarPublishedAt: 0,
@@ -928,6 +1044,7 @@ export function migrateState(raw) {
     top16Rows: Array.isArray(srcBk.top16Rows) ? (srcBk.top16Rows.length || keepEmptyPools ? srcBk.top16Rows : structuredClone(DEFAULT_BRACKETS.top16Rows)) : structuredClone(DEFAULT_BRACKETS.top16Rows),
     entrants: Array.isArray(srcBk.entrants) ? srcBk.entrants : structuredClone(DEFAULT_BRACKETS.entrants)
   };
+  next.castersScreen = normalizeCastersScreen(src.castersScreen, DEFAULT_CASTERS_SCREEN);
   if (!next.lastEvent || typeof next.lastEvent !== 'object') {
     next.lastEvent = { type: 'init', side: null, ts: Date.now() };
   }
@@ -1777,6 +1894,9 @@ function deepMergeState(prev, patch) {
     results: nextResults,
     top8: nextTop8,
     brackets: nextBrackets,
+    castersScreen: patch.castersScreen
+      ? normalizeCastersScreen({ ...(prev.castersScreen || {}), ...patch.castersScreen }, prev.castersScreen || DEFAULT_CASTERS_SCREEN)
+      : normalizeCastersScreen(prev.castersScreen, DEFAULT_CASTERS_SCREEN),
     scorebarMode: patch.scorebarMode !== undefined
       ? (patch.scorebarMode === 'team-battle' ? 'team-battle' : 'normal')
       : (prev.scorebarMode === 'team-battle' ? 'team-battle' : 'normal'),
@@ -3748,10 +3868,10 @@ const server = http.createServer(async (req, res) => {
     }
   }
 
-  // --- API: Upload Local Player Avatar, Tournament Logo, Custom Character PNG, or VS 1v1 Art ---
+  // --- API: Upload Local Player Avatar, Tournament Logo, Custom Character PNG, VS 1v1 Art, or Casters PNG ---
   if (pathname === '/api/upload' && req.method === 'POST') {
     try {
-      const body = await readBody(req, 9 * 1024 * 1024);
+      const body = await readBody(req, 17 * 1024 * 1024);
       const saved = assets.saveUploadedImage({
         kind: body.kind,
         name: body.name,
@@ -3759,6 +3879,43 @@ const server = http.createServer(async (req, res) => {
         game: body.game
       });
       return sendJson(res, 200, { ok: true, url: saved.url, filename: saved.filename || '', name: saved.name || '', label: saved.label || '' });
+    } catch (err) {
+      return sendJson(res, 400, { error: err.message });
+    }
+  }
+
+  // --- API: List / Delete Casters Custom PNGs (data/assets/_casters_art/ + bundled sample assets) ---
+  if (pathname === '/api/media/casters-art' && req.method === 'GET') {
+    try {
+      const uploaded = assets.listCastersArtImages();
+      const builtin = [];
+      const cafCasterPath = path.join(ASSETS_STATIC_DIR, 'caf', 'CASTER.png');
+      if (fs.existsSync(cafCasterPath)) {
+        try {
+          const st = fs.statSync(cafCasterPath);
+          builtin.push({
+            filename: 'caf/CASTER.png',
+            url: '/assets/caf/CASTER.png',
+            label: 'CAF Casters Frame',
+            ext: 'PNG',
+            size: st.size,
+            mtime: Math.round(st.mtimeMs),
+            deletable: false,
+            builtin: true
+          });
+        } catch {}
+      }
+      return sendJson(res, 200, { ok: true, images: [...uploaded, ...builtin] });
+    } catch (err) {
+      return sendJson(res, 500, { error: err.message });
+    }
+  }
+
+  if (pathname === '/api/media/casters-art/delete' && req.method === 'POST') {
+    try {
+      const body = await readBody(req);
+      const out = assets.deleteCastersArtImage(body.filename);
+      return sendJson(res, 200, out);
     } catch (err) {
       return sendJson(res, 400, { error: err.message });
     }
@@ -4231,8 +4388,8 @@ const server = http.createServer(async (req, res) => {
     return fs.createReadStream(resolved.fp).pipe(res);
   }
 
-  // --- Local Uploaded Media Serving (/media/avatars|branding|custom|vs-art/filename) ---
-  const mediaMatch = pathname.match(/^\/media\/(avatars|branding|custom|vs-art)\/(.+)$/);
+  // --- Local Uploaded Media Serving (/media/avatars|branding|custom|vs-art|casters-art/filename) ---
+  const mediaMatch = pathname.match(/^\/media\/(avatars|branding|custom|vs-art|casters-art)\/(.+)$/);
   if (mediaMatch && req.method === 'GET') {
     const fp = assets.resolveMediaFile(mediaMatch[1], mediaMatch[2]);
     if (!fp) {
@@ -4335,7 +4492,7 @@ const server = http.createServer(async (req, res) => {
         return sendJson(res, 503, { error: 'NO_BROWSER', message: 'No local Edge/Chrome browser detected for 1:1 PNG capture.' });
       }
       const body = await readBody(req).catch(() => ({}));
-      const target = ['results', 'vs', 'brackets', 'scorebar'].includes(body.target) ? body.target : 'results';
+      const target = ['results', 'vs', 'brackets', 'scorebar', 'casters'].includes(body.target) ? body.target : 'results';
       const mode = String(body.mode || '').trim().toLowerCase();
       const isTbDraftExport = Boolean(body.tbDraft) || (target === 'vs' && mode === 'team-battle');
       // NEVER mutate live OBS state.json when exporting a Team Battle draft (or when skipStateFlush is set)!
@@ -4414,6 +4571,13 @@ const server = http.createServer(async (req, res) => {
         const effMode = mode || b.mode || 'top8-de';
         transparent = b.bgMode === 'transparent';
         slug = `brackets-${effMode}`;
+      } else if (target === 'casters') {
+        file = 'casters.html';
+        stageSelector = '#casters-stage';
+        width = 1920;
+        height = 1080;
+        transparent = true;
+        slug = 'casters-overlay';
       }
 
       if (mode && target !== 'scorebar') qs.set('mode', mode);
@@ -4800,6 +4964,7 @@ const server = http.createServer(async (req, res) => {
       vsOverlayUrl: `http://localhost:${PORT}/vs.html`,
       bracketsOverlayUrl: `http://localhost:${PORT}/brackets`,
       resultsOverlayUrl: `http://localhost:${PORT}/results.html`,
+      castersOverlayUrl: `http://localhost:${PORT}/casters.html`,
       top8OverlayUrl: `http://localhost:${PORT}/top8`,
       audioHubUrl: `http://localhost:${PORT}/audio.html`,
       panelUrl: `http://localhost:${PORT}/panel.html`,
@@ -4822,8 +4987,9 @@ const server = http.createServer(async (req, res) => {
       pathname === '/panel' ? '/panel.html' :
         pathname === '/vs' ? '/vs.html' :
           pathname === '/brackets' ? '/brackets.html' :
-            pathname === '/audio' ? '/audio.html' :
-              (pathname === '/results' || pathname === '/top8') ? '/results.html' : pathname;
+            pathname === '/casters' ? '/casters.html' :
+              pathname === '/audio' ? '/audio.html' :
+                (pathname === '/results' || pathname === '/top8') ? '/results.html' : pathname;
   try {
     relPath = decodeURIComponent(relPath);
   } catch {
@@ -4926,6 +5092,7 @@ function startListening() {
     console.log(`  Scorebar Overlay (OBS):   http://localhost:${PORT}/`);
     console.log(`  VS Splash Overlay (OBS):  http://localhost:${PORT}/vs.html`);
     console.log(`  Results Overlay (OBS):    http://localhost:${PORT}/results.html`);
+    console.log(`  Casters Overlay (OBS):    http://localhost:${PORT}/casters.html`);
     console.log(`  Local Control Panel:      http://localhost:${PORT}/panel.html`);
     if (primaryLan) {
       console.log(`  Mobile / Tablet LAN UI:   http://${primaryLan.ip}:${PORT}/panel.html (${primaryLan.name})`);

@@ -820,7 +820,29 @@
     vs: structuredClone(DEFAULT_VS),
     results: structuredClone(DEFAULT_RESULTS),
     top8: structuredClone(DEFAULT_TOP8),
-    brackets: structuredClone(DEFAULT_BRACKETS)
+    brackets: structuredClone(DEFAULT_BRACKETS),
+    castersScreen: {
+      visible: true,
+      introNonce: 0,
+      bgImageUrl: '',
+      bgFit: 'cover',
+      bgOpacity: 100,
+      bgVisible: true,
+      anim: 'slide-down',
+      fontFamily: 'Bebas Neue',
+      casters: [
+        {
+          id: 'caster_1', visible: true, name: 'CASTER 1', handle: '@caster1', showHandle: true,
+          nameBox: { x: 110, y: 745, maxWidth: 440, fontSize: 78, align: 'left', fontFamily: '', fontWeight: 700, color: '#ffffff', letterSpacing: 1, textTransform: 'uppercase', strokeWidth: 0, strokeColor: '#000000', shadow: true, rotation: 0 },
+          handleBox: { x: 110, y: 832, maxWidth: 380, fontSize: 30, align: 'left', fontFamily: '', fontWeight: 600, color: '#ffffff', letterSpacing: 1, textTransform: 'none', strokeWidth: 0, strokeColor: '#000000', shadow: true, rotation: 0 }
+        },
+        {
+          id: 'caster_2', visible: true, name: 'CASTER 2', handle: '@caster2', showHandle: true,
+          nameBox: { x: 1370, y: 745, maxWidth: 440, fontSize: 78, align: 'right', fontFamily: '', fontWeight: 700, color: '#ffffff', letterSpacing: 1, textTransform: 'uppercase', strokeWidth: 0, strokeColor: '#000000', shadow: true, rotation: 0 },
+          handleBox: { x: 1430, y: 832, maxWidth: 380, fontSize: 30, align: 'right', fontFamily: '', fontWeight: 600, color: '#ffffff', letterSpacing: 1, textTransform: 'none', strokeWidth: 0, strokeColor: '#000000', shadow: true, rotation: 0 }
+        }
+      ]
+    }
   };
   let gamesCatalog = { featured: [], all: [], loadedAll: false };
   let activeRoster = { game: 'tekken8', gameName: 'Tekken 8', pack: 'full', characters: [], cachedCount: 0, total: 0 };
@@ -934,6 +956,7 @@
       resultsPreviewFrame.contentWindow.postMessage({ type: 'fonts-update', fonts: fontsPayload }, '*');
       resultsPreviewFrame.contentWindow.postMessage({ type: 'state-update', state }, '*');
     }
+    window.FGC_CASTERS_STUDIO?.pushPreview?.();
   }
   previewFrame.addEventListener('load', pushPreviewConfig);
   vsPreviewFrame?.addEventListener('load', pushPreviewConfig);
@@ -1131,6 +1154,15 @@
             ...(state.brackets || {}),
             customColors: { ...DEFAULT_BRACKETS.customColors, ...(state.brackets?.customColors || {}) }
           },
+      castersScreen: cleanPatch.castersScreen
+        ? {
+            ...(state.castersScreen || {}),
+            ...cleanPatch.castersScreen,
+            casters: Array.isArray(cleanPatch.castersScreen.casters)
+              ? cleanPatch.castersScreen.casters
+              : (state.castersScreen?.casters || [])
+          }
+        : state.castersScreen,
       ...(nextAudio ? { audio: nextAudio } : {}),
       _cid: CLIENT_ID,
       _seq: seq
@@ -2522,7 +2554,7 @@
   }
 
   function setActiveWorkspace(ws) {
-    if (!['scorebars', 'vs', 'brackets', 'results', 'tournaments', 'overlay-studio'].includes(ws)) ws = 'scorebars';
+    if (!['scorebars', 'vs', 'brackets', 'results', 'casters', 'tournaments', 'overlay-studio'].includes(ws)) ws = 'scorebars';
     activeWorkspace = ws;
     try { localStorage.setItem('fgc_active_workspace', ws); } catch {}
     $('top-workspace-nav')?.querySelectorAll('button[data-ws]').forEach(b => {
@@ -2534,15 +2566,18 @@
     const isVs = ws === 'vs';
     const isBk = ws === 'brackets';
     const isRes = ws === 'results';
+    const isCasters = ws === 'casters';
     const isStudio = ws === 'overlay-studio';
-    $('hdr-group-scorebars')?.classList.toggle('hidden', isVs || isBk || isRes);
+    $('hdr-group-scorebars')?.classList.toggle('hidden', isVs || isBk || isRes || isCasters);
     $('hdr-group-vs')?.classList.toggle('hidden', !isVs);
     $('hdr-group-brackets')?.classList.toggle('hidden', !isBk);
     $('hdr-group-results')?.classList.toggle('hidden', !isRes);
-    if ($('shared-sync-wrap')) $('shared-sync-wrap').style.display = isStudio ? 'none' : '';
+    $('hdr-group-casters')?.classList.toggle('hidden', !isCasters);
+    if ($('shared-sync-wrap')) $('shared-sync-wrap').style.display = (isStudio || isCasters) ? 'none' : '';
     if ($('btn-am-go-scorebar')) $('btn-am-go-scorebar').style.display = ws === 'scorebars' ? 'none' : 'inline-flex';
     syncWorkspaceLayout();
     if (isVs || isBk || isRes) pushPreviewConfig();
+    if (isCasters) window.FGC_CASTERS_STUDIO?.onOpen?.();
     if (isStudio) window.FGC_CUSTOM_STUDIO?.openOverlay?.();
   }
 
@@ -3144,6 +3179,13 @@
     renderVsUI();
     renderBracketsUI();
     renderResultsUI();
+    const csVis = state.castersScreen?.visible !== false;
+    const csVisBtn = $('btn-casters-vis');
+    if (csVisBtn) {
+      csVisBtn.textContent = csVis ? tr('👁 Casters ON') : tr('🚫 Casters HIDDEN');
+      csVisBtn.classList.toggle('is-hidden', !csVis);
+    }
+    window.FGC_CASTERS_STUDIO?.onStateUpdate?.();
     window.FGC_CUSTOM_STUDIO?.onStateUpdate?.();
     const isCustomThemeNow = /^custom_ov_/i.test(String(state.theme || ''));
     const coBanner = $('sb-custom-ov-banner');
@@ -4507,6 +4549,19 @@
     $('btn-open-overlay').addEventListener('click', () => window.open('index.html', '_blank'));
     $('btn-open-vs').addEventListener('click', () => window.open('vs.html', '_blank'));
     $('btn-open-results').addEventListener('click', () => window.open('results.html', '_blank'));
+    $('btn-copy-casters')?.addEventListener('click', () => {
+      const base = isHttp ? `${location.origin}/casters.html` : 'casters.html';
+      copyText(base, 'Casters OBS URL');
+    });
+    $('btn-open-casters')?.addEventListener('click', () => window.open('casters.html', '_blank'));
+    $('btn-casters-replay')?.addEventListener('click', () => {
+      window.FGC_CASTERS_STUDIO?.triggerIntro?.();
+      toast(tr('🎬 Casters Intro replayed'));
+    });
+    $('btn-casters-vis')?.addEventListener('click', () => {
+      const nextVis = state.castersScreen?.visible === false;
+      commitState({ castersScreen: { visible: nextVis } }, true);
+    });
 
     // Global Keyboard Hotkeys
     window.addEventListener('keydown', (e) => {
@@ -15434,6 +15489,9 @@
       if (currentCat === 'custom-overlays') renderThemeGallery();
     }
   });
+
+  window.FGC_CASTERS_STUDIO?.init?.();
+  if (activeWorkspace === 'casters') window.FGC_CASTERS_STUDIO?.onOpen?.();
 
   /* Sync dynamic sticky header offset (--hdr-h) so pinned previews & sidebars never clip */
   const hdrEl = document.querySelector('header');

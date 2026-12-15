@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="css/panel.css" />
 <link rel="stylesheet" href="css/custom-overlays.css" />
 <link rel="stylesheet" href="css/custom-studio.css" />
+<link rel="stylesheet" href="css/casters-studio.css" />
 </head>
 <body>
 
@@ -27,6 +28,7 @@
       <button type="button" data-ws="vs">⚔️ VS Splash</button>
       <button type="button" data-ws="brackets">🌿 Brackets</button>
       <button type="button" data-ws="results">🏅 Results</button>
+      <button type="button" data-ws="casters">🎙 Casters</button>
       <button type="button" data-ws="tournaments">🏆 Tournaments <span class="ws-badge" id="trn-ws-badge">Sync</span></button>
       <button type="button" data-ws="overlay-studio" class="ws-studio-pill">🎨 Overlay Studio</button>
     </nav>
@@ -90,6 +92,15 @@
       </div>
       <button type="button" id="btn-res-replay" class="primary hdr-cta-btn">🎬 Results Intro</button>
       <button type="button" id="btn-res-vis" class="btn-vis hdr-cta-btn">👁 Results ON</button>
+    </div>
+    <!-- Contextual actions for Casters workspace -->
+    <div class="hdr-ws-group hidden" id="hdr-group-casters">
+      <div class="pv-tray">
+        <button type="button" id="btn-copy-casters" title="Copy Casters Browser Source URL for OBS">📋 Copy URL</button>
+        <button type="button" id="btn-open-casters" title="Open casters.html in a new tab">↗ Open</button>
+      </div>
+      <button type="button" id="btn-casters-replay" class="primary hdr-cta-btn">🎬 Casters Intro</button>
+      <button type="button" id="btn-casters-vis" class="btn-vis hdr-cta-btn">👁 Casters ON</button>
     </div>
 
     <div class="hdr-global-tools">
@@ -3591,18 +3602,19 @@
       </section>
     </div>
 
-    <!-- RIGHT SIDEBAR: 5 VALQUIRIA VS SPLASH DESIGNS (+ ★ My Presets!) -->
+    <!-- RIGHT SIDEBAR: 7 VALQUIRIA & CAF VS SPLASH DESIGNS (+ ★ My Presets!) -->
     <aside class="card vs-designs-sidebar">
       <div class="designs-head">
-        <h2>⚔️ VS Splash Designs <span class="designs-count-pill" id="vs-design-count">5</span></h2>
+        <h2>⚔️ VS Splash Designs <span class="designs-count-pill" id="vs-design-count">7</span></h2>
         <button type="button" id="btn-vs-quick-save" class="sidebar-save-btn" title="Save current VS Splash (1v1 or Matchups 2×2) to ★ My Presets">💾 Save</button>
       </div>
       <div class="designs-tools">
-        <input type="text" id="vs-design-search" placeholder="🔍 Search Valquiria VS designs (Semanales, Crimson, White, Graphite, Noir...)" style="padding:5px 9px;font-size:12px;" />
+        <input type="text" id="vs-design-search" placeholder="🔍 Search Valquiria &amp; CAF VS designs (CAF, Ember, Golden, Semanales, Crimson...)" style="padding:5px 9px;font-size:12px;" />
         <div class="filter-tabs" id="vs-design-filters">
           <button type="button" class="active-chip" data-vcat="all">All</button>
           <button type="button" data-vcat="my-presets" id="btn-vs-my-presets-tab" class="my-presets-pill">★ My Presets</button>
           <button type="button" data-vcat="valquiria">⚡ Valquiria</button>
+          <button type="button" data-vcat="caf">🔥 CAF</button>
           <!-- Native VS categories hidden:
           <button type="button" data-vcat="arcade">🕹 Arcade</button>
           <button type="button" data-vcat="tekken">🥊 Tekken</button>
@@ -4324,18 +4336,19 @@
       </section>
     </div>
 
-    <!-- RIGHT SIDEBAR: 5 VALQUIRIA BRACKETS & POOLS DESIGNS (+ ★ My Presets!) -->
+    <!-- RIGHT SIDEBAR: 7 VALQUIRIA & CAF BRACKETS & POOLS DESIGNS (+ ★ My Presets!) -->
     <aside class="card vs-designs-sidebar">
       <div class="designs-head">
-        <h2>🌿 Brackets Designs <span class="designs-count-pill" id="bk-design-count">5</span></h2>
+        <h2>🌿 Brackets Designs <span class="designs-count-pill" id="bk-design-count">7</span></h2>
         <button type="button" id="btn-bk-quick-save" class="sidebar-save-btn" title="Save current Brackets &amp; Pools style to ★ My Presets">💾 Save</button>
       </div>
       <div class="designs-tools">
-        <input type="text" id="bk-design-search" placeholder="🔍 Search Valquiria bracket designs (Crimson, White, Art, Graphite, Noir...)" style="padding:5px 9px;font-size:12px;" />
+        <input type="text" id="bk-design-search" placeholder="🔍 Search Valquiria &amp; CAF bracket designs (CAF, Ember, Golden, Crimson, White...)" style="padding:5px 9px;font-size:12px;" />
         <div class="filter-tabs" id="bk-design-filters">
           <button type="button" class="active-chip" data-bcat="all">All</button>
           <button type="button" data-bcat="my-presets" id="btn-bk-my-presets-tab" class="my-presets-pill">★ My Presets</button>
           <button type="button" data-bcat="valquiria">⚡ Valquiria</button>
+          <button type="button" data-bcat="caf">🔥 CAF</button>
           <!-- Native Brackets categories hidden:
           <button type="button" data-bcat="major">🏆 Majors</button>
           <button type="button" data-bcat="esports">📺 Esports</button>
@@ -5298,18 +5311,19 @@
       </section>
     </div>
 
-    <!-- RIGHT SIDEBAR: 5 VALQUIRIA TOURNAMENT RESULTS DESIGNS (+ ★ My Presets!) -->
+    <!-- RIGHT SIDEBAR: 9 VALQUIRIA & CAF TOURNAMENT RESULTS DESIGNS (+ ★ My Presets!) -->
     <aside class="card vs-designs-sidebar">
       <div class="designs-head">
-        <h2>🏅 Results Designs <span class="designs-count-pill" id="res-design-count">5</span></h2>
+        <h2>🏅 Results Designs <span class="designs-count-pill" id="res-design-count">9</span></h2>
         <button type="button" id="btn-res-quick-save" class="sidebar-save-btn" title="Save current Results style &amp; layout to ★ My Presets">💾 Save</button>
       </div>
       <div class="designs-tools">
-        <input type="text" id="res-design-search" placeholder="🔍 Search Valquiria results designs (Crimson, White, Graphite, Towers, Podium...)" style="padding:5px 9px;font-size:12px;" />
+        <input type="text" id="res-design-search" placeholder="🔍 Search Valquiria &amp; CAF results designs (CAF, Top 4, Ember, Golden, Crimson...)" style="padding:5px 9px;font-size:12px;" />
         <div class="filter-tabs" id="res-design-filters">
           <button type="button" class="active-chip" data-rcat="all">All</button>
           <button type="button" data-rcat="my-presets" id="btn-res-my-presets-tab" class="my-presets-pill">★ My Presets</button>
           <button type="button" data-rcat="valquiria">⚡ Valquiria</button>
+          <button type="button" data-rcat="caf">🔥 CAF</button>
           <!-- Native Results categories hidden:
           <button type="button" data-rcat="winner">👑 Winner 1P</button>
           <button type="button" data-rcat="major">🏆 Majors</button>
@@ -5329,7 +5343,14 @@
 </div>
 
 <!-- =========================================================================
-     WORKSPACE 6: OVERLAY STUDIO (Custom Scorebar Designer — Easy & Pro Modes)
+     WORKSPACE 6: CASTERS STUDIO (Custom PNG Background + 1 or More Casters)
+     ========================================================================= -->
+<div class="workspace-view" id="ws-casters">
+  <div id="casters-studio-mount"></div>
+</div>
+
+<!-- =========================================================================
+     WORKSPACE 7: OVERLAY STUDIO (Custom Scorebar Designer — Easy & Pro Modes)
      ========================================================================= -->
 <div class="workspace-view" id="ws-overlay-studio">
   <div class="co-ws-container">
@@ -6082,6 +6103,7 @@
 <script src="js/core/audio-engine.js"></script>
 <script src="js/core/custom-overlay-engine.js"></script>
 <script src="js/panel/panel-custom-studio.js"></script>
+<script src="js/panel/panel-casters.js"></script>
 <script src="js/panel/i18n.js"></script>
 <script src="js/panel/panel-app.js"></script>
 <script src="js/panel/panel-perf.js"></script>

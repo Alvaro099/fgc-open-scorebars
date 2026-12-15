@@ -1009,6 +1009,22 @@
 
   #res-stage.playing.anim-clean-fade .res-anim-item { animation: resCleanFade calc(0.54s * var(--entry-mult)) calc(var(--stagger-idx, 0) * var(--stagger-ms)) ease both; }
   @keyframes resCleanFade { from { opacity: 0; } to { opacity: 1; } }
+
+  /* VALQUIRIA CAF — MOLTEN GOLD & FLAME-CLOUD RESULTS POLISH */
+  #res-stage[data-design^="valq-caf-"] .res-header {
+    border: 2px solid #FFC421;
+    background:
+      linear-gradient(90deg, rgba(32, 6, 1, 0.78) 0%, rgba(44, 8, 1, 0.54) 62%, rgba(24, 4, 0, 0.66) 100%),
+      url('assets/caf/caf-plate-ember.png') center/cover no-repeat;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 240, 168, 0.32);
+  }
+  #res-stage[data-design^="valq-caf-"] .res-card {
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.58);
+  }
+  #res-stage[data-design^="valq-caf-"] .res-card.rank-1 {
+    border-color: #FFC421;
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.68), inset 0 0 0 1px rgba(255, 226, 96, 0.38);
+  }
 </style>
 </head>
 <body>
@@ -1387,6 +1403,7 @@
     const { aspect } = getCanvasDims(st);
     const showTop12 = Boolean(res.showTop12) && viewMode === 'normal' && effLayout !== 'winner-1p';
     stage.classList.toggle('is-hidden', res.visible === false);
+    stage.dataset.design = d.id;
     stage.dataset.viewMode = viewMode;
     stage.dataset.aspect = aspect;
     stage.dataset.top12 = showTop12 ? '1' : '0';
